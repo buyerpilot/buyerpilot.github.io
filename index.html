@@ -352,5 +352,138 @@ var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isInter
 var fq=[];q('#faq details').forEach(function(d){fq.push({"@type":"Question","name":d.querySelector('summary').textContent,"acceptedAnswer":{"@type":"Answer","text":d.querySelector('p').textContent}})});
 var s=document.createElement('script');s.type='application/ld+json';s.textContent=JSON.stringify({"@context":"https://schema.org","@type":"FAQPage","mainEntity":fq});document.head.appendChild(s);
 </script>
+<script>
+(function () {
+  if (window.__bpToggleReady) return;
+  window.__bpToggleReady = true;
+
+  const USD_SLABS = [
+    { max: 100, cents: 10, label: "$0.10" },
+    { max: 300, cents: 9, label: "$0.09" },
+    { max: 600, cents: 8, label: "$0.08" },
+    { max: 1000, cents: 7, label: "$0.07" },
+  ];
+  const INR_SLABS = [
+    { max: 100, inr: 9, label: "₹9" },
+    { max: 300, inr: 8, label: "₹8" },
+    { max: 600, inr: 7, label: "₹7" },
+    { max: 1000, inr: 6, label: "₹6" },
+  ];
+  const EXT = {
+    INR: { note: "Billed in INR · launch prices", starter: "₹450", pro: "₹900", founder: "₹8,500" },
+    USD: { note: "Billed in USD · launch prices", starter: "$5", pro: "$10", founder: "$100" },
+  };
+
+  let curr = localStorage.getItem("bp_currency") === "USD" ? "USD" : "INR";
+  window.bpCurrency = curr;
+
+  function calcTotals(listings) {
+    const n = Math.max(10, Math.min(1000, Math.floor(Number(listings) || 100)));
+    let inrTotal = 0;
+    let usdCents = 0;
+    let prev = 0;
+    for (let i = 0; i < INR_SLABS.length; i++) {
+      const max = INR_SLABS[i].max;
+      if (n <= prev) break;
+      const units = Math.min(n, max) - prev;
+      inrTotal += units * INR_SLABS[i].inr;
+      usdCents += units * USD_SLABS[i].cents;
+      prev = max;
+    }
+    return {
+      n,
+      inrTotal,
+      usdTotal: (usdCents / 100).toFixed(2),
+      usdAvg: (usdCents / 100 / n).toFixed(2),
+      inrAvg: (inrTotal / n).toFixed(2),
+    };
+  }
+
+  function renderCurrency() {
+    curr = window.bpCurrency === "USD" ? "USD" : "INR";
+    localStorage.setItem("bp_currency", curr);
+
+    document.querySelectorAll("[data-bp-curr]").forEach((btn) => {
+      const active = btn.getAttribute("data-bp-curr") === curr;
+      btn.setAttribute("aria-pressed", active ? "true" : "false");
+      btn.style.background = active ? "#17130F" : "#FBF7EE";
+      btn.style.color = active ? "#F3ECDF" : "#17130F";
+    });
+
+    const extMap = EXT[curr];
+    const extNote = document.getElementById("ext-currency-note");
+    if (extNote) extNote.textContent = extMap.note;
+    if (document.getElementById("ext-starter")) document.getElementById("ext-starter").textContent = extMap.starter;
+    if (document.getElementById("ext-pro")) document.getElementById("ext-pro").textContent = extMap.pro;
+    if (document.getElementById("ext-founder")) document.getElementById("ext-founder").textContent = extMap.founder;
+
+    const slider = document.getElementById("r") || document.querySelector('#pricing input[type="range"], input[type="range"]');
+    const q = calcTotals(slider ? slider.value : 100);
+    const slabsEl = document.getElementById("lb-slabs");
+    const lbNote = document.getElementById("lb-currency-note");
+    const avgEl = document.getElementById("a2");
+    const totEl = document.getElementById("a3");
+
+    if (curr === "USD") {
+      if (lbNote) lbNote.textContent = "Pay per listing · USD · Free trial on Telegram & Studio";
+      if (slabsEl) slabsEl.innerHTML = USD_SLABS.map((s) => `<span><b>${s.label}</b>to ${s.max.toLocaleString("en-US")}</span>`).join("");
+      if (avgEl) avgEl.textContent = "$" + q.usdAvg;
+      if (totEl) totEl.textContent = "$" + q.usdTotal;
+    } else {
+      if (lbNote) lbNote.textContent = "Pay per listing · INR · Free trial on Telegram & Studio";
+      if (slabsEl) slabsEl.innerHTML = INR_SLABS.map((s) => `<span><b>${s.label}</b>to ${s.max.toLocaleString("en-IN")}</span>`).join("");
+      if (avgEl) avgEl.textContent = "₹" + q.inrAvg;
+      if (totEl) totEl.textContent = "₹" + q.inrTotal.toLocaleString("en-IN");
+    }
+  }
+
+  function mountToggle() {
+    if (document.getElementById("bp-live-curr-toggle")) return;
+    const pricing = document.getElementById("pricing");
+    const buyBtn = document.getElementById("buy-credits-btn") || document.querySelector("#pricing button");
+    const anchor = buyBtn ? buyBtn.parentElement : pricing;
+    if (!anchor) return;
+
+    const wrap = document.createElement("div");
+    wrap.id = "bp-live-curr-toggle";
+    wrap.style.cssText = "display:inline-flex;gap:8px;margin:0 0 12px 0;flex-wrap:wrap;";
+    wrap.innerHTML =
+      '<button type="button" data-bp-curr="INR" style="padding:8px 14px;border:2px solid #17130F;border-radius:8px;font:600 13px sans-serif;cursor:pointer;">INR (₹)</button>' +
+      '<button type="button" data-bp-curr="USD" style="padding:8px 14px;border:2px solid #17130F;border-radius:8px;font:600 13px sans-serif;cursor:pointer;">USD ($)</button>';
+
+    anchor.insertBefore(wrap, buyBtn || anchor.firstChild);
+
+    wrap.querySelectorAll("[data-bp-curr]").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        window.bpCurrency = btn.getAttribute("data-bp-curr");
+        renderCurrency();
+      });
+    });
+
+    const slider = document.getElementById("r") || document.querySelector('#pricing input[type="range"], input[type="range"]');
+    if (slider) slider.addEventListener("input", () => setTimeout(renderCurrency, 0));
+    renderCurrency();
+  }
+
+  const origFetch = window.fetch.bind(window);
+  window.fetch = async (input, init) => {
+    const url = typeof input === "string" ? input : input && input.url ? input.url : "";
+    if (url.includes("/api/checkout/order") && init && typeof init.body === "string") {
+      try {
+        const parsed = JSON.parse(init.body);
+        parsed.currency = window.bpCurrency || curr;
+        init = Object.assign({}, init, { body: JSON.stringify(parsed) });
+      } catch (_) {}
+    }
+    return origFetch(input, init);
+  };
+
+  if (document.readyState === "loading") {
+    document.addEventListener("DOMContentLoaded", mountToggle);
+  } else {
+    mountToggle();
+  }
+})();
+</script>
 </body>
 </html>
