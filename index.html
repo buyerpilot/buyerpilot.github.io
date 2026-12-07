@@ -1,0 +1,356 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>BuyerPilot: rank Alibaba and 1688 suppliers, turn photos into Shopify and WooCommerce listings</title>
+<meta name="description" content="BuyerPilot ranks Alibaba and 1688 suppliers in your browser. Listing Bot turns product photos into SEO draft listings for Shopify and WooCommerce via Telegram or web studio.">
+<link rel="canonical" href="https://buyerpilot.pages.dev/">
+<meta property="og:title" content="BuyerPilot: find the supplier, list the product">
+<meta property="og:description" content="Supplier ranking for Alibaba and 1688, plus photo-to-draft listings for Shopify and WooCommerce.">
+<meta property="og:type" content="website"><meta property="og:image" content="https://buyerpilot.pages.dev/og-card.png"><meta name="twitter:card" content="summary_large_image"><link rel="icon" href="https://buyerpilot.pages.dev/favicon.svg">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"SoftwareApplication","name":"BuyerPilot","applicationCategory":"BusinessApplication","operatingSystem":"Chrome, Edge, Firefox","description":"Compare, deduplicate and rank Alibaba and 1688 suppliers, and generate draft product listings for Shopify and WooCommerce from photos.","offers":{"@type":"Offer","price":"5","priceCurrency":"USD"}}</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,800&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@500&display=swap" rel="stylesheet">
+<style>
+:root{--paper:#F3ECDF;--ink:#17130F;--stamp:#D8412B;--kraft:#B98A52;--teal:#1F6F68;--card:#FBF7EE;--mut:#5E554B;--ln:#17130F22}
+*{box-sizing:border-box;margin:0}
+html{scroll-behavior:smooth}
+body{font:16px/1.6 "IBM Plex Sans",system-ui,sans-serif;background:var(--paper);color:var(--ink)}
+h1,h2,h3{font-family:Fraunces,Georgia,serif;line-height:1.05;letter-spacing:-.02em}
+h1{font-size:clamp(2.6rem,6vw,4.6rem);font-weight:800}
+h2{font-size:clamp(1.9rem,3.6vw,3rem);font-weight:800}
+h3{font-size:1.2rem;font-weight:600}
+.mono{font:500 .78rem "IBM Plex Mono",monospace;letter-spacing:.06em;text-transform:uppercase;color:var(--stamp)}
+a{color:inherit}
+:focus-visible{outline:3px solid var(--stamp);outline-offset:2px}
+.w{max-width:1140px;margin:0 auto;padding:0 24px}
+section{padding:88px 0;scroll-margin-top:70px}
+.lead{color:var(--mut);max-width:60ch;margin-top:14px;font-size:1.05rem}
+.btn{display:inline-block;padding:13px 22px;border-radius:8px;font:600 1rem "IBM Plex Sans",sans-serif;text-decoration:none;border:2px solid var(--ink);cursor:pointer;background:none;color:var(--ink);transition:transform .15s,box-shadow .15s}
+.btn:hover{transform:translate(-2px,-2px);box-shadow:4px 4px 0 var(--ink)}
+.btn.s{background:var(--stamp);color:#fff}
+.btn.t{background:var(--teal);color:#fff}
+.row{display:flex;gap:12px;flex-wrap:wrap;margin-top:26px}
+/* header */
+header{position:sticky;top:0;z-index:30;background:var(--paper);border-bottom:2px solid var(--ink)}
+header .w{display:flex;align-items:center;gap:22px;height:62px}
+.logo{font:800 1.3rem Fraunces,serif;display:flex;gap:9px;align-items:center;text-decoration:none}
+.logo i{width:24px;height:24px;background:var(--stamp);border-radius:4px;transform:rotate(-8deg)}
+nav{display:flex;gap:4px;margin-left:12px;flex:1}
+nav a{text-decoration:none;padding:7px 12px;border-radius:6px;font-weight:500;font-size:.95rem}
+nav a:hover{background:#17130F14}
+.bg{display:none;margin-left:auto;font:inherit;border:2px solid var(--ink);background:none;border-radius:6px;padding:5px 12px;cursor:pointer}
+/* hero */
+.hero{padding:64px 0 80px;position:relative;overflow:hidden}
+.hero .w{display:grid;grid-template-columns:1.1fr 1fr;gap:56px;align-items:center}
+.hero h1 em{font-style:normal;color:var(--stamp)}
+.go{display:grid;gap:12px;margin-top:28px}
+.go a{display:grid;grid-template-columns:1fr auto;align-items:center;gap:12px;padding:16px 20px;border:2px solid var(--ink);border-radius:10px;background:var(--card);text-decoration:none;transition:transform .15s,box-shadow .15s}
+.go a:hover{transform:translate(-3px,-3px);box-shadow:6px 6px 0 var(--ink)}
+.go b{display:block;font:600 1.1rem Fraunces,serif}
+.go span{color:var(--mut);font-size:.9rem}
+.go i{font-style:normal;font-size:1.6rem;color:var(--stamp)}
+.stage{position:relative;height:420px}
+.ph{position:absolute;left:0;top:70px;width:150px;aspect-ratio:1;border-radius:12px;background:radial-gradient(circle at 30% 25%,#F6DDA4,#B98A52 75%);border:2px solid var(--ink);display:grid;place-items:center;transform:rotate(-5deg);animation:sq 9s infinite backwards}
+.ph b{width:60%;aspect-ratio:1;border-radius:50%;border:9px solid #FFF3CF;box-shadow:inset 0 0 0 3px #B98A52}
+.dr{position:absolute;right:0;top:0;width:min(330px,72%);background:var(--card);border:2px solid var(--ink);border-radius:12px;padding:20px;box-shadow:8px 8px 0 var(--ink);font-size:.88rem}
+.dr h4{font:600 1.02rem/1.25 Fraunces,serif;margin:6px 0 8px}
+.dr ul{padding-left:18px;color:var(--mut);margin-bottom:10px}
+.pl{display:inline-block;border:1.5px solid var(--ink);border-radius:99px;padding:1px 10px;margin:0 4px 4px 0;font-size:.76rem}
+.pr{display:flex;justify-content:space-between;border-top:1.5px dashed var(--ln);margin-top:8px;padding-top:8px}
+.st{position:absolute;right:-12px;bottom:-22px;border:3px solid var(--stamp);color:var(--stamp);font:800 1.1rem "IBM Plex Mono",monospace;padding:4px 12px;border-radius:6px;transform:rotate(-9deg);background:var(--paper);animation:sq 9s 6s infinite backwards}
+.dr>*{animation:sq 9s infinite backwards}
+.dr>:nth-child(1){animation-delay:1.2s}.dr>:nth-child(2){animation-delay:2s}.dr>:nth-child(3){animation-delay:3s}.dr>:nth-child(4){animation-delay:3.8s}.dr>:nth-child(5){animation-delay:4.6s}
+@keyframes sq{0%{opacity:0;transform:translateY(10px)}8%,90%{opacity:1;transform:none}100%{opacity:0}}
+.ph{animation-name:sq2}@keyframes sq2{0%{opacity:0;transform:translateX(-30px) rotate(-12deg)}8%,90%{opacity:1;transform:rotate(-5deg)}100%{opacity:0}}
+.tick{border-block:2px solid var(--ink);background:var(--ink);color:var(--paper);overflow:hidden;white-space:nowrap}
+.tick div{display:inline-block;padding:12px 0;animation:mq 28s linear infinite;font:500 .85rem "IBM Plex Mono",monospace;letter-spacing:.08em}
+.tick span{margin:0 26px}
+@keyframes mq{to{transform:translateX(-50%)}}
+/* route */
+.route{display:grid;grid-template-columns:repeat(4,1fr);gap:0;margin-top:40px;border:2px solid var(--ink);border-radius:12px;overflow:hidden;background:var(--card)}
+.route div{padding:24px;border-right:2px dashed var(--ln);position:relative}
+.route div:last-child{border:0}
+.route b{font:800 2.4rem Fraunces,serif;color:var(--stamp);display:block;line-height:1}
+.route p{color:var(--mut);font-size:.92rem;margin-top:6px}
+/* panels */
+.two{display:grid;grid-template-columns:1fr 1.1fr;gap:48px;align-items:center;margin-top:36px}
+.ft{display:grid;gap:14px;margin-top:20px}
+.ft div{border-left:4px solid var(--kraft);padding-left:14px}
+.ft b{display:block}.ft span{color:var(--mut);font-size:.94rem}
+.tbl{background:var(--card);border:2px solid var(--ink);border-radius:12px;box-shadow:8px 8px 0 var(--ink);overflow:hidden;font-size:.9rem}
+.tbl div{display:grid;grid-template-columns:24px 1.4fr 1.2fr 40px;gap:10px;padding:12px 16px;border-bottom:1.5px solid var(--ln);align-items:center}
+.tbl div:first-child{background:#17130F0D;font:500 .75rem "IBM Plex Mono",monospace;text-transform:uppercase}
+.tbl div:last-child{border:0}
+.bar{height:10px;background:#17130F14;border-radius:5px;overflow:hidden}
+.bar i{display:block;height:100%;width:0;background:var(--teal);transition:width 1.2s cubic-bezier(.2,.8,.2,1)}
+.in .bar i{width:var(--w)}
+.dark{background:var(--ink);color:var(--paper)}
+.dark .lead,.dark .ft span{color:#CFC5B4}
+.dark .btn{border-color:var(--paper);color:var(--paper)}
+.dark .btn.s{border-color:var(--stamp);color:#fff}
+.dark .btn:hover{box-shadow:4px 4px 0 var(--paper)}
+.modes{display:inline-flex;border:2px solid var(--paper);border-radius:8px;overflow:hidden;margin-top:22px}
+.modes button{font:600 .95rem "IBM Plex Sans";padding:10px 18px;background:none;border:0;color:var(--paper);cursor:pointer}
+.modes button[aria-pressed=true]{background:var(--kraft);color:var(--ink)}
+.out{background:var(--card);color:var(--ink);border-radius:12px;padding:22px;border:2px solid var(--kraft);min-height:260px}
+.out h4{font:600 1.15rem/1.25 Fraunces,serif;margin:8px 0}
+.out ul{padding-left:18px;color:var(--mut);font-size:.92rem;display:grid;gap:4px}
+.pm{background:#17130F0D;border-radius:8px;padding:10px 12px;font:500 .8rem "IBM Plex Mono",monospace;margin-bottom:6px}
+.rc{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:34px}
+.rc div{border:2px dashed #CFC5B455;border-radius:12px;padding:20px}
+.rc .p{border-color:var(--stamp);border-style:solid}
+.rc b{font:800 2rem Fraunces,serif;display:block}
+/* tutorials */
+.tut{display:grid;grid-template-columns:repeat(4,1fr);gap:18px;margin-top:34px}
+.tc{background:var(--card);border:2px solid var(--ink);border-radius:12px;overflow:hidden;cursor:pointer;text-align:left;font:inherit;color:inherit;padding:0;transition:transform .15s,box-shadow .15s}
+.tc:hover{transform:translate(-3px,-3px);box-shadow:6px 6px 0 var(--ink)}
+.th{aspect-ratio:16/10;background:linear-gradient(135deg,var(--kraft),#E7C98F);display:grid;place-items:center;border-bottom:2px solid var(--ink);position:relative}
+.th i{width:46px;height:46px;border-radius:50%;background:var(--stamp);display:grid;place-items:center;color:#fff;font-style:normal;border:2px solid var(--ink)}
+.th small{position:absolute;right:8px;bottom:8px;background:var(--ink);color:var(--paper);font:500 .72rem "IBM Plex Mono";padding:1px 7px;border-radius:4px}
+.tc div.b{padding:14px}.tc p{color:var(--mut);font-size:.86rem;margin-top:4px}
+/* pricing */
+.pz{display:grid;grid-template-columns:1fr 1fr;gap:26px;margin-top:36px;align-items:start}
+.pc{background:var(--card);border:2px solid var(--ink);border-radius:14px;padding:26px;box-shadow:8px 8px 0 var(--ink)}
+.pc h3{font-size:1.5rem}
+.pl2{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:14px 0;border-bottom:1.5px dashed var(--ln)}
+.pl2:last-of-type{border:0}
+.pl2 b{display:block}.pl2 span{color:var(--mut);font-size:.86rem}
+.pl2 em{font:800 1.7rem Fraunces,serif;font-style:normal;white-space:nowrap}
+.pl2 s{font:400 .9rem "IBM Plex Sans";color:var(--mut);margin-left:4px}
+output{font:800 3.2rem Fraunces,serif}
+input[type=range]{width:100%;accent-color:var(--stamp);margin:12px 0}
+.sl{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;font-size:.8rem;color:var(--mut)}
+.sl span{border-top:3px solid var(--kraft);padding-top:5px}.sl b{display:block;color:var(--ink)}
+.sum{background:#17130F0D;border-radius:10px;padding:16px;margin:14px 0}
+.sum div{display:flex;justify-content:space-between;padding:4px 0}
+.sum .t{border-top:2px solid var(--ink);margin-top:6px;padding-top:10px;font:800 1.4rem Fraunces,serif}
+.fine{font-size:.8rem;color:var(--mut);margin-top:12px}
+/* faq */
+.fq{display:grid;grid-template-columns:1fr 1fr;gap:0 32px;margin-top:30px}
+details{border-bottom:2px solid var(--ink);padding:16px 0}
+summary{cursor:pointer;font:600 1.05rem Fraunces,serif;list-style:none;display:flex;justify-content:space-between;gap:12px}
+summary::after{content:"+";color:var(--stamp);font-size:1.4rem;line-height:1}
+details[open] summary::after{content:"–"}
+details p{color:var(--mut);margin-top:8px;font-size:.95rem}
+.fin{background:var(--stamp);color:#fff;text-align:center}
+.fin .btn{border-color:#fff;color:#fff}.fin .btn.w2{background:#fff;color:var(--stamp)}
+footer{background:var(--ink);color:#CFC5B4;padding:44px 0 28px;font-size:.9rem}
+.fg{display:grid;grid-template-columns:1.5fr 1fr 1fr 1fr;gap:28px}
+footer h4{color:var(--paper);font:600 1rem Fraunces,serif;margin-bottom:8px}
+footer a{display:block;text-decoration:none;padding:3px 0}footer a:hover{color:#fff}
+#toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%) translateY(80px);background:var(--ink);color:var(--paper);padding:12px 20px;border-radius:10px;border:2px solid var(--stamp);transition:transform .3s;z-index:50;font-size:.92rem}
+#toast.on{transform:translateX(-50%)}
+.shot{border:2px solid var(--ink);border-radius:12px;box-shadow:8px 8px 0 var(--ink);overflow:hidden;background:var(--card);margin:0}
+.shot img{display:block;width:100%;height:auto}
+.stat{display:flex;gap:10px;flex-wrap:wrap;align-items:baseline;margin-top:16px;font:800 1.3rem Fraunces,serif}
+.stat span{font:500 .8rem "IBM Plex Mono";color:var(--mut)}
+.gal{display:grid;grid-template-columns:repeat(3,1fr);gap:22px;margin-top:34px}
+.gal figcaption p{color:var(--mut);font-size:.88rem;margin-top:4px}
+.gal figcaption,.shot figcaption{padding:14px}
+video{width:100%;display:block;background:var(--ink)}
+.g3{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin-top:30px}
+.k{border:2px solid var(--ink);border-radius:12px;padding:20px;background:var(--card)}
+.k p{color:var(--mut);font-size:.9rem;margin-top:6px}
+.k a{color:var(--stamp);font-weight:600;text-decoration:none;display:inline-block;margin-top:8px}
+.chips{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}
+.chips span{border:1.5px solid var(--ink);border-radius:99px;padding:2px 12px;font-size:.84rem;background:var(--paper)}
+.tr{background:var(--ink);color:var(--paper);border-radius:12px;padding:18px 22px;margin-top:28px;display:flex;gap:14px;align-items:center;flex-wrap:wrap}
+.tr b{color:var(--kraft)}
+@media(max-width:880px){.gal,.g3{grid-template-columns:1fr}
+.hero .w,.two,.pz,.fq,.rc{grid-template-columns:1fr}
+.route,.tut{grid-template-columns:1fr 1fr}.fg{grid-template-columns:1fr 1fr}
+nav{display:none;position:absolute;top:62px;left:0;right:0;background:var(--paper);flex-direction:column;padding:12px 24px;border-bottom:2px solid var(--ink);margin:0}
+nav.open{display:flex}.bg{display:block}header .btn{display:none}
+.stage{height:380px}section{padding:60px 0}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.dr>*,.ph,.st{opacity:1}}
+</style>
+</head>
+<body>
+<header><div class="w">
+<a class="logo" href="#top"><i></i>BuyerPilot</a>
+<button class="bg" id="bg" aria-expanded="false" aria-controls="nv">Menu</button>
+<nav id="nv"><a href="#extension">Extension</a><a href="#listing-bot">Listing Bot</a><a href="#pricing">Pricing</a><a href="#tutorials">Tutorials</a><a href="https://buyerpilot.pages.dev/blog.html">Blog</a><a href="#faq">FAQ</a><a href="https://buyerpilot.pages.dev/manage.html">Manage subscription</a></nav>
+<a class="btn s" href="#pricing" style="padding:9px 16px;font-size:.92rem">Start free trial</a>
+</div></header>
+
+<main id="top">
+<section class="hero" style="padding-bottom:70px"><div class="w">
+<div>
+<p class="mono">Source it. List it.</p>
+<h1 style="margin-top:12px">Find the supplier. <em>List the product.</em></h1>
+<p class="lead">Rank Alibaba and 1688 suppliers inside your browser, then turn product photos into draft listings for Shopify and WooCommerce.</p>
+<div class="go">
+<a href="#extension"><div><b>I need the right supplier</b><span>BuyerPilot extension for Chrome, Edge and Firefox</span></div><i>→</i></a>
+<a href="#listing-bot"><div><b>I need listings from photos</b><span>Listing Bot on Telegram or the web studio</span></div><i>→</i></a>
+</div></div>
+<div class="stage" aria-label="Animated demo: a product photo becomes a draft listing">
+<div class="ph"><b></b></div>
+<div class="dr"><span class="mono">Draft · 1 credit</span><h4>Gold Layered Pendant Necklace for Women</h4><ul><li>Adjustable 40 to 45 cm chain</li><li>Tarnish-resistant finish</li></ul><div><span class="pl">necklace</span><span class="pl">layered</span><span class="pl">gift</span></div><div class="pr"><span>Price</span><b>$24.00</b></div><span class="st">DRAFT</span></div>
+</div></div></section>
+
+<div class="tick" aria-hidden="true"><div><span>ALIBABA</span><span>1688</span><span>SHOPIFY</span><span>WOOCOMMERCE</span><span>TELEGRAM</span><span>GOOGLE SHEETS</span><span>WEBHOOKS</span><span>ALIBABA</span><span>1688</span><span>SHOPIFY</span><span>WOOCOMMERCE</span><span>TELEGRAM</span><span>GOOGLE SHEETS</span><span>WEBHOOKS</span></div></div>
+
+<section><div class="w">
+<p class="mono">The route</p><h2 style="margin-top:8px">From supplier search to a live store</h2>
+<p class="lead">Four steps. Two tools. You publish only when the draft looks right.</p>
+<div class="route">
+<div><b>1</b><h3>Rank suppliers</h3><p>Select listings on Alibaba or 1688. Get a ranked shortlist.</p></div>
+<div><b>2</b><h3>Get photos</h3><p>Collect or shoot product photos from your supplier.</p></div>
+<div><b>3</b><h3>Send to Listing Bot</h3><p>One photo or a batch, via Telegram or web studio.</p></div>
+<div><b>4</b><h3>Review, publish</h3><p>Edit the draft in your store, then go live.</p></div>
+</div></div></section>
+
+<section id="extension" style="background:#17130F0A"><div class="w">
+<p class="mono">Product 1 · Extension</p><h2 style="margin-top:8px">Stop opening 40 supplier tabs</h2>
+<div class="two"><div>
+<p class="lead" style="margin-top:0">BuyerPilot selects, scans, deduplicates and ranks suppliers using quantity-aware pricing, ratings, seller tenure and repeat-purchase signals, right on the pages you already use.</p>
+<div class="ft"><div><b>Select only relevant listings</b><span>Checkboxes on product cards exclude the wrong styles or offers.</span></div><div><b>Rank by intended quantity</b><span>Uses the price tier for your planned order, not the lowest advertised one.</span></div><div><b>Automatic deduplication</b><span>One seller cannot take several ranks through duplicate listings.</span></div><div><b>Pause for verification</b><span>If CAPTCHA appears, scanning pauses so you can complete it manually.</span></div></div>
+<div class="row"><button class="btn s" data-k="chrome">Add to Chrome</button><button class="btn" data-k="firefox">Add to Firefox</button><button class="btn" data-k="edge">Add to Edge</button></div>
+</div>
+<div><figure class="shot"><img src="https://buyerpilot.pages.dev/hero-buyerpilot.webp" alt="1688 search results with selected products and the BuyerPilot supplier ranking panel"></figure><p class="stat">12 <span>selected products</span> → 11 <span>unique suppliers</span> → 1 <span>ranked shortlist</span></p></div>
+</div><p class="fine">Actual marketplace workflow. The ranking panel stays on the Alibaba or 1688 page and can be moved anywhere on screen.</p></div></section>
+
+<section id="demo"><div class="w">
+<p class="mono">Real product demo</p><h2 style="margin-top:8px">From crowded results to a usable shortlist</h2>
+<div class="gal">
+<figure class="shot"><img src="https://buyerpilot.pages.dev/demo-1688.webp" alt="1688 search results with BuyerPilot ranking sidebar" loading="lazy"><figcaption><h3>1688 workflow</h3><p>Compare selected products without leaving the search page. English-readable names, tenure, repurchase signals and store links.</p></figcaption></figure>
+<figure class="shot"><img src="https://buyerpilot.pages.dev/demo-alibaba.webp" alt="Alibaba product page annotated with the seller data BuyerPilot extracts" loading="lazy"><figcaption><h3>Alibaba workflow</h3><p>See which signals feed the ranking: ratings, reorder rate, Trade Assurance, certification and sold count.</p></figcaption></figure>
+<figure class="shot"><img src="https://buyerpilot.pages.dev/demo-csv.webp" alt="BuyerPilot supplier comparison exported to a spreadsheet" loading="lazy"><figcaption><h3>Pro CSV export</h3><p>Keep the research file in Excel or Google Sheets: rank, score, confidence, prices and product URLs.</p></figcaption></figure>
+</div>
+<figure class="shot" style="margin-top:30px"><video controls preload="metadata" src="https://buyerpilot.pages.dev/buyerpilot-walkthrough.mp4" aria-label="BuyerPilot walkthrough from product selection to ranked suppliers"></video><figcaption><h3>The full walkthrough, narrated</h3><p class="fine" style="margin:4px 0 0">Real screen: select products, rank suppliers, review the shortlist.</p></figcaption></figure>
+</div></section>
+
+<section id="scoring" style="background:#17130F0A"><div class="w">
+<p class="mono">Transparent scoring</p><h2 style="margin-top:8px">A shortlist built from marketplace evidence</h2>
+<p class="lead">Alibaba and 1688 expose different supplier fields, so each has its own extraction and ranking. Always confirm pricing, samples and terms with the supplier before ordering.</p>
+<div class="g3">
+<div class="k"><h3>Alibaba inputs</h3><div class="chips"><span>Seller rating</span><span>Reorder rate</span><span>Years on platform</span><span>Certification</span><span>Price</span><span>Product rating</span><span>Sold count</span><span>Trade Assurance</span><span>Business type</span><span>Online revenue</span></div></div>
+<div class="k"><h3>1688 inputs</h3><div class="chips"><span>Seller rating</span><span>Repurchase rate</span><span>Price</span><span>Years on platform</span><span>Source Factory</span><span>Business type</span><span>Merchant status</span><span>Sold count</span><span>Verified membership</span></div></div>
+<div class="k"><h3>Score confidence</h3><p>Shows how much weighted data was actually available for a supplier, so you can tell a strong score from a partial-data result.</p></div>
+</div></div></section>
+
+<section><div class="w">
+<p class="mono">Built for supplier research</p><h2 style="margin-top:8px">For private label, Amazon FBA and direct importing</h2>
+<div class="g3">
+<div class="k"><h3>Alibaba supplier comparison</h3><p>Compare sellers by order quantity, ratings, tenure, repeat purchases and Trade Assurance.</p><a href="https://buyerpilot.pages.dev/alibaba-supplier-ranking.html">Read the guide →</a></div>
+<div class="k"><h3>1688 sourcing shortlists</h3><p>Turn 1688 listings into an English-readable shortlist without one seller dominating.</p><a href="https://buyerpilot.pages.dev/1688-supplier-ranking.html">Read the guide →</a></div>
+<div class="k"><h3>Amazon FBA and private label</h3><p>Use it during upstream research, then confirm samples, compliance and lead times directly.</p><a href="https://buyerpilot.pages.dev/amazon-fba-private-label-sourcing.html">Read the guide →</a></div>
+<div class="k"><h3>Manufacturer or trading company?</h3><p>Weigh business-type signals alongside price and tenure, not as a verdict on their own.</p><a href="https://buyerpilot.pages.dev/manufacturer-vs-trading-company.html">Read the guide →</a></div>
+<div class="k"><h3>Alibaba vs 1688</h3><p>How the marketplaces differ and why their analysis stays separate.</p><a href="https://buyerpilot.pages.dev/alibaba-vs-1688-sourcing.html">Read the guide →</a></div>
+<div class="k"><h3>China supplier vetting</h3><p>A practical checklist before samples and final due diligence.</p><a href="https://buyerpilot.pages.dev/china-supplier-vetting.html">Read the guide →</a></div>
+</div>
+<p class="fine">More: <a href="https://buyerpilot.pages.dev/supplier-deduplication.html">supplier deduplication</a> · <a href="https://buyerpilot.pages.dev/csv-supplier-export.html">CSV export</a> · <a href="https://buyerpilot.pages.dev/supplier-ranking-extension.html">the extension in detail</a></p>
+</div></section>
+
+<section class="dark" id="listing-bot"><div class="w">
+<p class="mono">Product 2 · Listing Bot</p><h2 style="margin-top:8px">Photo in. Draft out.</h2>
+<p class="lead">Pick how the listing should be written. Try the three modes below.</p>
+<div class="modes" role="group" aria-label="Writing mode"><button aria-pressed="true" data-m="0">Marketplace</button><button aria-pressed="false" data-m="1">D2C brand</button><button aria-pressed="false" data-m="2">Custom prompt</button></div>
+<div class="two">
+<div class="out" id="out" aria-live="polite"></div>
+<div><div class="ft"><div><b>Marketplace</b><span>Generic, high-volume keywords for search.</span></div><div><b>D2C brand</b><span>A unique, brand-led voice and keywords.</span></div><div><b>Custom prompt</b><span>Your own rules for tone, length and style.</span></div></div>
+<div class="row"><a class="btn s" data-k="bot" href="#">Open on Telegram</a><button class="btn" data-k="studio">Open web studio</button></div></div></div>
+<div class="rc"><div class="p"><b>1 credit</b>Generate a listing: title, description, bullets, tags and category.</div><div><b>0 credits</b>Edit copy, set prices, pick collections, then push the draft to your store.</div></div>
+</div></section>
+
+<section id="tutorials"><div class="w">
+<p class="mono">Learn</p><h2 style="margin-top:8px">Watch it work in minutes</h2>
+<div class="tut">
+<button class="tc" data-k="v1"><div class="th"><i>▶</i><small>2:30</small></div><div class="b"><h3>Rank your first suppliers</h3><p>Full narrated walkthrough.</p></div></button>
+<button class="tc" data-k="v2"><div class="th"><i>▶</i><small>3:00</small></div><div class="b"><h3>Connect WooCommerce</h3><p>License key, store link, first draft.</p></div></button>
+<button class="tc" data-k="v3"><div class="th"><i>▶</i><small>2:00</small></div><div class="b"><h3>Bulk photos via Telegram</h3><p>Send a batch and pick a mode.</p></div></button>
+<button class="tc" data-k="v4"><div class="th"><i>▶</i><small>2:45</small></div><div class="b"><h3>Edit prices in the studio</h3><p>Sale prices, variants and tags.</p></div></button>
+</div></div></section>
+
+<section id="pricing" style="background:#17130F0A"><div class="w">
+<p class="mono">Pricing</p><h2 style="margin-top:8px">Both tools. Prices in the open.</h2>
+<div class="tr"><div><b>Extension 7-day free trial</b><span>Up to 50 Standard ranking sessions. CSV export, Price Focused and Quality Focused ranking unlock on Pro or Founder Lifetime.</span></div><div><b>Listing Bot free trial</b><span>Start free on <a href="https://t.me/buyerpilotbot" target="_blank" rel="noopener" style="color:var(--kraft);text-decoration:underline">@buyerpilotbot</a> or <a href="https://listing-bot.hellosourcepilot.workers.dev/studio" target="_blank" rel="noopener" style="color:var(--kraft);text-decoration:underline">/studio</a> — test edits, existing products, variants, tags and draft pushes at 0 credits before topping up.</span></div></div>
+<div class="pz">
+<div class="pc"><h3>Extension</h3><span class="fine" style="margin:0">Billed in USD · launch prices</span>
+<div class="pl2"><div><b>Starter</b><span>25 sessions a day, Standard ranking, scores and confidence</span></div><em>$5<s>$20</s></em></div>
+<div class="pl2"><div><b>Pro</b><span>Unlimited sessions, all 3 ranking profiles, CSV export, priority support</span></div><em>$10<s>$40</s></em></div>
+<div class="pl2"><div><b>Founder Lifetime</b><span>First 50 customers. All Pro features plus future updates</span></div><em>$100<s>$400</s></em></div>
+<div class="row" style="margin-top:14px"><button class="btn s" data-k="chrome">Get the extension</button></div></div>
+<div class="pc"><h3>Listing Bot</h3><span class="fine" style="margin:0">Pay per listing · INR · Free trial on Telegram &amp; Studio</span>
+<p style="margin-top:14px">Listings needed</p><output id="n">100</output>
+<input id="r" type="range" min="10" max="1000" step="10" value="100" aria-label="Number of listings">
+<div class="sl"><span><b>₹9</b>to 100</span><span><b>₹8</b>to 300</span><span><b>₹7</b>to 600</span><span><b>₹6</b>to 1,000</span></div>
+<div class="sum"><div><span>Average per listing</span><b id="a2">₹9.00</b></div><div class="t"><span>Total</span><span id="a3">₹900</span></div></div>
+<div style="display:grid;gap:10px;margin:14px 0">
+<label style="display:grid;gap:4px;font-size:.84rem;font-weight:600">Email for receipt &amp; license key<input id="co-email" type="email" placeholder="you@store.com" autocomplete="email" style="width:100%;padding:10px 12px;border:2px solid var(--ink);border-radius:8px;background:#fff;font:inherit;color:var(--ink)"></label>
+<label style="display:grid;gap:4px;font-size:.84rem;font-weight:600">Existing license key (optional — tops up existing balance)<input id="co-key" type="text" placeholder="BP-..." style="width:100%;padding:10px 12px;border:2px solid var(--ink);border-radius:8px;background:#fff;font:inherit;color:var(--ink)"></label>
+</div>
+<div class="row" style="margin-top:12px"><button class="btn s" id="buy-credits-btn" type="button">Buy credits</button><a class="btn" href="https://listing-bot.hellosourcepilot.workers.dev/studio" target="_blank" rel="noopener">Try Studio free</a></div>
+<p class="fine">Only generating a listing from photos uses 1 credit. Edits, existing products, variants &amp; draft pushes cost 0 credits.</p></div>
+</div></div></section>
+
+<section style="background:#17130F0A"><div class="w" style="max-width:760px">
+<p class="mono">The founder’s story</p><h2 style="margin-top:8px">Built after too many hours of manual comparison</h2>
+<p class="lead">BuyerPilot began as a fix for a familiar sourcing problem: opening product after product, copying scattered supplier data and comparing businesses that present it differently on Alibaba and 1688. The extension keeps both marketplaces’ logic separate and turns selected listings into a structured shortlist, so your final checks go to the strongest candidates.</p>
+</div></section>
+
+<section id="faq"><div class="w">
+<p class="mono">Questions</p><h2 style="margin-top:8px">Answers before you ask</h2>
+<div class="fq"><div><h3>Extension</h3><details open><summary>How reliable is the BuyerPilot supplier ranking?</summary><p>BuyerPilot ranks the strongest suppliers using the marketplace information available during the scan, and gives you an evidence-based shortlist. Before ordering, confirm current pricing, specifications, samples and commercial terms with the supplier.</p></details><details><summary>Does Alibaba use the same calculation as 1688?</summary><p>No. Alibaba and 1688 expose different supplier fields, so BuyerPilot keeps their extraction, ranking and CSV export logic separate.</p></details><details><summary>How does automatic supplier deduplication work?</summary><p>When several selected listings belong to the same seller, BuyerPilot consolidates them into one supplier record before ranking. The supplier keeps its product links, but repeated listings cannot fill multiple positions.</p></details><details><summary>Which plans include CSV export and advanced ranking?</summary><p>Free Trial and Starter include Standard ranking. Price Focused, Quality Focused and complete CSV export are on Pro and Founder Lifetime. Locked options stay visible in the extension.</p></details><details><summary>What happens when Alibaba or 1688 shows CAPTCHA?</summary><p>BuyerPilot does not bypass verification. Scanning pauses, the page stays available, and you complete the verification manually before restarting.</p></details><details><summary>Why is complete CSV export a Pro feature?</summary><p>The CSV holds the intelligence behind the rank: prices, ratings, tenure, business type, status, repeat-purchase data, confidence and source links, so you can audit and share your research.</p></details><details><summary>What does Score Confidence mean?</summary><p>It shows how much of the weighted ranking data was available for that supplier. A lower-confidence result may still help, but review it more carefully.</p></details><details><summary>Is BuyerPilot affiliated with Alibaba or 1688?</summary><p>No. BuyerPilot is an independent extension, not endorsed by, operated by or affiliated with Alibaba.com or 1688.com.</p></details><details><summary>Which browsers are supported?</summary><p>Google Chrome, Microsoft Edge and Mozilla Firefox on desktop, from their official stores.</p></details></div><div><h3>Listing Bot</h3><details open><summary>Does Listing Bot publish products on its own?</summary><p>No. It saves drafts to Shopify or WooCommerce. You review and publish.</p></details><details><summary>What uses a credit?</summary><p>Generating a listing from a photo costs 1 credit. Editing, pricing and sending a draft to your store cost 0.</p></details><details><summary>Which stores can I connect?</summary><p>Shopify and WooCommerce, with a license key. Google Sheets and webhooks are supported.</p></details><details><summary>Do I have to type the title or details?</summary><p>No. Upload a photo and a price. The bot generates the rest and you can edit it.</p></details><details><summary>Can I set variants, SKU, tax and shipping?</summary><p>Yes. Set variant-level prices, SKU, stock, tax and shipping in the studio at no credit cost.</p></details><details><summary>Where are my product images stored?</summary><p>Images are hosted on R2 or S3 storage so drafts can link to them.</p></details><h3 style="margin-top:22px">Need help?</h3><p class="fine" style="font-size:.95rem">Email hellobuyerpilot@gmail.com or Telegram @buyerpilot.</p></div></div></div></section>
+
+<section class="fin"><div class="w"><h2>Rank your next supplier. List your next product.</h2>
+<div class="row" style="justify-content:center"><button class="btn w2" data-k="chrome">Add the extension</button><button class="btn" data-k="bot">Open Listing Bot</button></div></div></section>
+</main>
+
+<footer><div class="w"><div class="fg">
+<div><h4>BuyerPilot</h4><p>Supplier ranking and listing tools for online sellers. Independent, not affiliated with Alibaba.com or 1688.com.</p></div>
+<div><h4>Product</h4><a href="#demo">Demo</a><a href="#scoring">Scoring</a><a href="#pricing">Pricing</a><a href="https://buyerpilot.pages.dev/manage.html">Manage subscription</a><a href="https://buyerpilot.pages.dev/alibaba-supplier-ranking.html">Alibaba ranking</a><a href="https://buyerpilot.pages.dev/1688-supplier-ranking.html">1688 ranking</a><a href="https://buyerpilot.pages.dev/supplier-deduplication.html">Deduplication</a></div>
+<div><h4>Support</h4><a href="https://buyerpilot.pages.dev/tutorials.html">Tutorial videos</a><a href="https://buyerpilot.pages.dev/blog.html">Blog</a><a href="#faq">FAQ</a><a href="mailto:hellobuyerpilot@gmail.com">hellobuyerpilot@gmail.com</a><a href="https://t.me/buyerpilot">Telegram @buyerpilot</a></div>
+<div><h4>Legal</h4><a href="https://buyerpilot.pages.dev/privacy.html">Privacy Policy</a><a href="https://buyerpilot.pages.dev/terms.html">Terms of Service</a><a href="https://buyerpilot.pages.dev/refund.html">Refund Policy</a></div>
+</div><p style="margin-top:24px;font-size:.82rem">© BuyerPilot. All rights reserved. Featured on CodeHype and Smol Launch.</p></div></footer>
+<div id="toast" role="status"></div>
+
+<script>
+var CONFIG={chrome:"https://chromewebstore.google.com/detail/buyerpilot-%E2%80%93-alibaba-1688/gigofafeclimniglcoiinejhefhkmoak",edge:"https://microsoftedge.microsoft.com/addons/detail/buyerpilot-%E2%80%93-alibaba-16/dhembhggjgankceogaimilnhpibbkhbh",firefox:"https://addons.mozilla.org/en-US/firefox/addon/buyerpilot/",bot:"https://t.me/buyerpilotbot",studio:"https://listing-bot.hellosourcepilot.workers.dev/studio",checkout:"https://checkout.dodopayments.com/buy/pdt_0NkTT6dP7jmSpOUVS5xou?quantity=1&redirect_url=https%3A%2F%2Fbuyerpilot.pages.dev%2Fsuccess.html",v1:"https://buyerpilot.pages.dev/buyerpilot-walkthrough.mp4",v2:"",v3:"",v4:""};
+var $=function(i){return document.getElementById(i)},q=function(s){return document.querySelectorAll(s)};
+function toast(m){var t=$('toast');t.textContent=m;t.classList.add('on');clearTimeout(t._h);t._h=setTimeout(function(){t.classList.remove('on')},2600)}
+q('[data-k]').forEach(function(e){e.addEventListener('click',function(ev){ev.preventDefault();var u=CONFIG[e.dataset.k];if(u){window.open(u,'_blank','noopener')}else{toast(/^v\d/.test(e.dataset.k)?'Tutorial coming soon.':'Link not set yet. Add it in CONFIG at the bottom of this file.')}})});
+$('bg').onclick=function(){var o=$('nv').classList.toggle('open');this.setAttribute('aria-expanded',o)};
+q('nav a').forEach(function(a){a.onclick=function(){$('nv').classList.remove('open')}});
+var M=[{p:"Marketplace · generic keywords",t:"Women's Gold Layered Pendant Necklace, Adjustable Chain, Tarnish Free Jewelry Gift",b:["Gold plated layered pendant for women","Adjustable chain, fits most necklines","Gift for her, birthday, anniversary"]},
+{p:"D2C brand · unique voice",t:"Aurelle Layered Pendant: the everyday gold necklace made to stack",b:["Designed to layer with your favourite chains","Light enough to wear all day","Arrives gift-ready in a signature box"]},
+{p:"Custom · \"Friendly jeweller, under 60 characters\"",t:"Layered gold pendant, made to stack",b:["Warm, plain-spoken description","Short title, no hype words","Follows your own prompt rules"]}];
+function mode(i){var m=M[i];$('out').innerHTML='<div class="pm">'+m.p+'</div><span class="mono">Draft · 1 credit</span><h4>'+m.t+'</h4><ul>'+m.b.map(function(x){return'<li>'+x+'</li>'}).join('')+'</ul><div style="margin-top:12px"><span class="pl">necklace</span><span class="pl">layered</span><span class="pl">gift</span></div>';q('.modes button').forEach(function(b){b.setAttribute('aria-pressed',+b.dataset.m===i)})}
+q('.modes button').forEach(function(b){b.onclick=function(){mode(+b.dataset.m)}});mode(0);
+var r=$('r');function calc(){var n=+r.value,t=0,p=0;[[100,9],[300,8],[600,7],[1000,6]].forEach(function(x){t+=Math.max(0,Math.min(n,x[0])-p)*x[1];p=x[0]});$('n').textContent=n;$('a2').textContent='₹'+(t/n).toFixed(2);$('a3').textContent='₹'+t.toLocaleString('en-IN')}r.oninput=calc;calc();
+var WORKER_BASE="https://listing-bot.hellosourcepilot.workers.dev";
+var buyBtn=$('buy-credits-btn');
+if(buyBtn){buyBtn.addEventListener('click',async function(ev){
+  ev.preventDefault();
+  ev.stopImmediatePropagation();
+  var listings=parseInt($('r').value,10)||100;
+  var email=($('co-email').value||'').trim();
+  var licenseKey=($('co-key').value||'').trim();
+  if(!email){toast('Enter your email to continue to Dodo checkout.');$('co-email').focus();return}
+  buyBtn.disabled=true;
+  var orig=buyBtn.textContent;
+  buyBtn.textContent='Creating Dodo checkout...';
+  try{
+    var res=await fetch(WORKER_BASE+'/api/checkout/order',{
+      method:'POST',
+      headers:{'Content-Type':'application/json'},
+      body:JSON.stringify({listings:listings,email:email,existingLicenseKey:licenseKey||undefined})
+    });
+    var data=await res.json().catch(function(){return{}});
+    var url=data.checkoutUrl||data.checkout_url||data.url||data.payment_link;
+    if(!res.ok||!url)throw new Error(data.error||data.message||'Could not start Dodo checkout');
+    window.location.href=url;
+  }catch(err){
+    toast(err.message||'Checkout failed');
+    buyBtn.disabled=false;
+    buyBtn.textContent=orig;
+  }
+},true)}
+var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting)e.target.classList.add('in')})},{threshold:.4});io.observe($('rk'));
+var fq=[];q('#faq details').forEach(function(d){fq.push({"@type":"Question","name":d.querySelector('summary').textContent,"acceptedAnswer":{"@type":"Answer","text":d.querySelector('p').textContent}})});
+var s=document.createElement('script');s.type='application/ld+json';s.textContent=JSON.stringify({"@context":"https://schema.org","@type":"FAQPage","mainEntity":fq});document.head.appendChild(s);
+</script>
+</body>
+</html>
