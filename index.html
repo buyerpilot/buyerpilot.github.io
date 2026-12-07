@@ -354,8 +354,13 @@ var s=document.createElement('script');s.type='application/ld+json';s.textConten
 </script>
 <script>
 (function () {
-  if (window.__bpToggleV4) return;
-  window.__bpToggleV4 = true;
+  if (window.__bpToggleV5) return;
+  window.__bpToggleV5 = true;
+
+  const EXT_CHECKOUT = {
+    INR: "https://checkout.dodopayments.com/buy/pdt_0NtUW5r2WnnjAgvkoWm92?quantity=1",
+    USD: "https://checkout.dodopayments.com/buy/pdt_0NtVGikMU0fFZwEs4NqaG?quantity=1",
+  };
 
   const USD_SLABS = [
     { max: 100, cents: 10, label: "$0.10" },
@@ -369,7 +374,8 @@ var s=document.createElement('script');s.type='application/ld+json';s.textConten
     { max: 600, inr: 7, label: "₹7" },
     { max: 1000, inr: 6, label: "₹6" },
   ];
-  const PAIR_MAP = {
+
+  const TEXT_SWAPS = {
     INR: {
       "Billed in USD · launch prices": "Billed in INR · launch prices",
       "$5": "₹450",
@@ -378,6 +384,10 @@ var s=document.createElement('script');s.type='application/ld+json';s.textConten
       "$40": "₹3,600",
       "$100": "₹8,500",
       "$400": "₹34,000",
+      "$0.10": "₹9",
+      "$0.09": "₹8",
+      "$0.08": "₹7",
+      "$0.07": "₹6",
     },
     USD: {
       "Billed in INR · launch prices": "Billed in USD · launch prices",
@@ -387,6 +397,10 @@ var s=document.createElement('script');s.type='application/ld+json';s.textConten
       "₹3,600": "$40",
       "₹8,500": "$100",
       "₹34,000": "$400",
+      "₹9": "$0.10",
+      "₹8": "$0.09",
+      "₹7": "$0.08",
+      "₹6": "$0.07",
     },
   };
 
@@ -415,10 +429,10 @@ var s=document.createElement('script');s.type='application/ld+json';s.textConten
     };
   }
 
-  function swapExtensionTexts() {
+  function swapPricingTexts() {
     const pricing = document.getElementById("pricing");
     if (!pricing) return;
-    const map = PAIR_MAP[curr];
+    const map = TEXT_SWAPS[curr];
     const walker = document.createTreeWalker(pricing, NodeFilter.SHOW_TEXT);
     let node;
     while ((node = walker.nextNode())) {
@@ -442,7 +456,7 @@ var s=document.createElement('script');s.type='application/ld+json';s.textConten
       btn.style.color = active ? "#F3ECDF" : "#17130F";
     });
 
-    swapExtensionTexts();
+    swapPricingTexts();
 
     const slider = document.getElementById("r") || document.querySelector('#pricing input[type="range"], input[type="range"]');
     const q = calcTotals(slider ? slider.value : 100);
@@ -457,28 +471,24 @@ var s=document.createElement('script');s.type='application/ld+json';s.textConten
     }
   }
 
-  function mountToggle() {
-    document.querySelectorAll("#bp-live-curr-toggle, #bp-shared-curr-toggle").forEach((el) => el.remove());
-    if (document.getElementById("bp-curr-bar")) return;
+  function mountCommonToggle() {
+    document.querySelectorAll("#bp-live-curr-toggle, #bp-shared-curr-toggle, #bp-curr-bar").forEach((el) => el.remove());
+    if (document.getElementById("bp-common-toggle")) return;
 
-    const lbH3 = Array.from(document.querySelectorAll("#pricing h3, h3")).find(
-      (el) => el.textContent && el.textContent.trim() === "Listing Bot"
-    );
-    const target = lbH3 ? lbH3.parentElement : document.getElementById("pricing");
-    if (!target) return;
+    const pricing = document.getElementById("pricing");
+    const grid = pricing ? pricing.querySelector(".pz") || Array.from(pricing.children).find((c) => c.children && c.children.length >= 2) : null;
+    if (!pricing || !grid) return;
 
     const bar = document.createElement("div");
-    bar.id = "bp-curr-bar";
-    bar.style.cssText = "display:inline-flex;gap:8px;margin:10px 0 4px 0;";
+    bar.id = "bp-common-toggle";
+    bar.style.cssText = "display:inline-flex;gap:8px;margin:16px 0 6px 0;";
     bar.innerHTML =
-      '<button type="button" data-bp-curr="INR" style="padding:7px 14px;border:2px solid #17130F;border-radius:8px;font:600 13px sans-serif;cursor:pointer;">INR (₹)</button>' +
-      '<button type="button" data-bp-curr="USD" style="padding:7px 14px;border:2px solid #17130F;border-radius:8px;font:600 13px sans-serif;cursor:pointer;">USD ($)</button>';
+      '<button type="button" data-bp-curr="INR" style="padding:8px 16px;border:2px solid #17130F;border-radius:8px;font:600 14px sans-serif;cursor:pointer;">INR (₹)</button>' +
+      '<button type="button" data-bp-curr="USD" style="padding:8px 16px;border:2px solid #17130F;border-radius:8px;font:600 14px sans-serif;cursor:pointer;">USD ($)</button>';
 
-    if (lbH3 && lbH3.nextSibling) {
-      target.insertBefore(bar, lbH3.nextSibling);
-    } else {
-      target.prepend(bar);
-    }
+    pricing.firstElementChild
+      ? pricing.firstElementChild.insertBefore(bar, grid)
+      : pricing.insertBefore(bar, grid);
 
     bar.querySelectorAll("[data-bp-curr]").forEach((btn) => {
       btn.addEventListener("click", () => {
@@ -491,6 +501,18 @@ var s=document.createElement('script');s.type='application/ld+json';s.textConten
     if (slider) slider.addEventListener("input", () => setTimeout(renderAll, 0));
     renderAll();
   }
+
+  // Intercept "Get the extension" button inside #pricing so it opens Dodo checkout
+  document.addEventListener("click", function (ev) {
+    const btn = ev.target && ev.target.closest ? ev.target.closest("#pricing button") : null;
+    if (!btn || btn.id === "buy-credits-btn" || btn.hasAttribute("data-bp-curr")) return;
+    if (/get the extension/i.test(btn.textContent || "")) {
+      ev.preventDefault();
+      ev.stopImmediatePropagation();
+      const activeCurr = window.bpCurrency === "USD" ? "USD" : "INR";
+      window.location.href = EXT_CHECKOUT[activeCurr];
+    }
+  }, true);
 
   const origFetch = window.fetch.bind(window);
   window.fetch = async (input, init) => {
@@ -506,9 +528,9 @@ var s=document.createElement('script');s.type='application/ld+json';s.textConten
   };
 
   if (document.readyState === "loading") {
-    document.addEventListener("DOMContentLoaded", mountToggle);
+    document.addEventListener("DOMContentLoaded", mountCommonToggle);
   } else {
-    mountToggle();
+    mountCommonToggle();
   }
 })();
 </script>
