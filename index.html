@@ -1,588 +1,418 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-<link rel="canonical" href="https://buyerpilot.pages.dev/" />
-<meta charset="utf-8"/>
-<meta content="width=device-width, initial-scale=1" name="viewport"/>
-<title>BuyerPilot – Official Alibaba &amp; 1688 Supplier Comparison Extension</title>
-<meta content="BuyerPilot is the official website for the BuyerPilot browser extension that compares, deduplicates and ranks Alibaba and 1688 suppliers using quantity-aware pricing, ratings, tenure and marketplace signals." name="description"/>
-<meta content="BuyerPilot" name="author"/>
-<meta content="BuyerPilot" name="publisher"/>
-<meta content="#060b14" name="theme-color"/>
-<meta content="BuyerPilot" name="application-name"/>
-<meta content="BuyerPilot" name="apple-mobile-web-app-title"/>
-<meta content="BuyerPilot – Official Alibaba &amp; 1688 Supplier Comparison Extension" property="og:title"/>
-<meta content="BuyerPilot compares, deduplicates and ranks Alibaba and 1688 suppliers directly in your browser." property="og:description"/>
-<meta content="website" property="og:type"/>
-<meta content="BuyerPilot" property="og:site_name"/>
-<meta content="en_US" property="og:locale"/>
-<meta content="https://buyerpilot.pages.dev/" property="og:url"/>
-<meta content="https://buyerpilot.pages.dev/og-card.png" property="og:image"/>
-<meta content="1200" property="og:image:width"/>
-<meta content="630" property="og:image:height"/>
-<meta content="BuyerPilot supplier ranking extension for Alibaba and 1688" property="og:image:alt"/>
-<meta content="summary_large_image" name="twitter:card"/>
-<meta content="BuyerPilot – Official Alibaba &amp; 1688 Supplier Comparison Extension" name="twitter:title"/>
-<meta content="BuyerPilot compares, deduplicates and ranks Alibaba and 1688 suppliers directly in your browser." name="twitter:description"/>
-<meta content="https://buyerpilot.pages.dev/og-card.png" name="twitter:image"/>
-<link href="https://buyerpilot.pages.dev/" rel="canonical"/>
-<link href="favicon.svg" rel="icon" type="image/svg+xml"/>
-<link href="site.webmanifest" rel="manifest"/>
-<link href="styles.min.css?v=11.3" rel="stylesheet"/>
-<link href="https://chromewebstore.google.com/detail/buyerpilot/gigofafeclimniglcoiinejhefhkmoak" rel="me"/>
-<link href="https://microsoftedge.microsoft.com/addons/detail/buyerpilot/dhembhggjgankceogaimilnhpibbkhbh" rel="me"/>
-<link href="https://addons.mozilla.org/en-US/firefox/addon/buyerpilot/" rel="me"/>
-<script defer="" src="config.min.js?v=11.1"></script>
-<script defer="" src="analytics.min.js?v=11.0"></script>
-<script defer="" src="script.min.js?v=11.3"></script>
-<meta content="index,follow,max-image-preview:large,max-snippet:-1,max-video-preview:-1" name="robots"/>
-<meta content="index,follow,max-image-preview:large,max-snippet:-1,max-video-preview:-1" name="googlebot"/>
-<script type="application/ld+json">
-{
-  "@context": "https://schema.org",
-  "@graph": [
-    {
-      "@type": "Organization",
-      "@id": "https://buyerpilot.pages.dev/#organization",
-      "name": "BuyerPilot",
-      "alternateName": "Buyer Pilot",
-      "url": "https://buyerpilot.pages.dev/",
-      "logo": "https://buyerpilot.pages.dev/buyerpilot-icon-512.png",
-      "email": "hellobuyerpilot@gmail.com",
-      "sameAs": [
-        "https://chromewebstore.google.com/detail/buyerpilot/gigofafeclimniglcoiinejhefhkmoak",
-        "https://microsoftedge.microsoft.com/addons/detail/buyerpilot/dhembhggjgankceogaimilnhpibbkhbh",
-        "https://addons.mozilla.org/en-US/firefox/addon/buyerpilot/",
-        "https://t.me/buyerpilot"
-      ],
-      "contactPoint": {
-        "@type": "ContactPoint",
-        "contactType": "customer support",
-        "email": "hellobuyerpilot@gmail.com",
-        "availableLanguage": ["English", "Hindi"]
-      }
-    },
-    {
-      "@type": "Brand",
-      "@id": "https://buyerpilot.pages.dev/#brand",
-      "name": "BuyerPilot",
-      "alternateName": "Buyer Pilot",
-      "url": "https://buyerpilot.pages.dev/",
-      "logo": "https://buyerpilot.pages.dev/buyerpilot-icon-512.png",
-      "sameAs": [
-        "https://chromewebstore.google.com/detail/buyerpilot/gigofafeclimniglcoiinejhefhkmoak",
-        "https://microsoftedge.microsoft.com/addons/detail/buyerpilot/dhembhggjgankceogaimilnhpibbkhbh",
-        "https://addons.mozilla.org/en-US/firefox/addon/buyerpilot/"
-      ]
-    },
-    {
-      "@type": "WebSite",
-      "@id": "https://buyerpilot.pages.dev/#website",
-      "url": "https://buyerpilot.pages.dev/",
-      "name": "BuyerPilot",
-      "alternateName": "Buyer Pilot",
-      "publisher": {"@id": "https://buyerpilot.pages.dev/#organization"},
-      "inLanguage": "en",
-      "description": "Official BuyerPilot website for the Alibaba and 1688 supplier comparison and ranking browser extension."
-    },
-    {
-      "@type": "WebPage",
-      "@id": "https://buyerpilot.pages.dev/#webpage",
-      "url": "https://buyerpilot.pages.dev/",
-      "name": "BuyerPilot – Official Alibaba & 1688 Supplier Comparison Extension",
-      "isPartOf": {"@id": "https://buyerpilot.pages.dev/#website"},
-      "about": {"@id": "https://buyerpilot.pages.dev/#software"},
-      "publisher": {"@id": "https://buyerpilot.pages.dev/#organization"},
-      "inLanguage": "en"
-    },
-    {
-      "@type": "SoftwareApplication",
-      "@id": "https://buyerpilot.pages.dev/#software",
-      "name": "BuyerPilot",
-      "alternateName": "Buyer Pilot",
-      "url": "https://buyerpilot.pages.dev/",
-      "applicationCategory": "BusinessApplication",
-      "applicationSubCategory": "Supplier comparison browser extension",
-      "operatingSystem": "Windows, macOS, Linux",
-      "browserRequirements": "Google Chrome, Microsoft Edge or Mozilla Firefox",
-      "description": "BuyerPilot is a browser extension that compares, deduplicates and ranks Alibaba and 1688 suppliers using marketplace data and quantity-aware pricing.",
-      "publisher": {"@id": "https://buyerpilot.pages.dev/#organization"},
-      "brand": {"@id": "https://buyerpilot.pages.dev/#brand"},
-      "downloadUrl": "https://chromewebstore.google.com/detail/buyerpilot/gigofafeclimniglcoiinejhefhkmoak",
-      "sameAs": [
-        "https://chromewebstore.google.com/detail/buyerpilot/gigofafeclimniglcoiinejhefhkmoak",
-        "https://microsoftedge.microsoft.com/addons/detail/buyerpilot/dhembhggjgankceogaimilnhpibbkhbh",
-        "https://addons.mozilla.org/en-US/firefox/addon/buyerpilot/"
-      ]
-    },
-    {
-      "@type": "FAQPage",
-      "@id": "https://buyerpilot.pages.dev/#faq",
-      "mainEntity": [
-        {"@type":"Question","name":"How reliable is the BuyerPilot supplier ranking?","acceptedAnswer":{"@type":"Answer","text":"BuyerPilot is designed to identify and rank the strongest suppliers using the marketplace information available during the scan. It completes the time-consuming comparison work and gives you a highly useful, evidence-based shortlist. Before placing a final order, confirm current pricing, specifications, samples and commercial terms directly with the selected supplier."}},
-        {"@type":"Question","name":"Does Alibaba use the same calculation as 1688?","acceptedAnswer":{"@type":"Answer","text":"No. Alibaba and 1688 expose different supplier fields, so BuyerPilot keeps their extraction, ranking and CSV export logic separate."}},
-        {"@type":"Question","name":"How does automatic supplier deduplication work?","acceptedAnswer":{"@type":"Answer","text":"When several selected product listings belong to the same seller, BuyerPilot consolidates them into one supplier record before ranking. The supplier keeps its relevant product links, but repeated listings cannot fill multiple positions in the final shortlist."}},
-        {"@type":"Question","name":"Which plans include CSV export and advanced ranking priorities?","acceptedAnswer":{"@type":"Answer","text":"Free Trial and Starter include Standard ranking. Price Focused, Quality Focused and complete CSV export are available on Pro and Founder Lifetime. Locked options remain visible in the extension so the upgrade requirement is clear."}},
-        {"@type":"Question","name":"What happens when Alibaba or 1688 shows CAPTCHA or verification?","acceptedAnswer":{"@type":"Answer","text":"BuyerPilot does not bypass verification. Scanning pauses, the affected page remains available, and you can complete the marketplace verification manually before restarting the ranking process."}},
-        {"@type":"Question","name":"Why is complete CSV export a Pro feature?","acceptedAnswer":{"@type":"Answer","text":"The CSV contains the supplier intelligence behind the final rank: prices, ratings, tenure, business type, marketplace status, repeat-purchase data, confidence and source links. It lets you audit the comparison, keep permanent sourcing records and share research outside the browser."}},
-        {"@type":"Question","name":"What does Score Confidence mean?","acceptedAnswer":{"@type":"Answer","text":"Score Confidence shows how much of the weighted ranking data was actually available for that supplier. A lower-confidence result may still be useful, but it should be reviewed more carefully."}},
-        {"@type":"Question","name":"Is BuyerPilot affiliated with Alibaba or 1688?","acceptedAnswer":{"@type":"Answer","text":"No. BuyerPilot is an independent browser extension and is not endorsed by, operated by or affiliated with Alibaba.com or 1688.com."}},
-        {"@type":"Question","name":"Which browsers are supported?","acceptedAnswer":{"@type":"Answer","text":"BuyerPilot supports Google Chrome, Microsoft Edge and Mozilla Firefox on desktop. Official BuyerPilot listings are available in the Chrome Web Store, Microsoft Edge Add-ons and Mozilla Firefox Add-ons."}}
-      ]
-    }
-  ]
-}
-</script>
-<script defer src="support-chat.min.js?v=1.0"></script>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>BuyerPilot: rank Alibaba and 1688 suppliers, turn photos into Shopify and WooCommerce listings</title>
+<meta name="description" content="BuyerPilot ranks Alibaba and 1688 suppliers in your browser. Listing Bot turns product photos into SEO draft listings for Shopify and WooCommerce via Telegram or web studio.">
+<link rel="canonical" href="https://buyerpilot.pages.dev/">
+<meta property="og:title" content="BuyerPilot: find the supplier, list the product">
+<meta property="og:description" content="Supplier ranking for Alibaba and 1688, plus photo-to-draft listings for Shopify and WooCommerce.">
+<meta property="og:type" content="website"><meta property="og:image" content="https://buyerpilot.pages.dev/og-card.png"><meta name="twitter:card" content="summary_large_image"><link rel="icon" href="https://buyerpilot.pages.dev/favicon.svg">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"SoftwareApplication","name":"BuyerPilot","applicationCategory":"BusinessApplication","operatingSystem":"Chrome, Edge, Firefox","description":"Compare, deduplicate and rank Alibaba and 1688 suppliers, and generate draft product listings for Shopify and WooCommerce from photos.","offers":{"@type":"Offer","price":"5","priceCurrency":"USD"}}</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,800&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@500&display=swap" rel="stylesheet">
+<style>
+:root{--paper:#F3ECDF;--ink:#17130F;--stamp:#D8412B;--kraft:#B98A52;--teal:#1F6F68;--card:#FBF7EE;--mut:#5E554B;--ln:#17130F22}
+*{box-sizing:border-box;margin:0}
+html{scroll-behavior:smooth}
+body{font:16px/1.6 "IBM Plex Sans",system-ui,sans-serif;background:var(--paper);color:var(--ink)}
+h1,h2,h3{font-family:Fraunces,Georgia,serif;line-height:1.05;letter-spacing:-.02em}
+h1{font-size:clamp(2.6rem,6vw,4.6rem);font-weight:800}
+h2{font-size:clamp(1.9rem,3.6vw,3rem);font-weight:800}
+h3{font-size:1.2rem;font-weight:600}
+.mono{font:500 .78rem "IBM Plex Mono",monospace;letter-spacing:.06em;text-transform:uppercase;color:var(--stamp)}
+a{color:inherit}
+:focus-visible{outline:3px solid var(--stamp);outline-offset:2px}
+.w{max-width:1140px;margin:0 auto;padding:0 24px}
+section{padding:88px 0;scroll-margin-top:70px}
+.lead{color:var(--mut);max-width:60ch;margin-top:14px;font-size:1.05rem}
+.btn{display:inline-block;padding:13px 22px;border-radius:8px;font:600 1rem "IBM Plex Sans",sans-serif;text-decoration:none;border:2px solid var(--ink);cursor:pointer;background:none;color:var(--ink);transition:transform .15s,box-shadow .15s}
+.btn:hover{transform:translate(-2px,-2px);box-shadow:4px 4px 0 var(--ink)}
+.btn.s{background:var(--stamp);color:#fff}
+.btn.t{background:var(--teal);color:#fff}
+.row{display:flex;gap:12px;flex-wrap:wrap;margin-top:26px}
+/* header */
+header{position:sticky;top:0;z-index:30;background:var(--paper);border-bottom:2px solid var(--ink)}
+header .w{display:flex;align-items:center;gap:22px;height:62px}
+.logo{font:800 1.3rem Fraunces,serif;display:flex;gap:9px;align-items:center;text-decoration:none}
+.logo i{width:24px;height:24px;background:var(--stamp);border-radius:4px;transform:rotate(-8deg)}
+nav{display:flex;gap:4px;margin-left:12px;flex:1}
+nav a{text-decoration:none;padding:7px 12px;border-radius:6px;font-weight:500;font-size:.95rem}
+nav a:hover{background:#17130F14}
+.bg{display:none;margin-left:auto;font:inherit;border:2px solid var(--ink);background:none;border-radius:6px;padding:5px 12px;cursor:pointer}
+/* hero */
+.hero{padding:64px 0 80px;position:relative;overflow:hidden}
+.hero .w{display:grid;grid-template-columns:1.1fr 1fr;gap:56px;align-items:center}
+.hero h1 em{font-style:normal;color:var(--stamp)}
+.go{display:grid;gap:12px;margin-top:28px}
+.go a{display:grid;grid-template-columns:1fr auto;align-items:center;gap:12px;padding:16px 20px;border:2px solid var(--ink);border-radius:10px;background:var(--card);text-decoration:none;transition:transform .15s,box-shadow .15s}
+.go a:hover{transform:translate(-3px,-3px);box-shadow:6px 6px 0 var(--ink)}
+.go b{display:block;font:600 1.1rem Fraunces,serif}
+.go span{color:var(--mut);font-size:.9rem}
+.go i{font-style:normal;font-size:1.6rem;color:var(--stamp)}
+.stage{position:relative;height:420px}
+.ph{position:absolute;left:0;top:70px;width:150px;aspect-ratio:1;border-radius:12px;background:radial-gradient(circle at 30% 25%,#F6DDA4,#B98A52 75%);border:2px solid var(--ink);display:grid;place-items:center;transform:rotate(-5deg);animation:sq 9s infinite backwards}
+.ph b{width:60%;aspect-ratio:1;border-radius:50%;border:9px solid #FFF3CF;box-shadow:inset 0 0 0 3px #B98A52}
+.dr{position:absolute;right:0;top:0;width:min(330px,72%);background:var(--card);border:2px solid var(--ink);border-radius:12px;padding:20px;box-shadow:8px 8px 0 var(--ink);font-size:.88rem}
+.dr h4{font:600 1.02rem/1.25 Fraunces,serif;margin:6px 0 8px}
+.dr ul{padding-left:18px;color:var(--mut);margin-bottom:10px}
+.pl{display:inline-block;border:1.5px solid var(--ink);border-radius:99px;padding:1px 10px;margin:0 4px 4px 0;font-size:.76rem}
+.pr{display:flex;justify-content:space-between;border-top:1.5px dashed var(--ln);margin-top:8px;padding-top:8px}
+.st{position:absolute;right:-12px;bottom:-22px;border:3px solid var(--stamp);color:var(--stamp);font:800 1.1rem "IBM Plex Mono",monospace;padding:4px 12px;border-radius:6px;transform:rotate(-9deg);background:var(--paper);animation:sq 9s 6s infinite backwards}
+.dr>*{animation:sq 9s infinite backwards}
+.dr>:nth-child(1){animation-delay:1.2s}.dr>:nth-child(2){animation-delay:2s}.dr>:nth-child(3){animation-delay:3s}.dr>:nth-child(4){animation-delay:3.8s}.dr>:nth-child(5){animation-delay:4.6s}
+@keyframes sq{0%{opacity:0;transform:translateY(10px)}8%,90%{opacity:1;transform:none}100%{opacity:0}}
+.ph{animation-name:sq2}@keyframes sq2{0%{opacity:0;transform:translateX(-30px) rotate(-12deg)}8%,90%{opacity:1;transform:rotate(-5deg)}100%{opacity:0}}
+.tick{border-block:2px solid var(--ink);background:var(--ink);color:var(--paper);overflow:hidden;white-space:nowrap}
+.tick div{display:inline-block;padding:12px 0;animation:mq 28s linear infinite;font:500 .85rem "IBM Plex Mono",monospace;letter-spacing:.08em}
+.tick span{margin:0 26px}
+@keyframes mq{to{transform:translateX(-50%)}}
+/* route */
+.route{display:grid;grid-template-columns:repeat(4,1fr);gap:0;margin-top:40px;border:2px solid var(--ink);border-radius:12px;overflow:hidden;background:var(--card)}
+.route div{padding:24px;border-right:2px dashed var(--ln);position:relative}
+.route div:last-child{border:0}
+.route b{font:800 2.4rem Fraunces,serif;color:var(--stamp);display:block;line-height:1}
+.route p{color:var(--mut);font-size:.92rem;margin-top:6px}
+/* panels */
+.two{display:grid;grid-template-columns:1fr 1.1fr;gap:48px;align-items:center;margin-top:36px}
+.ft{display:grid;gap:14px;margin-top:20px}
+.ft div{border-left:4px solid var(--kraft);padding-left:14px}
+.ft b{display:block}.ft span{color:var(--mut);font-size:.94rem}
+.tbl{background:var(--card);border:2px solid var(--ink);border-radius:12px;box-shadow:8px 8px 0 var(--ink);overflow:hidden;font-size:.9rem}
+.tbl div{display:grid;grid-template-columns:24px 1.4fr 1.2fr 40px;gap:10px;padding:12px 16px;border-bottom:1.5px solid var(--ln);align-items:center}
+.tbl div:first-child{background:#17130F0D;font:500 .75rem "IBM Plex Mono",monospace;text-transform:uppercase}
+.tbl div:last-child{border:0}
+.bar{height:10px;background:#17130F14;border-radius:5px;overflow:hidden}
+.bar i{display:block;height:100%;width:0;background:var(--teal);transition:width 1.2s cubic-bezier(.2,.8,.2,1)}
+.in .bar i{width:var(--w)}
+.dark{background:var(--ink);color:var(--paper)}
+.dark .lead,.dark .ft span{color:#CFC5B4}
+.dark .btn{border-color:var(--paper);color:var(--paper)}
+.dark .btn.s{border-color:var(--stamp);color:#fff}
+.dark .btn:hover{box-shadow:4px 4px 0 var(--paper)}
+.modes{display:inline-flex;border:2px solid var(--paper);border-radius:8px;overflow:hidden;margin-top:22px}
+.modes button{font:600 .95rem "IBM Plex Sans";padding:10px 18px;background:none;border:0;color:var(--paper);cursor:pointer}
+.modes button[aria-pressed=true]{background:var(--kraft);color:var(--ink)}
+.out{background:var(--card);color:var(--ink);border-radius:12px;padding:22px;border:2px solid var(--kraft);min-height:260px}
+.out h4{font:600 1.15rem/1.25 Fraunces,serif;margin:8px 0}
+.out ul{padding-left:18px;color:var(--mut);font-size:.92rem;display:grid;gap:4px}
+.pm{background:#17130F0D;border-radius:8px;padding:10px 12px;font:500 .8rem "IBM Plex Mono",monospace;margin-bottom:6px}
+.rc{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:34px}
+.rc div{border:2px dashed #CFC5B455;border-radius:12px;padding:20px}
+.rc .p{border-color:var(--stamp);border-style:solid}
+.rc b{font:800 2rem Fraunces,serif;display:block}
+/* tutorials */
+.tut{display:grid;grid-template-columns:repeat(4,1fr);gap:18px;margin-top:34px}
+.tc{background:var(--card);border:2px solid var(--ink);border-radius:12px;overflow:hidden;cursor:pointer;text-align:left;font:inherit;color:inherit;padding:0;transition:transform .15s,box-shadow .15s}
+.tc:hover{transform:translate(-3px,-3px);box-shadow:6px 6px 0 var(--ink)}
+.th{aspect-ratio:16/10;background:linear-gradient(135deg,var(--kraft),#E7C98F);display:grid;place-items:center;border-bottom:2px solid var(--ink);position:relative}
+.th i{width:46px;height:46px;border-radius:50%;background:var(--stamp);display:grid;place-items:center;color:#fff;font-style:normal;border:2px solid var(--ink)}
+.th small{position:absolute;right:8px;bottom:8px;background:var(--ink);color:var(--paper);font:500 .72rem "IBM Plex Mono";padding:1px 7px;border-radius:4px}
+.tc div.b{padding:14px}.tc p{color:var(--mut);font-size:.86rem;margin-top:4px}
+/* pricing & currency toggle */
+.pricing-top{display:flex;justify-content:space-between;align-items:flex-end;gap:16px;flex-wrap:wrap}
+.curr-toggle{display:inline-flex;border:2px solid var(--ink);border-radius:8px;overflow:hidden;background:var(--card)}
+.curr-toggle button{font:600 .9rem "IBM Plex Sans",sans-serif;padding:9px 15px;background:none;border:0;color:var(--ink);cursor:pointer}
+.curr-toggle button[aria-pressed="true"]{background:var(--ink);color:var(--paper)}
+.pz{display:grid;grid-template-columns:1fr 1fr;gap:26px;margin-top:36px;align-items:start}
+.pc{background:var(--card);border:2px solid var(--ink);border-radius:14px;padding:26px;box-shadow:8px 8px 0 var(--ink)}
+.pc h3{font-size:1.5rem}
+.pl2{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:14px 0;border-bottom:1.5px dashed var(--ln)}
+.pl2:last-of-type{border:0}
+.pl2 b{display:block}.pl2 span{color:var(--mut);font-size:.86rem}
+.pl2 em{font:800 1.7rem Fraunces,serif;font-style:normal;white-space:nowrap}
+.pl2 s{font:400 .9rem "IBM Plex Sans";color:var(--mut);margin-left:4px}
+output{font:800 3.2rem Fraunces,serif}
+input[type=range]{width:100%;accent-color:var(--stamp);margin:12px 0}
+.sl{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;font-size:.8rem;color:var(--mut)}
+.sl span{border-top:3px solid var(--kraft);padding-top:5px}.sl b{display:block;color:var(--ink)}
+.sum{background:#17130F0D;border-radius:10px;padding:16px;margin:14px 0}
+.sum div{display:flex;justify-content:space-between;padding:4px 0}
+.sum .t{border-top:2px solid var(--ink);margin-top:6px;padding-top:10px;font:800 1.4rem Fraunces,serif}
+.fine{font-size:.8rem;color:var(--mut);margin-top:12px}
+/* faq */
+.fq{display:grid;grid-template-columns:1fr 1fr;gap:0 32px;margin-top:30px}
+details{border-bottom:2px solid var(--ink);padding:16px 0}
+summary{cursor:pointer;font:600 1.05rem Fraunces,serif;list-style:none;display:flex;justify-content:space-between;gap:12px}
+summary::after{content:"+";color:var(--stamp);font-size:1.4rem;line-height:1}
+details[open] summary::after{content:"–"}
+details p{color:var(--mut);margin-top:8px;font-size:.95rem}
+.fin{background:var(--stamp);color:#fff;text-align:center}
+.fin .btn{border-color:#fff;color:#fff}.fin .btn.w2{background:#fff;color:var(--stamp)}
+footer{background:var(--ink);color:#CFC5B4;padding:44px 0 28px;font-size:.9rem}
+.fg{display:grid;grid-template-columns:1.5fr 1fr 1fr 1fr;gap:28px}
+footer h4{color:var(--paper);font:600 1rem Fraunces,serif;margin-bottom:8px}
+footer a{display:block;text-decoration:none;padding:3px 0}footer a:hover{color:#fff}
+#toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%) translateY(80px);background:var(--ink);color:var(--paper);padding:12px 20px;border-radius:10px;border:2px solid var(--stamp);transition:transform .3s;z-index:50;font-size:.92rem}
+#toast.on{transform:translateX(-50%)}
+.shot{border:2px solid var(--ink);border-radius:12px;box-shadow:8px 8px 0 var(--ink);overflow:hidden;background:var(--card);margin:0}
+.shot img{display:block;width:100%;height:auto}
+.stat{display:flex;gap:10px;flex-wrap:wrap;align-items:baseline;margin-top:16px;font:800 1.3rem Fraunces,serif}
+.stat span{font:500 .8rem "IBM Plex Mono";color:var(--mut)}
+.gal{display:grid;grid-template-columns:repeat(3,1fr);gap:22px;margin-top:34px}
+.gal figcaption p{color:var(--mut);font-size:.88rem;margin-top:4px}
+.gal figcaption,.shot figcaption{padding:14px}
+video{width:100%;display:block;background:var(--ink)}
+.g3{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin-top:30px}
+.k{border:2px solid var(--ink);border-radius:12px;padding:20px;background:var(--card)}
+.k p{color:var(--mut);font-size:.9rem;margin-top:6px}
+.k a{color:var(--stamp);font-weight:600;text-decoration:none;display:inline-block;margin-top:8px}
+.chips{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}
+.chips span{border:1.5px solid var(--ink);border-radius:99px;padding:2px 12px;font-size:.84rem;background:var(--paper)}
+.tr{background:var(--ink);color:var(--paper);border-radius:12px;padding:18px 22px;margin-top:28px;display:flex;gap:14px;align-items:center;flex-wrap:wrap}
+.tr b{color:var(--kraft)}
+@media(max-width:880px){.gal,.g3{grid-template-columns:1fr}
+.hero .w,.two,.pz,.fq,.rc{grid-template-columns:1fr}
+.route,.tut{grid-template-columns:1fr 1fr}.fg{grid-template-columns:1fr 1fr}
+nav{display:none;position:absolute;top:62px;left:0;right:0;background:var(--paper);flex-direction:column;padding:12px 24px;border-bottom:2px solid var(--ink);margin:0}
+nav.open{display:flex}.bg{display:block}header .btn{display:none}
+.stage{height:380px}section{padding:60px 0}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.dr>*,.ph,.st{opacity:1}}
+</style>
 </head>
 <body>
-<a class="skip-link" href="#main">Skip to content</a>
-<header class="site-header">
-<div class="container nav-wrap">
-<a aria-label="BuyerPilot home" class="brand brand-primary" href="https://buyerpilot.pages.dev/">
-<span aria-hidden="true" class="brand-mark"><img alt="" height="44" src="favicon.svg" width="44"/></span>
-<span class="brand-name">BuyerPilot</span>
-</a>
-<nav aria-label="Primary navigation" class="desktop-nav compact-nav">
-<div class="nav-dropdown">
-<button aria-expanded="false" class="nav-dropdown-trigger" type="button">Product <span aria-hidden="true">▾</span></button>
-<div class="nav-dropdown-menu">
-<a href="#demo"><strong>Product demo</strong><span>See live supplier ranking</span></a>
-<a href="#features"><strong>Features</strong><span>What BuyerPilot does</span></a>
-<a href="#scoring"><strong>How scoring works</strong><span>Ranking inputs and confidence</span></a>
-<a href="tutorials.html"><strong>Tutorials</strong><span>Step-by-step guides</span></a>
-</div>
-</div>
-<a href="blog.html">Blog</a>
-<a href="#pricing">Pricing</a>
-<a href="#faq">FAQ</a>
-<a href="manage.html">Manage subscription</a>
-</nav>
-<div class="nav-actions">
-<a class="button button-primary button-small" data-checkout="trial" href="#pricing">Start free trial</a>
-<button aria-expanded="false" aria-label="Open navigation" class="menu-button" data-menu-button="" type="button"><span></span><span></span><span></span></button>
-</div>
-</div>
-<nav aria-label="Mobile navigation" class="mobile-menu" data-mobile-menu="">
-<a href="#demo">Product demo</a>
-<a href="tutorials.html">Tutorials</a>
-<a href="blog.html">Blog</a>
-<a href="#features">Features</a>
-<a href="#scoring">How scoring works</a>
-<a href="#pricing">Pricing</a>
-<a href="#faq">FAQ</a>
-<a href="manage.html">Manage subscription</a>
-<a data-checkout="trial" href="#pricing">Start 7-day free trial</a>
-</nav>
-</header>
-<main id="main">
-<section class="hero" id="top">
-<div class="container hero-grid">
-<div class="hero-copy">
-<div class="hero-badge"><span class="pulse"></span> Live supplier rankings on Alibaba + 1688</div>
-<h1><span class="gradient-text">BuyerPilot</span>: Compare and rank Alibaba &amp; 1688 suppliers with evidence, not tabs.</h1>
-<p>BuyerPilot selects, scans, automatically deduplicates and ranks suppliers using quantity-aware pricing, ratings, seller tenure, repeat-purchase signals, business information and marketplace verification—directly on the pages you already use.</p>
-<div class="hero-actions">
-<a class="button button-primary" data-checkout="trial" href="#pricing">Start 7-Day Free Trial <span aria-hidden="true">→</span></a>
-<a class="button button-secondary" href="tutorials.html">Watch tutorial videos</a>
-</div>
-<ul class="hero-points">
-<li>Standard ranking included in trial</li>
-<li>Automatic supplier deduplication</li>
-<li>Pro unlocks CSV + advanced profiles</li>
-</ul>
-</div>
-<div aria-label="BuyerPilot supplier ranking overview" class="hero-card">
-<img alt="Actual 1688 search results with selected products and the BuyerPilot supplier ranking panel" class="hero-showcase-image" height="900" src="hero-buyerpilot.webp" width="1600"/>
-<div aria-label="BuyerPilot ranking workflow" class="hero-proof-row">
-<span><b>12</b> selected products</span><i>→</i><span><b>11</b> unique suppliers</span><i>→</i><span><b>1</b> ranked shortlist</span>
-</div>
-<p class="hero-image-caption">Actual marketplace workflow. The panel stays on the Alibaba or 1688 page and can be moved anywhere on screen.</p>
-</div>
-</div>
-</section>
-<section aria-label="Product highlights" class="trust-strip">
-<div class="container trust-grid">
-<div class="trust-item"><strong>Alibaba + 1688</strong><span>Separate data and ranking logic</span></div>
-<div class="trust-item"><strong>Quantity-aware pricing</strong><span>Compare applicable product tiers</span></div>
-<div class="trust-item"><strong>Score confidence</strong><span>See when supplier data is limited</span></div>
-<div class="trust-item"><strong>Automatic deduplication</strong><span>One seller cannot occupy repeated ranks</span></div>
-</div>
-</section>
-<section class="section browser-support-section" id="browser-support">
-<div class="container">
-<div class="section-heading">
-<span class="eyebrow">Use BuyerPilot in your browser</span>
-<h2>Supported on Chrome, Microsoft Edge and Firefox</h2>
-<p>Install BuyerPilot from the official Chrome Web Store, Microsoft Edge Add-ons, or Mozilla Firefox Add-ons listings.</p>
-</div>
-<div class="browser-support-grid">
-<a class="card browser-support-card" data-browser-store="chrome" href="https://chromewebstore.google.com/detail/buyerpilot/gigofafeclimniglcoiinejhefhkmoak" rel="noopener" target="_blank">
-<span aria-hidden="true" class="browser-icon">C</span>
-<strong>Google Chrome</strong>
-<span data-store-status="">Install from Chrome Web Store</span>
-</a>
-<a class="card browser-support-card" data-browser-store="edge" href="https://microsoftedge.microsoft.com/addons/detail/buyerpilot/dhembhggjgankceogaimilnhpibbkhbh" rel="noopener" target="_blank">
-<span aria-hidden="true" class="browser-icon">E</span>
-<strong>Microsoft Edge</strong>
-<span data-store-status="">Install from Microsoft Edge Add-ons</span>
-</a>
-<a class="card browser-support-card" data-browser-store="firefox" href="https://addons.mozilla.org/en-US/firefox/addon/buyerpilot/" rel="noopener" target="_blank">
-<span aria-hidden="true" class="browser-icon">F</span>
-<strong>Mozilla Firefox</strong>
-<span data-store-status="">Install from Firefox Add-ons</span>
-</a>
-</div>
-</div>
-</section>
-<section class="section" id="demo">
-<div class="container">
-<div class="section-heading">
-<span class="eyebrow">Real product demonstration</span>
-<h2>From crowded search results to a usable supplier shortlist</h2>
-<p>BuyerPilot gathers marketplace data, ranks suppliers, and keeps the result attached to the page you are researching.</p>
-</div>
-<div class="demo-shell">
-<div aria-label="BuyerPilot demo views" class="demo-tabs" role="tablist">
-<button aria-selected="true" class="demo-tab active" data-demo-tab="ranking" role="tab" type="button">1688 ranking panel</button>
-<button aria-selected="false" class="demo-tab" data-demo-tab="alibaba" role="tab" type="button">Alibaba seller data</button>
-<button aria-selected="false" class="demo-tab" data-demo-tab="csv" role="tab" type="button">Complete CSV export</button>
-</div>
-<div class="demo-panel active" data-demo-panel="ranking" role="tabpanel">
-<div class="demo-media">
-<img alt="1688 search results with BuyerPilot ranking sidebar" height="941" src="demo-1688.webp" width="1672"/>
-<button class="demo-expand" type="button" data-open-resource="demo-1688.webp" aria-label="Open full-size demo image">Open full-size image ↗</button>
-</div>
-<div class="demo-summary">
-<div class="demo-copy">
-<span class="platform-label">1688 workflow</span>
-<h3>Compare selected products without leaving the search page</h3>
-<p>Choose relevant listings, set the ranking quantity, and review the strongest suppliers in one movable panel.</p>
-</div>
-<ul class="demo-points"><li>English-readable supplier names</li><li>Years on platform and repurchase signals</li><li>Business type and merchant status</li><li>Direct links to products and stores</li></ul>
-</div>
-</div>
-<div class="demo-panel" data-demo-panel="alibaba" role="tabpanel">
-<div class="demo-media">
-<img alt="Actual Alibaba product page annotated to show the product and seller data BuyerPilot extracts" height="941" src="demo-alibaba.webp" width="1672"/>
-<button class="demo-expand" type="button" data-open-resource="demo-alibaba.webp" aria-label="Open full-size demo image">Open full-size image ↗</button>
-</div>
-<div class="demo-summary">
-<div class="demo-copy">
-<span class="platform-label">Alibaba workflow</span>
-<h3>See exactly which Alibaba signals feed the ranking</h3>
-<p>The highlighted areas show the actual Alibaba product and seller signals BuyerPilot collects before calculating its Alibaba-specific supplier ranking.</p>
-</div>
-<ul class="demo-points"><li>Seller and product ratings</li><li>Reorder rate and years on Alibaba</li><li>Trade Assurance and certification</li><li>Business type, revenue indicators and sold count</li></ul>
-</div>
-</div>
-<div class="demo-panel" data-demo-panel="csv" role="tabpanel">
-<div class="demo-media">
-<img alt="BuyerPilot supplier comparison exported to a spreadsheet" height="941" src="demo-csv.webp" width="1672"/>
-<button class="demo-expand" type="button" data-open-resource="demo-csv.webp" aria-label="Open full-size demo image ↗">Open full-size image ↗</button>
-</div>
-<div class="demo-summary">
-<div class="demo-copy">
-<span class="platform-label">Pro data export</span>
-<h3>Keep the entire supplier research file—not only the final rank</h3>
-<p>Export the underlying data to Excel or Google Sheets so you can filter, audit, share and preserve your sourcing work.</p>
-</div>
-<ul class="demo-points"><li>Rank, score and score confidence</li><li>Pricing, ratings and seller tenure</li><li>Business type, verification and revenue fields</li><li>Store URLs and every selected product URL</li></ul>
-</div>
-</div>
-</div>
-</div>
-</section>
-<section class="section section-soft" id="tutorials-preview">
-<div class="container">
-<div class="section-heading">
-<span class="eyebrow">Real BuyerPilot walkthrough</span>
-<h2>See the complete workflow from selection to shortlist</h2>
-<p>Watch BuyerPilot working on a real marketplace screen—from selecting products and ranking suppliers to reviewing the final shortlist.</p>
-</div>
-<div class="tutorial-library-grid" style="grid-template-columns:minmax(0,920px);justify-content:center;">
-<article class="card tutorial-library-card">
-<div class="buyerpilot-video-player" data-buyerpilot-video-player>
-<video controls="" poster="buyerpilot-walkthrough-poster.webp" preload="metadata" class="buyerpilot-autoplay-video" muted>
-<source src="buyerpilot-walkthrough.mp4" type="video/mp4"/>
-</video>
-<button class="buyerpilot-video-play" type="button" aria-label="Play BuyerPilot walkthrough" data-buyerpilot-video-play>
-<span class="buyerpilot-video-play-triangle" aria-hidden="true"></span>
-</button>
-</div>
+<header><div class="w">
+<a class="logo" href="#top"><i></i>BuyerPilot</a>
+<button class="bg" id="bg" aria-expanded="false" aria-controls="nv">Menu</button>
+<nav id="nv"><a href="#extension">Extension</a><a href="#listing-bot">Listing Bot</a><a href="#pricing">Pricing</a><a href="#tutorials">Tutorials</a><a href="https://buyerpilot.pages.dev/blog.html">Blog</a><a href="#faq">FAQ</a><a href="https://buyerpilot.pages.dev/manage.html">Manage subscription</a></nav>
+<a class="btn s" href="#pricing" style="padding:9px 16px;font-size:.92rem">Start free trial</a>
+</div></header>
+
+<main id="top">
+<section class="hero" style="padding-bottom:70px"><div class="w">
 <div>
-<span>Real walkthrough</span>
-<h3>BuyerPilot from product selection to ranked suppliers</h3>
-<p>A complete real-screen demonstration with narration. See how BuyerPilot turns marketplace listings into a structured supplier shortlist.</p>
-<a href="tutorials.html">Open the full tutorial centre →</a>
+<p class="mono">Source it. List it.</p>
+<h1 style="margin-top:12px">Find the supplier. <em>List the product.</em></h1>
+<p class="lead">Rank Alibaba and 1688 suppliers inside your browser, then turn product photos into draft listings for Shopify and WooCommerce.</p>
+<div class="go">
+<a href="#extension"><div><b>I need the right supplier</b><span>BuyerPilot extension for Chrome, Edge and Firefox</span></div><i>→</i></a>
+<a href="#listing-bot"><div><b>I need listings from photos</b><span>Listing Bot on Telegram or the web studio</span></div><i>→</i></a>
+</div></div>
+<div class="stage" aria-label="Animated demo: a product photo becomes a draft listing">
+<div class="ph"><b></b></div>
+<div class="dr"><span class="mono">Draft · 1 credit</span><h4>Gold Layered Pendant Necklace for Women</h4><ul><li>Adjustable 40 to 45 cm chain</li><li>Tarnish-resistant finish</li></ul><div><span class="pl">necklace</span><span class="pl">layered</span><span class="pl">gift</span></div><div class="pr"><span>Price</span><b>$24.00</b></div><span class="st">DRAFT</span></div>
+</div></div></section>
+
+<div class="tick" aria-hidden="true"><div><span>ALIBABA</span><span>1688</span><span>SHOPIFY</span><span>WOOCOMMERCE</span><span>TELEGRAM</span><span>GOOGLE SHEETS</span><span>WEBHOOKS</span><span>ALIBABA</span><span>1688</span><span>SHOPIFY</span><span>WOOCOMMERCE</span><span>TELEGRAM</span><span>GOOGLE SHEETS</span><span>WEBHOOKS</span></div></div>
+
+<section><div class="w">
+<p class="mono">The route</p><h2 style="margin-top:8px">From supplier search to a live store</h2>
+<p class="lead">Four steps. Two tools. You publish only when the draft looks right.</p>
+<div class="route">
+<div><b>1</b><h3>Rank suppliers</h3><p>Select listings on Alibaba or 1688. Get a ranked shortlist.</p></div>
+<div><b>2</b><h3>Get photos</h3><p>Collect or shoot product photos from your supplier.</p></div>
+<div><b>3</b><h3>Send to Listing Bot</h3><p>One photo or a batch, via Telegram or web studio.</p></div>
+<div><b>4</b><h3>Review, publish</h3><p>Edit the draft in your store, then go live.</p></div>
+</div></div></section>
+
+<section id="extension" style="background:#17130F0A"><div class="w">
+<p class="mono">Product 1 · Extension</p><h2 style="margin-top:8px">Stop opening 40 supplier tabs</h2>
+<div class="two"><div>
+<p class="lead" style="margin-top:0">BuyerPilot selects, scans, deduplicates and ranks suppliers using quantity-aware pricing, ratings, seller tenure and repeat-purchase signals, right on the pages you already use.</p>
+<div class="ft"><div><b>Select only relevant listings</b><span>Checkboxes on product cards exclude the wrong styles or offers.</span></div><div><b>Rank by intended quantity</b><span>Uses the price tier for your planned order, not the lowest advertised one.</span></div><div><b>Automatic deduplication</b><span>One seller cannot take several ranks through duplicate listings.</span></div><div><b>Pause for verification</b><span>If CAPTCHA appears, scanning pauses so you can complete it manually.</span></div></div>
+<div class="row"><button class="btn s" data-k="chrome">Add to Chrome</button><button class="btn" data-k="firefox">Add to Firefox</button><button class="btn" data-k="edge">Add to Edge</button></div>
 </div>
-</article>
+<div><figure class="shot"><img src="https://buyerpilot.pages.dev/hero-buyerpilot.webp" alt="1688 search results with selected products and the BuyerPilot supplier ranking panel"></figure><p class="stat">12 <span>selected products</span> → 11 <span>unique suppliers</span> → 1 <span>ranked shortlist</span></p></div>
+</div><p class="fine">Actual marketplace workflow. The ranking panel stays on the Alibaba or 1688 page and can be moved anywhere on screen.</p></div></section>
+
+<section id="demo"><div class="w">
+<p class="mono">Real product demo</p><h2 style="margin-top:8px">From crowded results to a usable shortlist</h2>
+<div class="gal">
+<figure class="shot"><img src="https://buyerpilot.pages.dev/demo-1688.webp" alt="1688 search results with BuyerPilot ranking sidebar" loading="lazy"><figcaption><h3>1688 workflow</h3><p>Compare selected products without leaving the search page. English-readable names, tenure, repurchase signals and store links.</p></figcaption></figure>
+<figure class="shot"><img src="https://buyerpilot.pages.dev/demo-alibaba.webp" alt="Alibaba product page annotated with the seller data BuyerPilot extracts" loading="lazy"><figcaption><h3>Alibaba workflow</h3><p>See which signals feed the ranking: ratings, reorder rate, Trade Assurance, certification and sold count.</p></figcaption></figure>
+<figure class="shot"><img src="https://buyerpilot.pages.dev/demo-csv.webp" alt="BuyerPilot supplier comparison exported to a spreadsheet" loading="lazy"><figcaption><h3>Pro CSV export</h3><p>Keep the research file in Excel or Google Sheets: rank, score, confidence, prices and product URLs.</p></figcaption></figure>
 </div>
+<figure class="shot" style="margin-top:30px"><video controls preload="metadata" src="https://buyerpilot.pages.dev/buyerpilot-walkthrough.mp4" aria-label="BuyerPilot walkthrough from product selection to ranked suppliers"></video><figcaption><h3>The full walkthrough, narrated</h3><p class="fine" style="margin:4px 0 0">Real screen: select products, rank suppliers, review the shortlist.</p></figcaption></figure>
+</div></section>
+
+<section id="scoring" style="background:#17130F0A"><div class="w">
+<p class="mono">Transparent scoring</p><h2 style="margin-top:8px">A shortlist built from marketplace evidence</h2>
+<p class="lead">Alibaba and 1688 expose different supplier fields, so each has its own extraction and ranking. Always confirm pricing, samples and terms with the supplier before ordering.</p>
+<div class="g3">
+<div class="k"><h3>Alibaba inputs</h3><div class="chips"><span>Seller rating</span><span>Reorder rate</span><span>Years on platform</span><span>Certification</span><span>Price</span><span>Product rating</span><span>Sold count</span><span>Trade Assurance</span><span>Business type</span><span>Online revenue</span></div></div>
+<div class="k"><h3>1688 inputs</h3><div class="chips"><span>Seller rating</span><span>Repurchase rate</span><span>Price</span><span>Years on platform</span><span>Source Factory</span><span>Business type</span><span>Merchant status</span><span>Sold count</span><span>Verified membership</span></div></div>
+<div class="k"><h3>Score confidence</h3><p>Shows how much weighted data was actually available for a supplier, so you can tell a strong score from a partial-data result.</p></div>
+</div></div></section>
+
+<section><div class="w">
+<p class="mono">Built for supplier research</p><h2 style="margin-top:8px">For private label, Amazon FBA and direct importing</h2>
+<div class="g3">
+<div class="k"><h3>Alibaba supplier comparison</h3><p>Compare sellers by order quantity, ratings, tenure, repeat purchases and Trade Assurance.</p><a href="https://buyerpilot.pages.dev/alibaba-supplier-ranking.html">Read the guide →</a></div>
+<div class="k"><h3>1688 sourcing shortlists</h3><p>Turn 1688 listings into an English-readable shortlist without one seller dominating.</p><a href="https://buyerpilot.pages.dev/1688-supplier-ranking.html">Read the guide →</a></div>
+<div class="k"><h3>Amazon FBA and private label</h3><p>Use it during upstream research, then confirm samples, compliance and lead times directly.</p><a href="https://buyerpilot.pages.dev/amazon-fba-private-label-sourcing.html">Read the guide →</a></div>
+<div class="k"><h3>Manufacturer or trading company?</h3><p>Weigh business-type signals alongside price and tenure, not as a verdict on their own.</p><a href="https://buyerpilot.pages.dev/manufacturer-vs-trading-company.html">Read the guide →</a></div>
+<div class="k"><h3>Alibaba vs 1688</h3><p>How the marketplaces differ and why their analysis stays separate.</p><a href="https://buyerpilot.pages.dev/alibaba-vs-1688-sourcing.html">Read the guide →</a></div>
+<div class="k"><h3>China supplier vetting</h3><p>A practical checklist before samples and final due diligence.</p><a href="https://buyerpilot.pages.dev/china-supplier-vetting.html">Read the guide →</a></div>
 </div>
-</section>
-<section class="section section-soft" id="features">
-<div class="container">
-<div class="section-heading">
-<span class="eyebrow">Built for supplier research</span>
-<h2>Stop comparing suppliers across dozens of tabs</h2>
-<p>BuyerPilot turns marketplace data into a structured shortlist while keeping you in control of which products are compared.</p>
-</div>
-<div class="feature-grid">
-<article class="card feature-card"><div class="icon-box">✓</div><h3>Select only relevant listings</h3><p>Checkboxes appear on product cards so irrelevant styles, materials or offers can be excluded before ranking.</p></article>
-<article class="card feature-card"><div class="icon-box">↕</div><h3>Rank by intended quantity</h3><p>Use the price tier applicable to your planned order quantity instead of blindly selecting the lowest advertised variation.</p></article>
-<article class="card feature-card"><div class="icon-box">#</div><h3>Automatic supplier deduplication</h3><p>Multiple products from the same seller are consolidated automatically so one supplier cannot occupy several ranking positions through duplicate listings.</p></article>
-<article class="card feature-card"><div class="icon-box">◎</div><h3>Platform-specific scoring</h3><p>Alibaba and 1688 use independent extraction, ranking factors and export fields instead of forcing both marketplaces into one model.</p></article>
-<article class="card feature-card"><div class="icon-box">◔</div><h3>Pause for verification</h3><p>When a marketplace asks for CAPTCHA or browser verification, scanning pauses so you can complete it manually before restarting.</p></article>
-<article class="card feature-card"><div class="icon-box">⇩</div><h3>Export complete supplier intelligence</h3><p>Pro users can download rankings and the supporting supplier data for permanent comparison, audit and team sharing.</p></article>
-</div>
-</div>
-</section>
-<section class="section" id="how-it-works">
-<div class="container">
-<div class="section-heading">
-<span class="eyebrow">How it works</span>
-<h2>A sourcing workflow that stays inside your browser</h2>
-</div>
-<div class="steps">
-<article class="card step-card"><span class="step-number">01</span><h3>Search normally</h3><p>Open an Alibaba or 1688 keyword or image-search results page as you normally would.</p></article>
-<article class="card step-card"><span class="step-number">02</span><h3>Select and rank</h3><p>Keep the products that match your requirement, choose the order quantity, and run the ranking.</p></article>
-<article class="card step-card"><span class="step-number">03</span><h3>Review or export</h3><p>Inspect top suppliers in the panel, visit stores, or export the complete comparison file on Pro.</p></article>
-</div>
-</div>
-</section>
-<section class="section section-soft" id="scoring">
-<div class="container">
-<div class="section-heading">
-<span class="eyebrow">Transparent supplier scoring</span>
-<h2>A strong supplier shortlist, built from marketplace evidence</h2>
-<p>BuyerPilot uses available marketplace evidence and displays score confidence when data is incomplete.</p>
-</div>
-<div class="score-layout">
-<div class="card score-summary">
-<h3>Example Standard scoring factors</h3>
-<p>Weights differ by marketplace because Alibaba and 1688 expose different supplier signals.</p>
-<div class="factor-list">
-<div class="factor"><div class="factor-top"><span>Seller quality signals</span><span>Ratings + repeat purchase</span></div><div class="factor-bar"><span style="width:82%"></span></div></div>
-<div class="factor"><div class="factor-top"><span>Commercial fit</span><span>Price + sold activity</span></div><div class="factor-bar"><span style="width:72%"></span></div></div>
-<div class="factor"><div class="factor-top"><span>Business credibility</span><span>Tenure + status + type</span></div><div class="factor-bar"><span style="width:68%"></span></div></div>
-<div class="factor"><div class="factor-top"><span>Available-data coverage</span><span>Score confidence</span></div><div class="factor-bar"><span style="width:88%"></span></div></div>
-</div>
-<div class="trust-note">BuyerPilot weighs the marketplace information available for each supplier to create a strong evidence-based shortlist. Before placing an order, confirm current pricing, specifications, samples and commercial terms with the selected supplier.</div>
-</div>
-<div class="score-grid">
-<article class="card platform-card">
-<span class="platform-label">Alibaba</span>
-<h3>Alibaba ranking inputs</h3>
-<p>Uses supplier and product data available across Alibaba pages and embedded marketplace information.</p>
-<div class="metric-chips"><span class="metric-chip">Seller rating</span><span class="metric-chip">Reorder rate</span><span class="metric-chip">Years on platform</span><span class="metric-chip">Certification</span><span class="metric-chip">Price</span><span class="metric-chip">Product rating</span><span class="metric-chip">Sold count</span><span class="metric-chip">Trade Assurance</span><span class="metric-chip">Business type</span><span class="metric-chip">Online revenue</span></div>
-</article>
-<article class="card platform-card">
-<span class="platform-label">1688</span>
-<h3>1688 ranking inputs</h3>
-<p>Uses 1688-specific factory, merchant and repeat-purchase signals without mixing Alibaba fields into the calculation.</p>
-<div class="metric-chips"><span class="metric-chip">Seller rating</span><span class="metric-chip">Repurchase rate</span><span class="metric-chip">Price</span><span class="metric-chip">Years on platform</span><span class="metric-chip">Source Factory</span><span class="metric-chip">Business type</span><span class="metric-chip">Merchant status</span><span class="metric-chip">Sold count</span><span class="metric-chip">Verified membership</span></div>
-</article>
-<article class="card platform-card">
-<span class="platform-label">Confidence</span>
-<h3>Know when data is limited</h3>
-<p>Score confidence reflects how much weighted supplier information was available for the comparison, helping you distinguish a strong evidence-backed score from a partial-data result.</p>
-</article>
-</div>
-</div>
-</div>
-</section>
-<section class="section" id="pricing">
-<div class="container">
-<div class="section-heading">
-<span class="eyebrow">🔥 Limited-time launch pricing</span>
-<h2>Start free. Upgrade when the supplier data becomes valuable.</h2>
-<p>Test Standard ranking for seven days, then choose the plan that matches your usage and export needs.</p>
-</div>
-<div class="pricing-top-note"><strong>7-Day Free Trial:</strong> up to 50 Standard ranking sessions. CSV export, Price Focused and Quality Focused ranking remain locked until Pro or Founder Lifetime.</div>
-<div aria-label="Plan feature access" class="plan-unlock-grid">
-<div><strong>Free Trial</strong><span>Standard ranking · 50 total sessions</span><em>CSV and advanced profiles locked</em></div>
-<div><strong>Starter</strong><span>Standard ranking · 25 sessions/day</span><em>CSV and advanced profiles locked</em></div>
-<div class="unlocked"><strong>Pro</strong><span>Unlimited + all three profiles</span><em>CSV export unlocked</em></div>
-<div class="unlocked"><strong>Founder Lifetime</strong><span>Unlimited + all three profiles</span><em>CSV export unlocked forever</em></div>
-</div>
-<div class="pricing-grid">
-<article class="card price-card">
-<span class="discount-badge">🔥 Launch offer · 75% off</span>
-<h3 class="price-name">Starter</h3>
-<div class="price-row"><span class="price-current">$5</span><span class="price-period">/month</span></div>
-<div class="price-regular">Regular price <s>$20/month</s></div>
-<p>For individual buyers who need reliable rankings during regular product research.</p>
-<ul>
-<li>Alibaba + 1688 support</li>
-<li>25 ranking sessions per day</li>
-<li>Supplier scores and rank positions</li>
-<li>Standard ranking</li>
-<li>Score confidence and product links</li>
-<li class="not-included">CSV export — Pro only</li>
-<li class="not-included">Price Focused ranking — Pro only</li>
-<li class="not-included">Quality Focused ranking — Pro only</li>
-</ul>
-<a class="button button-secondary button-block" data-checkout="starter" href="#">Get Starter for $5 →</a>
-</article>
-<article class="card price-card featured">
-<span class="popular-badge">Best value</span>
-<span class="discount-badge">🔥 Launch offer · 75% off</span>
-<h3 class="price-name">Pro</h3>
-<div class="price-row"><span class="price-current">$10</span><span class="price-period">/month</span></div>
-<div class="price-regular">Regular price <s>$40/month</s></div>
-<p>For serious sourcing research, ongoing comparisons and permanent supplier records.</p>
-<div class="csv-highlight"><strong>Export complete supplier intelligence to CSV</strong><span>Keep every ranking, price, rating, business signal and product link in Excel or Google Sheets.</span></div>
-<ul>
-<li>Everything in Starter</li>
-<li>Unlimited ranking sessions</li>
-<li>Standard, Price Focused and Quality Focused ranking</li>
-<li>Full supplier data export to CSV</li>
-<li>Save, filter and compare in Excel</li>
-<li>Share sourcing files with your team</li>
-<li>Priority support</li>
-</ul>
-<a class="button button-primary button-block" data-checkout="pro" href="#">Get Pro for $10 →</a>
-</article>
-<article class="card price-card">
-<span class="discount-badge">🔥 Founder launch offer · 75% off</span>
-<h3 class="price-name">Founder Lifetime</h3>
-<div class="price-row"><span class="price-current">$100</span><span class="price-period">one time</span></div>
-<div class="price-regular">Regular price <s>$400</s></div>
-<p>One payment for buyers who want permanent access to the current BuyerPilot product.</p>
-<div class="csv-highlight"><strong>Complete CSV export included forever</strong><span>Keep permanent supplier intelligence files without a monthly subscription.</span></div>
-<ul>
-<li>All current Pro features</li>
-<li>Unlimited ranking sessions</li>
-<li>Standard, Price Focused and Quality Focused ranking</li>
-<li>Full supplier data export to CSV</li>
-<li>Future updates to the current extension</li>
-<li>Priority support</li>
-<li>Limited to the first 50 customers</li>
-</ul>
-<a class="button button-secondary button-block" data-checkout="lifetime" href="#">Get Lifetime for $100 — Save $300 →</a>
-</article>
-</div>
-<p class="price-footnote">Launch discounts compare against the stated regular prices BuyerPilot plans to charge after the launch promotion. Taxes may be added by the payment provider where required.</p>
-</div>
-</section>
-<section class="section section-soft" id="story">
-<div class="container">
-<div class="card founder-card">
-<div class="founder-visual"><div aria-hidden="true" class="founder-symbol">⌕</div></div>
-<div class="founder-copy">
-<span class="eyebrow">The founder's story</span>
-<h2>Built after too many hours of manual supplier comparison</h2>
-<p>BuyerPilot began as a practical solution to a familiar sourcing problem: opening product after product, copying scattered supplier information, and trying to compare businesses that present data differently across Alibaba and 1688.</p>
-<p>The extension was built to collect those signals, keep Alibaba and 1688 logic independent, and turn selected listings into a structured shortlist. It completes the time-consuming first-stage comparison and turns marketplace signals into a practical evidence-based shortlist. Buyers can then focus their final checks on the strongest candidates instead of starting from dozens of unstructured listings.</p>
+<p class="fine">More: <a href="https://buyerpilot.pages.dev/supplier-deduplication.html">supplier deduplication</a> · <a href="https://buyerpilot.pages.dev/csv-supplier-export.html">CSV export</a> · <a href="https://buyerpilot.pages.dev/supplier-ranking-extension.html">the extension in detail</a></p>
+</div></section>
+
+<section class="dark" id="listing-bot"><div class="w">
+<p class="mono">Product 2 · Listing Bot</p><h2 style="margin-top:8px">Photo in. Draft out.</h2>
+<p class="lead">Pick how the listing should be written. Try the three modes below.</p>
+<div class="modes" role="group" aria-label="Writing mode"><button aria-pressed="true" data-m="0">Marketplace</button><button aria-pressed="false" data-m="1">D2C brand</button><button aria-pressed="false" data-m="2">Custom prompt</button></div>
+<div class="two">
+<div class="out" id="out" aria-live="polite"></div>
+<div><div class="ft"><div><b>Marketplace</b><span>Generic, high-volume keywords for search.</span></div><div><b>D2C brand</b><span>A unique, brand-led voice and keywords.</span></div><div><b>Custom prompt</b><span>Your own rules for tone, length and style.</span></div></div>
+<div class="row"><a class="btn s" data-k="bot" href="#">Open on Telegram</a><button class="btn" data-k="studio">Open web studio</button></div></div></div>
+<div class="rc"><div class="p"><b>1 credit</b>Generate a listing: title, description, bullets, tags and category.</div><div><b>0 credits</b>Edit copy, set prices, pick collections, then push the draft to your store.</div></div>
+</div></section>
+
+<section id="tutorials"><div class="w">
+<p class="mono">Learn</p><h2 style="margin-top:8px">Watch it work in minutes</h2>
+<div class="tut">
+<button class="tc" data-k="v1"><div class="th"><i>▶</i><small>2:30</small></div><div class="b"><h3>Rank your first suppliers</h3><p>Full narrated walkthrough.</p></div></button>
+<button class="tc" data-k="v2"><div class="th"><i>▶</i><small>3:00</small></div><div class="b"><h3>Connect WooCommerce</h3><p>License key, store link, first draft.</p></div></button>
+<button class="tc" data-k="v3"><div class="th"><i>▶</i><small>2:00</small></div><div class="b"><h3>Bulk photos via Telegram</h3><p>Send a batch and pick a mode.</p></div></button>
+<button class="tc" data-k="v4"><div class="th"><i>▶</i><small>2:45</small></div><div class="b"><h3>Edit prices in the studio</h3><p>Sale prices, variants and tags.</p></div></button>
+</div></div></section>
+
+<section id="pricing" style="background:#17130F0A"><div class="w">
+<div class="pricing-top">
+<div><p class="mono">Pricing</p><h2 style="margin-top:8px">Both tools. Prices in the open.</h2></div>
+<div class="curr-toggle" role="group" aria-label="Currency toggle">
+<button type="button" id="curr-inr" data-curr="INR" aria-pressed="true">INR (₹)</button>
+<button type="button" id="curr-usd" data-curr="USD" aria-pressed="false">USD ($)</button>
 </div>
 </div>
+<div class="tr"><div><b>Extension 7-day free trial</b><span>Up to 50 Standard ranking sessions. CSV export, Price Focused and Quality Focused ranking unlock on Pro or Founder Lifetime.</span></div><div><b>Listing Bot free trial</b><span>Start free on <a href="https://t.me/buyerpilotbot" target="_blank" rel="noopener" style="color:var(--kraft);text-decoration:underline">@buyerpilotbot</a> or <a href="https://listing-bot.hellosourcepilot.workers.dev/studio" target="_blank" rel="noopener" style="color:var(--kraft);text-decoration:underline">/studio</a> — test edits, existing products, variants, tags and draft pushes at 0 credits before topping up.</span></div></div>
+<div class="pz">
+<div class="pc"><h3>Extension</h3><span class="fine" id="ext-currency-note" style="margin:0">Billed in INR · launch prices</span>
+<div class="pl2"><div><b>Starter</b><span>25 sessions a day, Standard ranking, scores and confidence</span></div><em id="ext-starter">₹450<s>₹1,800</s></em></div>
+<div class="pl2"><div><b>Pro</b><span>Unlimited sessions, all 3 ranking profiles, CSV export, priority support</span></div><em id="ext-pro">₹900<s>₹3,600</s></em></div>
+<div class="pl2"><div><b>Founder Lifetime</b><span>First 50 customers. All Pro features plus future updates</span></div><em id="ext-founder">₹8,500<s>₹34,000</s></em></div>
+<div class="row" style="margin-top:14px"><button class="btn s" data-k="chrome">Get the extension</button></div></div>
+<div class="pc"><h3>Listing Bot</h3><span class="fine" id="lb-currency-note" style="margin:0">Pay per listing · INR · Free trial on Telegram &amp; Studio</span>
+<p style="margin-top:14px">Listings needed</p><output id="n">100</output>
+<input id="r" type="range" min="10" max="1000" step="10" value="100" aria-label="Number of listings">
+<div class="sl" id="lb-slabs"><span><b>₹9</b>to 100</span><span><b>₹8</b>to 300</span><span><b>₹7</b>to 600</span><span><b>₹6</b>to 1,000</span></div>
+<div class="sum"><div><span>Average per listing</span><b id="a2">₹9.00</b></div><div class="t"><span>Total</span><span id="a3">₹900</span></div></div>
+<div style="display:grid;gap:10px;margin:14px 0">
+<label style="display:grid;gap:4px;font-size:.84rem;font-weight:600">Email for receipt &amp; license key<input id="co-email" type="email" placeholder="you@store.com" autocomplete="email" style="width:100%;padding:10px 12px;border:2px solid var(--ink);border-radius:8px;background:#fff;font:inherit;color:var(--ink)"></label>
+<label style="display:grid;gap:4px;font-size:.84rem;font-weight:600">Existing license key (optional — tops up existing balance)<input id="co-key" type="text" placeholder="BP-..." style="width:100%;padding:10px 12px;border:2px solid var(--ink);border-radius:8px;background:#fff;font:inherit;color:var(--ink)"></label>
 </div>
-</section>
-<section class="section" id="sourcing-use-cases">
-<div class="container">
-<div class="section-heading">
-<span class="eyebrow">Alibaba, 1688 &amp; China sourcing research</span>
-<h2>Supplier comparison for private label, Amazon FBA and direct importing</h2>
-<p>BuyerPilot helps buyers structure the first stage of supplier research on Alibaba and 1688. It is useful when you need to quickly evaluate suppliers, filter noise, and create a verified shortlist.</p>
-</div>
-<div class="seo-topic-grid">
-<article class="card seo-topic-card">
-<strong>Alibaba supplier comparison &amp; research</strong>
-<span>Compare selected Alibaba sellers using intended order quantity, ratings, years on platform, repeat-purchase signals, Trade Assurance and available business information.</span>
-</article>
-<article class="card seo-topic-card">
-<strong>1688 sourcing &amp; China supplier shortlisting</strong>
-<span>Turn selected 1688 listings into an English-readable supplier shortlist while keeping duplicate products from the same seller from dominating the results.</span>
-</article>
-<article class="card seo-topic-card">
-<strong>Amazon FBA &amp; private-label supplier sourcing</strong>
-<span>Use BuyerPilot during upstream supplier research when sourcing private-label inventory from Alibaba or 1688. Confirm samples, compliance, quotations, lead times and commercial terms directly with suppliers.</span>
-</article>
-<article class="card seo-topic-card">
-<strong>Manufacturer vs trading-company research</strong>
-<span>Review available business-type signals alongside price, tenure and marketplace status instead of treating one badge or headline number as a complete supplier-vetting decision.</span>
-</article>
-</div>
-</div>
-</section>
-<section class="section seo-topic-section" id="supplier-guides">
-<div class="container">
-<div class="section-heading">
-<span class="eyebrow">Supplier sourcing guides</span>
-<h2>Learn the exact workflow for each marketplace</h2>
-<p>BuyerPilot uses separate extraction and processing for Alibaba and 1688. These focused guides explain what the extension reads, how duplicate suppliers are handled and how the final shortlist is produced.</p>
-</div>
-<div class="seo-topic-grid">
-<a class="card seo-topic-card" href="alibaba-supplier-ranking.html"><strong>Alibaba supplier ranking</strong><span>Compare product pricing, seller ratings, tenure, Trade Assurance and available business signals.</span></a>
-<a class="card seo-topic-card" href="1688-supplier-ranking.html"><strong>1688 supplier ranking</strong><span>Turn Chinese marketplace listings into an English-readable supplier shortlist.</span></a>
-<a class="card seo-topic-card" href="supplier-deduplication.html"><strong>Automatic supplier deduplication</strong><span>Prevent repeated products from the same seller from occupying multiple ranks.</span></a>
-<a class="card seo-topic-card" href="supplier-ranking-extension.html"><strong>Supplier ranking browser extension</strong><span>Understand the complete browser workflow, security model and plan options.</span></a>
-<a class="card seo-topic-card" href="csv-supplier-export.html"><strong>Supplier CSV export</strong><span>Keep ranking inputs, links and supplier research in Excel or Google Sheets.</span></a>
-<a class="card seo-topic-card" href="china-supplier-vetting.html"><strong>China supplier vetting &amp; shortlisting</strong><span>A practical supplier-vetting checklist for Alibaba and 1688 research before samples and final due diligence.</span></a>
-<a class="card seo-topic-card" href="amazon-fba-private-label-sourcing.html"><strong>Amazon FBA &amp; private-label sourcing</strong><span>Compare upstream Alibaba and 1688 suppliers for private-label and e-commerce inventory sourcing.</span></a>
-<a class="card seo-topic-card" href="alibaba-vs-1688-sourcing.html"><strong>Alibaba vs 1688 sourcing</strong><span>Understand how the marketplaces differ and why BuyerPilot keeps their supplier analysis separate.</span></a>
-<a class="card seo-topic-card" href="manufacturer-vs-trading-company.html"><strong>Manufacturer vs trading company</strong><span>Use business-type indicators as one part of a broader supplier comparison, not as a stand-alone verdict.</span></a>
-</div>
-</div>
-</section>
-<section class="section" id="faq">
-<div class="container">
-<div class="section-heading">
-<span class="eyebrow">Frequently asked questions</span>
-<h2>What buyers should know before using BuyerPilot</h2>
-</div>
-<div class="faq-list">
-<details><summary>How reliable is the BuyerPilot supplier ranking?</summary><p>BuyerPilot is designed to identify and rank the strongest suppliers using the marketplace information available during the scan. It completes the time-consuming comparison work and gives you a highly useful, evidence-based shortlist. Before placing a final order, confirm current pricing, specifications, samples and commercial terms directly with the selected supplier.</p></details>
-<details><summary>Does Alibaba use the same calculation as 1688?</summary><p>No. Alibaba and 1688 expose different supplier fields, so BuyerPilot keeps their extraction, ranking and CSV export logic separate.</p></details>
-<details><summary>How does automatic supplier deduplication work?</summary><p>When several selected product listings belong to the same seller, BuyerPilot consolidates them into one supplier record before ranking. The supplier keeps its relevant product links, but repeated listings cannot fill multiple positions in the final shortlist.</p></details>
-<details><summary>Which plans include CSV export and advanced ranking priorities?</summary><p>Free Trial and Starter include Standard ranking. Price Focused, Quality Focused and complete CSV export are available on Pro and Founder Lifetime. Locked options remain visible in the extension so the upgrade requirement is clear.</p></details>
-<details><summary>What happens when Alibaba or 1688 shows CAPTCHA or verification?</summary><p>BuyerPilot does not bypass verification. Scanning pauses, the affected page remains available, and you can complete the marketplace verification manually before restarting the ranking process.</p></details>
-<details><summary>Why is complete CSV export a Pro feature?</summary><p>The CSV contains the supplier intelligence behind the final rank: prices, ratings, tenure, business type, marketplace status, repeat-purchase data, confidence and source links. It lets you audit the comparison, keep permanent sourcing records and share research outside the browser.</p></details>
-<details><summary>What does Score Confidence mean?</summary><p>Score Confidence shows how much of the weighted ranking data was actually available for that supplier. A lower-confidence result may still be useful, but it should be reviewed more carefully.</p></details>
-<details><summary>Is BuyerPilot affiliated with Alibaba or 1688?</summary><p>No. BuyerPilot is an independent browser extension and is not endorsed by, operated by or affiliated with Alibaba.com or 1688.com.</p></details>
-<details><summary>Which browsers are supported?</summary><p>BuyerPilot supports Google Chrome, Microsoft Edge and Mozilla Firefox on desktop. Official BuyerPilot listings are live in the Chrome Web Store, Microsoft Edge Add-ons and Mozilla Firefox Add-ons.</p></details>
-</div>
-</div>
-</section>
-<section class="section">
-<div class="container">
-<div class="final-cta">
-<span class="eyebrow">Start with Standard ranking</span>
-<h2>Test Standard supplier ranking for seven days</h2>
-<p>Use up to 50 Standard ranking sessions, then upgrade to Pro when you need CSV export, Price Focused or Quality Focused ranking.</p>
-<div class="hero-actions" style="justify-content:center; margin-bottom:0">
-<a class="button button-primary" data-checkout="trial" href="#">Start 7-Day Free Trial</a>
-<a class="button button-secondary" href="#demo">Review the demo again</a>
-</div>
-</div>
-</div>
-</section>
+<div class="row" style="margin-top:12px"><button class="btn s" id="buy-credits-btn" type="button">Buy credits</button><a class="btn" href="https://listing-bot.hellosourcepilot.workers.dev/studio" target="_blank" rel="noopener">Try Studio free</a></div>
+<p class="fine">Only generating a listing from photos uses 1 credit. Edits, existing products, variants &amp; draft pushes cost 0 credits.</p></div>
+</div></div></section>
+
+<section style="background:#17130F0A"><div class="w" style="max-width:760px">
+<p class="mono">The founder’s story</p><h2 style="margin-top:8px">Built after too many hours of manual comparison</h2>
+<p class="lead">BuyerPilot began as a fix for a familiar sourcing problem: opening product after product, copying scattered supplier data and comparing businesses that present it differently on Alibaba and 1688. The extension keeps both marketplaces’ logic separate and turns selected listings into a structured shortlist, so your final checks go to the strongest candidates.</p>
+</div></section>
+
+<section id="faq"><div class="w">
+<p class="mono">Questions</p><h2 style="margin-top:8px">Answers before you ask</h2>
+<div class="fq"><div><h3>Extension</h3><details open><summary>How reliable is the BuyerPilot supplier ranking?</summary><p>BuyerPilot ranks the strongest suppliers using the marketplace information available during the scan, and gives you an evidence-based shortlist. Before ordering, confirm current pricing, specifications, samples and commercial terms with the supplier.</p></details><details><summary>Does Alibaba use the same calculation as 1688?</summary><p>No. Alibaba and 1688 expose different supplier fields, so BuyerPilot keeps their extraction, ranking and CSV export logic separate.</p></details><details><summary>How does automatic supplier deduplication work?</summary><p>When several selected listings belong to the same seller, BuyerPilot consolidates them into one supplier record before ranking. The supplier keeps its product links, but repeated listings cannot fill multiple positions.</p></details><details><summary>Which plans include CSV export and advanced ranking?</summary><p>Free Trial and Starter include Standard ranking. Price Focused, Quality Focused and complete CSV export are on Pro and Founder Lifetime. Locked options stay visible in the extension.</p></details><details><summary>What happens when Alibaba or 1688 shows CAPTCHA?</summary><p>BuyerPilot does not bypass verification. Scanning pauses, the page stays available, and you complete the verification manually before restarting.</p></details><details><summary>Why is complete CSV export a Pro feature?</summary><p>The CSV holds the intelligence behind the rank: prices, ratings, tenure, business type, status, repeat-purchase data, confidence and source links, so you can audit and share your research.</p></details><details><summary>What does Score Confidence mean?</summary><p>It shows how much of the weighted ranking data was available for that supplier. A lower-confidence result may still help, but review it more carefully.</p></details><details><summary>Is BuyerPilot affiliated with Alibaba or 1688?</summary><p>No. BuyerPilot is an independent extension, not endorsed by, operated by or affiliated with Alibaba.com or 1688.com.</p></details><details><summary>Which browsers are supported?</summary><p>Google Chrome, Microsoft Edge and Mozilla Firefox on desktop, from their official stores.</p></details></div><div><h3>Listing Bot</h3><details open><summary>Does Listing Bot publish products on its own?</summary><p>No. It saves drafts to Shopify or WooCommerce. You review and publish.</p></details><details><summary>What uses a credit?</summary><p>Generating a listing from a photo costs 1 credit. Editing, pricing and sending a draft to your store cost 0.</p></details><details><summary>Which stores can I connect?</summary><p>Shopify and WooCommerce, with a license key. Google Sheets and webhooks are supported.</p></details><details><summary>Do I have to type the title or details?</summary><p>No. Upload a photo and a price. The bot generates the rest and you can edit it.</p></details><details><summary>Can I set variants, SKU, tax and shipping?</summary><p>Yes. Set variant-level prices, SKU, stock, tax and shipping in the studio at no credit cost.</p></details><details><summary>Where are my product images stored?</summary><p>Images are hosted on R2 or S3 storage so drafts can link to them.</p></details><h3 style="margin-top:22px">Need help?</h3><p class="fine" style="font-size:.95rem">Email hellobuyerpilot@gmail.com or Telegram @buyerpilot.</p></div></div></div></section>
+
+<section class="fin"><div class="w"><h2>Rank your next supplier. List your next product.</h2>
+<div class="row" style="justify-content:center"><button class="btn w2" data-k="chrome">Add the extension</button><button class="btn" data-k="bot">Open Listing Bot</button></div></div></section>
 </main>
-<footer class="site-footer">
-<div class="container">
-<div class="footer-grid">
-<div class="footer-brand">
-<a class="brand" href="https://buyerpilot.pages.dev/"><span aria-hidden="true" class="brand-mark"><img alt="" height="36" src="favicon.svg" width="36"/></span>BuyerPilot</a>
-<p>Supplier ranking and research tools for Alibaba and 1688. Built to help buyers compare marketplace evidence more efficiently.</p>
-</div>
-<div class="footer-col"><h4>Product</h4><a href="#demo">Product demo</a><a href="#features">Features</a><a href="#scoring">Scoring</a><a href="#pricing">Pricing</a><a href="manage.html">Manage subscription</a><a href="alibaba-supplier-ranking.html">Alibaba supplier ranking</a><a href="1688-supplier-ranking.html">1688 supplier ranking</a><a href="supplier-deduplication.html">Supplier deduplication</a></div>
-<div class="footer-col"><h4>Support</h4><a href="tutorials.html">Tutorial videos</a><a href="#faq">FAQ</a><a href="#browser-support">Chrome, Edge &amp; Firefox</a><a data-support-email="" href="mailto:hellobuyerpilot@gmail.com">hellobuyerpilot@gmail.com</a><a data-telegram-link="" href="https://t.me/buyerpilot">Telegram: @buyerpilot</a></div>
-<div class="footer-col"><h4>Legal</h4><a href="privacy.html">Privacy Policy</a><a href="terms.html">Terms of Service</a><a href="refund.html">Refund Policy</a></div>
-</div>
-<div class="footer-bottom"><span>© <span data-current-year=""></span> BuyerPilot. All rights reserved.</span><span>BuyerPilot is independent and is not affiliated with Alibaba.com or 1688.com.</span></div>
-</div>
-</footer>
-<div aria-live="polite" class="toast" data-toast="" role="status"></div>
 
-<div id="promo-badges" style="position: fixed; bottom: 20px; left: 20px; z-index: 9999; display: flex; flex-direction: column; gap: 8px; align-items: flex-start; max-width: 140px;">
-<button onclick="document.getElementById('promo-badges').style.display='none'" style="background: #333; color: #fff; border: none; border-radius: 50%; width: 22px; height: 22px; font-size: 12px; cursor: pointer; align-self: flex-start; padding: 0; line-height: 1;">✕</button>
-<a href="https://codehype.ai/product/buyerpilot?utm_source=codehype_badge" target="_blank" rel="noopener noreferrer" style="display: block; width: 100%;">
-<img src="https://codehype.ai/badges/buyerpilot.svg?variant=find-us&v=20" alt="Featured on CodeHype" width="180" height="65" loading="lazy" decoding="async" style="display:block;border:0;width:100%;height:auto;" />
-</a>
-<a href="https://smollaunch.com" target="_blank" rel="noopener" style="display: block; width: 100%;">
-<img src="https://smollaunch.com/badges/featured.svg" alt="BuyerPilot — Featured on Smol Launch" loading="lazy" width="250" height="60" style="display:block;border:0;width:100%;height:auto;" />
-</a>
-</div>
+<footer><div class="w"><div class="fg">
+<div><h4>BuyerPilot</h4><p>Supplier ranking and listing tools for online sellers. Independent, not affiliated with Alibaba.com or 1688.com.</p></div>
+<div><h4>Product</h4><a href="#demo">Demo</a><a href="#scoring">Scoring</a><a href="#pricing">Pricing</a><a href="https://buyerpilot.pages.dev/manage.html">Manage subscription</a><a href="https://buyerpilot.pages.dev/alibaba-supplier-ranking.html">Alibaba ranking</a><a href="https://buyerpilot.pages.dev/1688-supplier-ranking.html">1688 ranking</a><a href="https://buyerpilot.pages.dev/supplier-deduplication.html">Deduplication</a></div>
+<div><h4>Support</h4><a href="https://buyerpilot.pages.dev/tutorials.html">Tutorial videos</a><a href="https://buyerpilot.pages.dev/blog.html">Blog</a><a href="#faq">FAQ</a><a href="mailto:hellobuyerpilot@gmail.com">hellobuyerpilot@gmail.com</a><a href="https://t.me/buyerpilot">Telegram @buyerpilot</a></div>
+<div><h4>Legal</h4><a href="https://buyerpilot.pages.dev/privacy.html">Privacy Policy</a><a href="https://buyerpilot.pages.dev/terms.html">Terms of Service</a><a href="https://buyerpilot.pages.dev/refund.html">Refund Policy</a></div>
+</div><p style="margin-top:24px;font-size:.82rem">© BuyerPilot. All rights reserved. Featured on CodeHype and Smol Launch.</p></div></footer>
+<div id="toast" role="status"></div>
 
+<script>
+var CONFIG={chrome:"https://chromewebstore.google.com/detail/buyerpilot-%E2%80%93-alibaba-1688/gigofafeclimniglcoiinejhefhkmoak",edge:"https://microsoftedge.microsoft.com/addons/detail/buyerpilot-%E2%80%93-alibaba-16/dhembhggjgankceogaimilnhpibbkhbh",firefox:"https://addons.mozilla.org/en-US/firefox/addon/buyerpilot/",bot:"https://t.me/buyerpilotbot",studio:"https://listing-bot.hellosourcepilot.workers.dev/studio",checkout:"https://checkout.dodopayments.com/buy/pdt_0NkTT6dP7jmSpOUVS5xou?quantity=1&redirect_url=https%3A%2F%2Fbuyerpilot.pages.dev%2Fsuccess.html",v1:"https://buyerpilot.pages.dev/buyerpilot-walkthrough.mp4",v2:"",v3:"",v4:""};
+var $=function(i){return document.getElementById(i)},q=function(s){return document.querySelectorAll(s)};
+function toast(m){var t=$('toast');t.textContent=m;t.classList.add('on');clearTimeout(t._h);t._h=setTimeout(function(){t.classList.remove('on')},2600)}
+q('[data-k]').forEach(function(e){e.addEventListener('click',function(ev){ev.preventDefault();var u=CONFIG[e.dataset.k];if(u){window.open(u,'_blank','noopener')}else{toast(/^v\d/.test(e.dataset.k)?'Tutorial coming soon.':'Link not set yet. Add it in CONFIG at the bottom of this file.')}})});
+$('bg').onclick=function(){var o=$('nv').classList.toggle('open');this.setAttribute('aria-expanded',o)};
+q('nav a').forEach(function(a){a.onclick=function(){$('nv').classList.remove('open')}});
+var M=[{p:"Marketplace · generic keywords",t:"Women's Gold Layered Pendant Necklace, Adjustable Chain, Tarnish Free Jewelry Gift",b:["Gold plated layered pendant for women","Adjustable chain, fits most necklines","Gift for her, birthday, anniversary"]},
+{p:"D2C brand · unique voice",t:"Aurelle Layered Pendant: the everyday gold necklace made to stack",b:["Designed to layer with your favourite chains","Light enough to wear all day","Arrives gift-ready in a signature box"]},
+{p:"Custom · \"Friendly jeweller, under 60 characters\"",t:"Layered gold pendant, made to stack",b:["Warm, plain-spoken description","Short title, no hype words","Follows your own prompt rules"]}];
+function mode(i){var m=M[i];$('out').innerHTML='<div class="pm">'+m.p+'</div><span class="mono">Draft · 1 credit</span><h4>'+m.t+'</h4><ul>'+m.b.map(function(x){return'<li>'+x+'</li>'}).join('')+'</ul><div style="margin-top:12px"><span class="pl">necklace</span><span class="pl">layered</span><span class="pl">gift</span></div>';q('.modes button').forEach(function(b){b.setAttribute('aria-pressed',+b.dataset.m===i)})}
+q('.modes button').forEach(function(b){b.onclick=function(){mode(+b.dataset.m)}});mode(0);
+
+var CURRENCY=(localStorage.getItem('bp_currency')==='USD')?'USD':'INR';
+var EXT_VIEW={
+  INR:{note:'Billed in INR · launch prices',starter:'₹450<s>₹1,800</s>',pro:'₹900<s>₹3,600</s>',founder:'₹8,500<s>₹34,000</s>'},
+  USD:{note:'Billed in USD · launch prices',starter:'$5<s>$20</s>',pro:'$10<s>$40</s>',founder:'$100<s>$400</s>'}
+};
+var SLAB_VIEW={
+  INR:'<span><b>₹9</b>to 100</span><span><b>₹8</b>to 300</span><span><b>₹7</b>to 600</span><span><b>₹6</b>to 1,000</span>',
+  USD:'<span><b>$0.10</b>to 100</span><span><b>$0.09</b>to 300</span><span><b>$0.08</b>to 600</span><span><b>$0.07</b>to 1,000</span>'
+};
+
+var r=$('r');
+function calc(){
+  var n=+r.value,inrTotal=0,usdCents=0,p=0;
+  [[100,9,10],[300,8,9],[600,7,8],[1000,6,7]].forEach(function(x){
+    var units=Math.max(0,Math.min(n,x[0])-p);
+    inrTotal+=units*x[1];
+    usdCents+=units*x[2];
+    p=x[0];
+  });
+  $('n').textContent=n;
+  $('lb-slabs').innerHTML=SLAB_VIEW[CURRENCY];
+  if(CURRENCY==='USD'){
+    $('lb-currency-note').textContent='Pay per listing · USD · Free trial on Telegram & Studio';
+    $('a2').textContent='$'+(usdCents/100/n).toFixed(2);
+    $('a3').textContent='$'+(usdCents/100).toFixed(2);
+  }else{
+    $('lb-currency-note').textContent='Pay per listing · INR · Free trial on Telegram & Studio';
+    $('a2').textContent='₹'+(inrTotal/n).toFixed(2);
+    $('a3').textContent='₹'+inrTotal.toLocaleString('en-IN');
+  }
+}
+
+function setCurrency(next){
+  CURRENCY=(next==='USD')?'USD':'INR';
+  localStorage.setItem('bp_currency',CURRENCY);
+  $('curr-inr').setAttribute('aria-pressed',CURRENCY==='INR'?'true':'false');
+  $('curr-usd').setAttribute('aria-pressed',CURRENCY==='USD'?'true':'false');
+  var v=EXT_VIEW[CURRENCY];
+  $('ext-currency-note').textContent=v.note;
+  $('ext-starter').innerHTML=v.starter;
+  $('ext-pro').innerHTML=v.pro;
+  $('ext-founder').innerHTML=v.founder;
+  calc();
+}
+
+$('curr-inr').onclick=function(){setCurrency('INR')};
+$('curr-usd').onclick=function(){setCurrency('USD')};
+r.oninput=calc;
+setCurrency(CURRENCY);
+
+var WORKER_BASE="https://listing-bot.hellosourcepilot.workers.dev";
+var buyBtn=$('buy-credits-btn');
+if(buyBtn){buyBtn.addEventListener('click',async function(ev){
+  ev.preventDefault();
+  ev.stopImmediatePropagation();
+  var listings=parseInt($('r').value,10)||100;
+  var email=($('co-email').value||'').trim();
+  var licenseKey=($('co-key').value||'').trim();
+  if(!email){toast('Enter your email to continue to Dodo checkout.');$('co-email').focus();return}
+  buyBtn.disabled=true;
+  var orig=buyBtn.textContent;
+  buyBtn.textContent='Creating Dodo checkout...';
+  try{
+    var res=await fetch(WORKER_BASE+'/api/checkout/order',{
+      method:'POST',
+      headers:{'Content-Type':'application/json'},
+      body:JSON.stringify({listings:listings,email:email,existingLicenseKey:licenseKey||undefined,currency:CURRENCY})
+    });
+    var data=await res.json().catch(function(){return{}});
+    var url=data.checkoutUrl||data.checkout_url||data.url||data.payment_link;
+    if(!res.ok||!url)throw new Error(data.error||data.message||'Could not start Dodo checkout');
+    window.location.href=url;
+  }catch(err){
+    toast(err.message||'Checkout failed');
+    buyBtn.disabled=false;
+    buyBtn.textContent=orig;
+  }
+},true)}
+
+var rkEl=$('rk');
+if(rkEl){var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting)e.target.classList.add('in')})},{threshold:.4});io.observe(rkEl)}
+var fq=[];q('#faq details').forEach(function(d){fq.push({"@type":"Question","name":d.querySelector('summary').textContent,"acceptedAnswer":{"@type":"Answer","text":d.querySelector('p').textContent}})});
+var s=document.createElement('script');s.type='application/ld+json';s.textContent=JSON.stringify({"@context":"https://schema.org","@type":"FAQPage","mainEntity":fq});document.head.appendChild(s);
+</script>
 </body>
 </html>
