@@ -354,8 +354,8 @@ var s=document.createElement('script');s.type='application/ld+json';s.textConten
 </script>
 <script>
 (function () {
-  if (window.__bpToggleV3) return;
-  window.__bpToggleV3 = true;
+  if (window.__bpToggleV4) return;
+  window.__bpToggleV4 = true;
 
   const USD_SLABS = [
     { max: 100, cents: 10, label: "$0.10" },
@@ -369,18 +369,24 @@ var s=document.createElement('script');s.type='application/ld+json';s.textConten
     { max: 600, inr: 7, label: "₹7" },
     { max: 1000, inr: 6, label: "₹6" },
   ];
-  const EXT = {
+  const PAIR_MAP = {
     INR: {
-      note: "Billed in INR · launch prices",
-      starter: "₹450",
-      pro: "₹900",
-      founder: "₹8,500",
+      "Billed in USD · launch prices": "Billed in INR · launch prices",
+      "$5": "₹450",
+      "$20": "₹1,800",
+      "$10": "₹900",
+      "$40": "₹3,600",
+      "$100": "₹8,500",
+      "$400": "₹34,000",
     },
     USD: {
-      note: "Billed in USD · launch prices",
-      starter: "$5",
-      pro: "$10",
-      founder: "$100",
+      "Billed in INR · launch prices": "Billed in USD · launch prices",
+      "₹450": "$5",
+      "₹1,800": "$20",
+      "₹900": "$10",
+      "₹3,600": "$40",
+      "₹8,500": "$100",
+      "₹34,000": "$400",
     },
   };
 
@@ -409,26 +415,20 @@ var s=document.createElement('script');s.type='application/ld+json';s.textConten
     };
   }
 
-  function updateExtension() {
-    const map = EXT[curr];
-    const headings = Array.from(document.querySelectorAll("#pricing h3, h3"));
-    const extH3 = headings.find((el) => el.textContent && el.textContent.trim() === "Extension");
-    const card = extH3 ? extH3.parentElement : null;
-    if (!card) return;
-
-    card.querySelectorAll("*").forEach((el) => {
-      if (el.children.length > 0 || !el.textContent) return;
-      const txt = el.textContent.trim();
-      if (txt.startsWith("Billed in ")) {
-        el.textContent = map.note;
-      } else if (txt === "$5" || txt === "₹450") {
-        el.textContent = map.starter;
-      } else if (txt === "$10" || txt === "₹900") {
-        el.textContent = map.pro;
-      } else if (txt === "$100" || txt === "₹8,500") {
-        el.textContent = map.founder;
+  function swapExtensionTexts() {
+    const pricing = document.getElementById("pricing");
+    if (!pricing) return;
+    const map = PAIR_MAP[curr];
+    const walker = document.createTreeWalker(pricing, NodeFilter.SHOW_TEXT);
+    let node;
+    while ((node = walker.nextNode())) {
+      const raw = node.nodeValue;
+      if (!raw) continue;
+      const trimmed = raw.trim();
+      if (Object.prototype.hasOwnProperty.call(map, trimmed)) {
+        node.nodeValue = raw.replace(trimmed, map[trimmed]);
       }
-    });
+    }
   }
 
   function renderAll() {
@@ -442,7 +442,7 @@ var s=document.createElement('script');s.type='application/ld+json';s.textConten
       btn.style.color = active ? "#F3ECDF" : "#17130F";
     });
 
-    updateExtension();
+    swapExtensionTexts();
 
     const slider = document.getElementById("r") || document.querySelector('#pricing input[type="range"], input[type="range"]');
     const q = calcTotals(slider ? slider.value : 100);
