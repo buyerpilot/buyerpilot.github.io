@@ -354,8 +354,8 @@ var s=document.createElement('script');s.type='application/ld+json';s.textConten
 </script>
 <script>
 (function () {
-  if (window.__bpToggleReady) return;
-  window.__bpToggleReady = true;
+  if (window.__bpToggleV2) return;
+  window.__bpToggleV2 = true;
 
   const USD_SLABS = [
     { max: 100, cents: 10, label: "$0.10" },
@@ -369,9 +369,19 @@ var s=document.createElement('script');s.type='application/ld+json';s.textConten
     { max: 600, inr: 7, label: "₹7" },
     { max: 1000, inr: 6, label: "₹6" },
   ];
-  const EXT = {
-    INR: { note: "Billed in INR · launch prices", starter: "₹450", pro: "₹900", founder: "₹8,500" },
-    USD: { note: "Billed in USD · launch prices", starter: "$5", pro: "$10", founder: "$100" },
+  const EXT_TEXT = {
+    INR: {
+      note: "Billed in INR · launch prices",
+      starter: "₹450",
+      pro: "₹900",
+      founder: "₹8,500",
+    },
+    USD: {
+      note: "Billed in USD · launch prices",
+      starter: "$5",
+      pro: "$10",
+      founder: "$100",
+    },
   };
 
   let curr = localStorage.getItem("bp_currency") === "USD" ? "USD" : "INR";
@@ -399,6 +409,29 @@ var s=document.createElement('script');s.type='application/ld+json';s.textConten
     };
   }
 
+  function updateExtensionCard() {
+    const map = EXT_TEXT[curr];
+    const extHeading = Array.from(document.querySelectorAll("h3")).find(
+      (h) => h.textContent && h.textContent.trim() === "Extension"
+    );
+    const card = extHeading ? extHeading.closest("div") : null;
+    if (!card) return;
+
+    card.querySelectorAll("p, span, small, div, em").forEach((el) => {
+      if (el.children.length > 0 || !el.textContent) return;
+      const t = el.textContent.trim();
+      if (t.includes("Billed in USD") || t.includes("Billed in INR")) {
+        el.textContent = map.note;
+      } else if (t === "$5" || t === "₹450") {
+        el.textContent = map.starter;
+      } else if (t === "$10" || t === "₹900") {
+        el.textContent = map.pro;
+      } else if (t === "$100" || t === "₹8,500") {
+        el.textContent = map.founder;
+      }
+    });
+  }
+
   function renderCurrency() {
     curr = window.bpCurrency === "USD" ? "USD" : "INR";
     localStorage.setItem("bp_currency", curr);
@@ -410,50 +443,45 @@ var s=document.createElement('script');s.type='application/ld+json';s.textConten
       btn.style.color = active ? "#F3ECDF" : "#17130F";
     });
 
-    const extMap = EXT[curr];
-    const extNote = document.getElementById("ext-currency-note");
-    if (extNote) extNote.textContent = extMap.note;
-    if (document.getElementById("ext-starter")) document.getElementById("ext-starter").textContent = extMap.starter;
-    if (document.getElementById("ext-pro")) document.getElementById("ext-pro").textContent = extMap.pro;
-    if (document.getElementById("ext-founder")) document.getElementById("ext-founder").textContent = extMap.founder;
+    updateExtensionCard();
 
     const slider = document.getElementById("r") || document.querySelector('#pricing input[type="range"], input[type="range"]');
     const q = calcTotals(slider ? slider.value : 100);
-    const slabsEl = document.getElementById("lb-slabs");
-    const lbNote = document.getElementById("lb-currency-note");
     const avgEl = document.getElementById("a2");
     const totEl = document.getElementById("a3");
-
     if (curr === "USD") {
-      if (lbNote) lbNote.textContent = "Pay per listing · USD · Free trial on Telegram & Studio";
-      if (slabsEl) slabsEl.innerHTML = USD_SLABS.map((s) => `<span><b>${s.label}</b>to ${s.max.toLocaleString("en-US")}</span>`).join("");
       if (avgEl) avgEl.textContent = "$" + q.usdAvg;
       if (totEl) totEl.textContent = "$" + q.usdTotal;
     } else {
-      if (lbNote) lbNote.textContent = "Pay per listing · INR · Free trial on Telegram & Studio";
-      if (slabsEl) slabsEl.innerHTML = INR_SLABS.map((s) => `<span><b>${s.label}</b>to ${s.max.toLocaleString("en-IN")}</span>`).join("");
       if (avgEl) avgEl.textContent = "₹" + q.inrAvg;
       if (totEl) totEl.textContent = "₹" + q.inrTotal.toLocaleString("en-IN");
     }
   }
 
-  function mountToggle() {
-    if (document.getElementById("bp-live-curr-toggle")) return;
+  function mountSharedToggle() {
+    const old = document.getElementById("bp-live-curr-toggle");
+    if (old) old.remove();
+    if (document.getElementById("bp-shared-curr-toggle")) return;
+
     const pricing = document.getElementById("pricing");
-    const buyBtn = document.getElementById("buy-credits-btn") || document.querySelector("#pricing button");
-    const anchor = buyBtn ? buyBtn.parentElement : pricing;
-    if (!anchor) return;
+    const h2 = pricing ? pricing.querySelector("h2") : null;
+    const target = h2 ? h2.parentElement : pricing;
+    if (!target) return;
 
-    const wrap = document.createElement("div");
-    wrap.id = "bp-live-curr-toggle";
-    wrap.style.cssText = "display:inline-flex;gap:8px;margin:0 0 12px 0;flex-wrap:wrap;";
-    wrap.innerHTML =
-      '<button type="button" data-bp-curr="INR" style="padding:8px 14px;border:2px solid #17130F;border-radius:8px;font:600 13px sans-serif;cursor:pointer;">INR (₹)</button>' +
-      '<button type="button" data-bp-curr="USD" style="padding:8px 14px;border:2px solid #17130F;border-radius:8px;font:600 13px sans-serif;cursor:pointer;">USD ($)</button>';
+    const bar = document.createElement("div");
+    bar.id = "bp-shared-curr-toggle";
+    bar.style.cssText = "display:inline-flex;gap:8px;margin-top:14px;align-items:center;";
+    bar.innerHTML =
+      '<button type="button" data-bp-curr="INR" style="padding:8px 16px;border:2px solid #17130F;border-radius:8px;font:600 14px sans-serif;cursor:pointer;">INR (₹)</button>' +
+      '<button type="button" data-bp-curr="USD" style="padding:8px 16px;border:2px solid #17130F;border-radius:8px;font:600 14px sans-serif;cursor:pointer;">USD ($)</button>';
 
-    anchor.insertBefore(wrap, buyBtn || anchor.firstChild);
+    if (h2 && h2.nextSibling) {
+      target.insertBefore(bar, h2.nextSibling);
+    } else {
+      target.appendChild(bar);
+    }
 
-    wrap.querySelectorAll("[data-bp-curr]").forEach((btn) => {
+    bar.querySelectorAll("[data-bp-curr]").forEach((btn) => {
       btn.addEventListener("click", () => {
         window.bpCurrency = btn.getAttribute("data-bp-curr");
         renderCurrency();
@@ -479,9 +507,9 @@ var s=document.createElement('script');s.type='application/ld+json';s.textConten
   };
 
   if (document.readyState === "loading") {
-    document.addEventListener("DOMContentLoaded", mountToggle);
+    document.addEventListener("DOMContentLoaded", mountSharedToggle);
   } else {
-    mountToggle();
+    mountSharedToggle();
   }
 })();
 </script>
