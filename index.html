@@ -114,8 +114,10 @@ nav a:hover{background:#17130F14}
 .pz{display:grid;grid-template-columns:1fr 1fr;gap:26px;margin-top:36px;align-items:start}
 .pc{background:var(--card);border:2px solid var(--ink);border-radius:14px;padding:26px;box-shadow:8px 8px 0 var(--ink)}
 .pc h3{font-size:1.5rem}
-.pl2{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:14px 0;border-bottom:1.5px dashed var(--ln)}
-.pl2:last-of-type{border:0}
+.pl2{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:14px 12px;border-bottom:1.5px dashed var(--ln);cursor:pointer;border-radius:10px;transition:background .15s,border-color .15s}
+.pl2:last-of-type{border-bottom:0}
+.pl2:hover{background:#17130F08}
+.pl2.sel{background:#D8412B14;outline:2px solid var(--stamp)}
 .pl2 b{display:block}.pl2 span{color:var(--mut);font-size:.86rem}
 .pl2 em{font:800 1.7rem Fraunces,serif;font-style:normal;white-space:nowrap}
 .pl2 s{font:400 .9rem "IBM Plex Sans";color:var(--mut);margin-left:4px}
@@ -268,11 +270,11 @@ nav.open{display:flex}.bg{display:block}header .btn{display:none}
 <p class="mono">Pricing</p><h2 style="margin-top:8px">Both tools. Prices in the open.</h2>
 <div class="tr"><div><b>Extension 7-day free trial</b><span>Up to 50 Standard ranking sessions. CSV export, Price Focused and Quality Focused ranking unlock on Pro or Founder Lifetime.</span></div><div><b>Listing Bot free trial</b><span>Start free on <a href="https://t.me/buyerpilotbot" target="_blank" rel="noopener" style="color:var(--kraft);text-decoration:underline">@buyerpilotbot</a> or <a href="https://listing-bot.hellosourcepilot.workers.dev/studio" target="_blank" rel="noopener" style="color:var(--kraft);text-decoration:underline">/studio</a> — test edits, existing products, variants, tags and draft pushes at 0 credits before topping up.</span></div></div>
 <div class="pz">
-<div class="pc"><h3>Extension</h3><span class="fine" style="margin:0">Billed in USD · launch prices</span>
-<div class="pl2"><div><b>Starter</b><span>25 sessions a day, Standard ranking, scores and confidence</span></div><em>$5<s>$20</s></em></div>
-<div class="pl2"><div><b>Pro</b><span>Unlimited sessions, all 3 ranking profiles, CSV export, priority support</span></div><em>$10<s>$40</s></em></div>
-<div class="pl2"><div><b>Founder Lifetime</b><span>First 50 customers. All Pro features plus future updates</span></div><em>$100<s>$400</s></em></div>
-<div class="row" style="margin-top:14px"><button class="btn s" data-k="chrome">Get the extension</button></div></div>
+<div class="pc" id="ext-card"><h3>Extension</h3><span class="fine" style="margin:0">Billed in USD · launch prices · tap a plan to select</span>
+<div class="pl2 sel" data-ext-plan="starter" role="button" tabindex="0" aria-pressed="true"><div><b>Starter</b><span>25 sessions a day, Standard ranking, scores and confidence</span></div><em>$5<s>$20</s></em></div>
+<div class="pl2" data-ext-plan="pro" role="button" tabindex="0" aria-pressed="false"><div><b>Pro</b><span>Unlimited sessions, all 3 ranking profiles, CSV export, priority support</span></div><em>$10<s>$40</s></em></div>
+<div class="pl2" data-ext-plan="lifetime" role="button" tabindex="0" aria-pressed="false"><div><b>Founder Lifetime</b><span>First 50 customers. All Pro features plus future updates</span></div><em>$100<s>$400</s></em></div>
+<div class="row" style="margin-top:14px"><button class="btn s" id="get-ext-btn" type="button">Get Starter</button></div></div>
 <div class="pc"><h3>Listing Bot</h3><span class="fine" style="margin:0">Pay per listing · INR · Free trial on Telegram &amp; Studio</span>
 <p style="margin-top:14px">Listings needed</p><output id="n">100</output>
 <input id="r" type="range" min="10" max="1000" step="10" value="100" aria-label="Number of listings">
@@ -316,7 +318,7 @@ $('bg').onclick=function(){var o=$('nv').classList.toggle('open');this.setAttrib
 q('nav a').forEach(function(a){a.onclick=function(){$('nv').classList.remove('open')}});
 var M=[{p:"Marketplace · generic keywords",t:"Women's Gold Layered Pendant Necklace, Adjustable Chain, Tarnish Free Jewelry Gift",b:["Gold plated layered pendant for women","Adjustable chain, fits most necklines","Gift for her, birthday, anniversary"]},
 {p:"D2C brand · unique voice",t:"Aurelle Layered Pendant: the everyday gold necklace made to stack",b:["Designed to layer with your favourite chains","Light enough to wear all day","Arrives gift-ready in a signature box"]},
-{p:"Custom · \"Friendly jeweller, under 60 characters\"",t:"Layered gold pendant, made to stack",b:["Warm, plain-spoken description","Short title, no hype words","Follows your own prompt rules"]}];
+{p:"Custom · "Friendly jeweller, under 60 characters"",t:"Layered gold pendant, made to stack",b:["Warm, plain-spoken description","Short title, no hype words","Follows your own prompt rules"]}];
 function mode(i){var m=M[i];$('out').innerHTML='<div class="pm">'+m.p+'</div><span class="mono">Draft · 1 credit</span><h4>'+m.t+'</h4><ul>'+m.b.map(function(x){return'<li>'+x+'</li>'}).join('')+'</ul><div style="margin-top:12px"><span class="pl">necklace</span><span class="pl">layered</span><span class="pl">gift</span></div>';q('.modes button').forEach(function(b){b.setAttribute('aria-pressed',+b.dataset.m===i)})}
 q('.modes button').forEach(function(b){b.onclick=function(){mode(+b.dataset.m)}});mode(0);
 var r=$('r');function calc(){var n=+r.value,t=0,p=0;[[100,9],[300,8],[600,7],[1000,6]].forEach(function(x){t+=Math.max(0,Math.min(n,x[0])-p)*x[1];p=x[0]});$('n').textContent=n;$('a2').textContent='₹'+(t/n).toFixed(2);$('a3').textContent='₹'+t.toLocaleString('en-IN')}r.oninput=calc;calc();
@@ -348,19 +350,35 @@ if(buyBtn){buyBtn.addEventListener('click',async function(ev){
     buyBtn.textContent=orig;
   }
 },true)}
-var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting)e.target.classList.add('in')})},{threshold:.4});io.observe($('rk'));
+var rkEl=$('rk');if(rkEl){var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting)e.target.classList.add('in')})},{threshold:.4});io.observe(rkEl);}
 var fq=[];q('#faq details').forEach(function(d){fq.push({"@type":"Question","name":d.querySelector('summary').textContent,"acceptedAnswer":{"@type":"Answer","text":d.querySelector('p').textContent}})});
 var s=document.createElement('script');s.type='application/ld+json';s.textContent=JSON.stringify({"@context":"https://schema.org","@type":"FAQPage","mainEntity":fq});document.head.appendChild(s);
 </script>
 <script>
 (function () {
-  if (window.__bpToggleV5) return;
-  window.__bpToggleV5 = true;
+  if (window.__bpToggleV6) return;
+  window.__bpToggleV6 = true;
 
- const EXT_CHECKOUT = {
-  INR: "https://checkout.dodopayments.com/buy/pdt_0NtaFPOhPjZO8pHK8bV5j?quantity=1",
-  USD: "https://checkout.dodopayments.com/buy/pdt_0NkTQ8TRw54f8tZi0Z8Sq?quantity=1",
-};
+  // Replace the Pro and Founder Lifetime Dodo product URLs below with your exact Dodo product links
+  const EXT_PLANS = {
+    starter: {
+      label: "Starter",
+      INR: "https://checkout.dodopayments.com/buy/pdt_0NtaFPOhPjZO8pHK8bV5j?quantity=1",
+      USD: "https://checkout.dodopayments.com/buy/pdt_0NkTQ8TRw54f8tZi0Z8Sq?quantity=1",
+    },
+    pro: {
+      label: "Pro",
+      INR: "",
+      USD: "",
+    },
+    lifetime: {
+      label: "Founder Lifetime",
+      INR: "",
+      USD: "",
+    },
+  };
+
+  let selectedExtPlan = "starter";
 
   const USD_SLABS = [
     { max: 100, cents: 10, label: "$0.10" },
@@ -377,7 +395,7 @@ var s=document.createElement('script');s.type='application/ld+json';s.textConten
 
   const TEXT_SWAPS = {
     INR: {
-      "Billed in USD · launch prices": "Billed in INR · launch prices",
+      "Billed in USD · launch prices · tap a plan to select": "Billed in INR · launch prices · tap a plan to select",
       "$5": "₹450",
       "$20": "₹1,800",
       "$10": "₹900",
@@ -390,7 +408,7 @@ var s=document.createElement('script');s.type='application/ld+json';s.textConten
       "$0.07": "₹6",
     },
     USD: {
-      "Billed in INR · launch prices": "Billed in USD · launch prices",
+      "Billed in INR · launch prices · tap a plan to select": "Billed in USD · launch prices · tap a plan to select",
       "₹450": "$5",
       "₹1,800": "$20",
       "₹900": "$10",
@@ -445,6 +463,19 @@ var s=document.createElement('script');s.type='application/ld+json';s.textConten
     }
   }
 
+  function updateExtPlanUI() {
+    document.querySelectorAll("[data-ext-plan]").forEach((row) => {
+      const isSelected = row.getAttribute("data-ext-plan") === selectedExtPlan;
+      row.classList.toggle("sel", isSelected);
+      row.setAttribute("aria-pressed", isSelected ? "true" : "false");
+    });
+    const extBtn = document.getElementById("get-ext-btn");
+    const planObj = EXT_PLANS[selectedExtPlan] || EXT_PLANS.starter;
+    if (extBtn) {
+      extBtn.textContent = "Get " + planObj.label;
+    }
+  }
+
   function renderAll() {
     curr = window.bpCurrency === "USD" ? "USD" : "INR";
     localStorage.setItem("bp_currency", curr);
@@ -457,6 +488,7 @@ var s=document.createElement('script');s.type='application/ld+json';s.textConten
     });
 
     swapPricingTexts();
+    updateExtPlanUI();
 
     const slider = document.getElementById("r") || document.querySelector('#pricing input[type="range"], input[type="range"]');
     const q = calcTotals(slider ? slider.value : 100);
@@ -497,22 +529,40 @@ var s=document.createElement('script');s.type='application/ld+json';s.textConten
       });
     });
 
+    document.querySelectorAll("[data-ext-plan]").forEach((row) => {
+      row.addEventListener("click", () => {
+        selectedExtPlan = row.getAttribute("data-ext-plan") || "starter";
+        updateExtPlanUI();
+      });
+      row.addEventListener("keydown", (ev) => {
+        if (ev.key === "Enter" || ev.key === " ") {
+          ev.preventDefault();
+          selectedExtPlan = row.getAttribute("data-ext-plan") || "starter";
+          updateExtPlanUI();
+        }
+      });
+    });
+
+    const extBtn = document.getElementById("get-ext-btn");
+    if (extBtn) {
+      extBtn.addEventListener("click", (ev) => {
+        ev.preventDefault();
+        ev.stopImmediatePropagation();
+        const activeCurr = window.bpCurrency === "USD" ? "USD" : "INR";
+        const planObj = EXT_PLANS[selectedExtPlan] || EXT_PLANS.starter;
+        const checkoutUrl = planObj[activeCurr];
+        if (!checkoutUrl) {
+          toast("Add the Dodo checkout link for " + planObj.label + " (" + activeCurr + ") in EXT_PLANS.");
+          return;
+        }
+        window.location.href = checkoutUrl;
+      });
+    }
+
     const slider = document.getElementById("r") || document.querySelector('#pricing input[type="range"], input[type="range"]');
     if (slider) slider.addEventListener("input", () => setTimeout(renderAll, 0));
     renderAll();
   }
-
-  // Intercept "Get the extension" button inside #pricing so it opens Dodo checkout
-  document.addEventListener("click", function (ev) {
-    const btn = ev.target && ev.target.closest ? ev.target.closest("#pricing button") : null;
-    if (!btn || btn.id === "buy-credits-btn" || btn.hasAttribute("data-bp-curr")) return;
-    if (/get the extension/i.test(btn.textContent || "")) {
-      ev.preventDefault();
-      ev.stopImmediatePropagation();
-      const activeCurr = window.bpCurrency === "USD" ? "USD" : "INR";
-      window.location.href = EXT_CHECKOUT[activeCurr];
-    }
-  }, true);
 
   const origFetch = window.fetch.bind(window);
   window.fetch = async (input, init) => {
