@@ -359,7 +359,8 @@ var s=document.createElement('script');s.type='application/ld+json';s.textConten
   if (window.__bpToggleV6) return;
   window.__bpToggleV6 = true;
 
-  // Replace the Pro and Founder Lifetime Dodo product URLs below with your exact Dodo product links
+  // Put direct Dodo checkout URLs here if you have separate product links,
+  // or leave empty to route through /api/checkout/order with { product: "extension", plan, currency }
   const EXT_PLANS = {
     starter: {
       label: "Starter",
@@ -545,17 +546,42 @@ var s=document.createElement('script');s.type='application/ld+json';s.textConten
 
     const extBtn = document.getElementById("get-ext-btn");
     if (extBtn) {
-      extBtn.addEventListener("click", (ev) => {
+      extBtn.addEventListener("click", async (ev) => {
         ev.preventDefault();
         ev.stopImmediatePropagation();
         const activeCurr = window.bpCurrency === "USD" ? "USD" : "INR";
         const planObj = EXT_PLANS[selectedExtPlan] || EXT_PLANS.starter;
         const checkoutUrl = planObj[activeCurr];
-        if (!checkoutUrl) {
-          toast("Add the Dodo checkout link for " + planObj.label + " (" + activeCurr + ") in EXT_PLANS.");
+        if (checkoutUrl) {
+          window.location.href = checkoutUrl;
           return;
         }
-        window.location.href = checkoutUrl;
+        extBtn.disabled = true;
+        const prevText = extBtn.textContent;
+        extBtn.textContent = "Starting checkout...";
+        try {
+          const emailVal = ((document.getElementById("co-email") && document.getElementById("co-email").value) || "").trim();
+          const res = await fetch("https://listing-bot.hellosourcepilot.workers.dev/api/checkout/order", {
+            method: "POST",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify({
+              product: "extension",
+              plan: selectedExtPlan,
+              currency: activeCurr,
+              email: emailVal || undefined
+            })
+          });
+          const data = await res.json().catch(() => ({}));
+          const nextUrl = data.checkoutUrl || data.checkout_url || data.url || data.payment_link;
+          if (!res.ok || !nextUrl) {
+            throw new Error(data.error || "Add the Dodo checkout link for " + planObj.label + " (" + activeCurr + ") in EXT_PLANS.");
+          }
+          window.location.href = nextUrl;
+        } catch (err) {
+          toast(err.message || "Checkout failed");
+          extBtn.disabled = false;
+          extBtn.textContent = prevText;
+        }
       });
     }
 
