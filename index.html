@@ -493,6 +493,11 @@ var s=document.createElement('script');s.type='application/ld+json';s.textConten
 
     const slider = document.getElementById("r") || document.querySelector('#pricing input[type="range"], input[type="range"]');
     const q = calcTotals(slider ? slider.value : 100);
+    const numEl = document.getElementById("n");
+    if (numEl) {
+      numEl.textContent = String(q.n);
+      if ("value" in numEl) numEl.value = String(q.n);
+    }
     const avgEl = document.getElementById("a2");
     const totEl = document.getElementById("a3");
     if (curr === "USD") {
@@ -561,12 +566,17 @@ var s=document.createElement('script');s.type='application/ld+json';s.textConten
         extBtn.textContent = "Starting checkout...";
         try {
           const emailVal = ((document.getElementById("co-email") && document.getElementById("co-email").value) || "").trim();
+          const amountMapInr = { starter: 450, pro: 900, lifetime: 8500 };
+          const amountMapUsd = { starter: 5, pro: 10, lifetime: 100 };
           const res = await fetch("https://listing-bot.hellosourcepilot.workers.dev/api/checkout/order", {
             method: "POST",
             headers: { "Content-Type": "application/json" },
             body: JSON.stringify({
               product: "extension",
               plan: selectedExtPlan,
+              extensionPlan: selectedExtPlan,
+              amountInr: amountMapInr[selectedExtPlan] || 450,
+              amountUsd: amountMapUsd[selectedExtPlan] || 5,
               currency: activeCurr,
               email: emailVal || undefined
             })
@@ -586,7 +596,14 @@ var s=document.createElement('script');s.type='application/ld+json';s.textConten
     }
 
     const slider = document.getElementById("r") || document.querySelector('#pricing input[type="range"], input[type="range"]');
-    if (slider) slider.addEventListener("input", () => setTimeout(renderAll, 0));
+    if (slider) {
+      ["input", "change", "pointermove", "click"].forEach((evt) => {
+        slider.addEventListener(evt, () => {
+          renderAll();
+          setTimeout(renderAll, 0);
+        });
+      });
+    }
     renderAll();
   }
 
