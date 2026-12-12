@@ -318,7 +318,7 @@ $('bg').onclick=function(){var o=$('nv').classList.toggle('open');this.setAttrib
 q('nav a').forEach(function(a){a.onclick=function(){$('nv').classList.remove('open')}});
 var M=[{p:"Marketplace · generic keywords",t:"Women's Gold Layered Pendant Necklace, Adjustable Chain, Tarnish Free Jewelry Gift",b:["Gold plated layered pendant for women","Adjustable chain, fits most necklines","Gift for her, birthday, anniversary"]},
 {p:"D2C brand · unique voice",t:"Aurelle Layered Pendant: the everyday gold necklace made to stack",b:["Designed to layer with your favourite chains","Light enough to wear all day","Arrives gift-ready in a signature box"]},
-{p:"Custom · "Friendly jeweller, under 60 characters"",t:"Layered gold pendant, made to stack",b:["Warm, plain-spoken description","Short title, no hype words","Follows your own prompt rules"]}];
+{p:"Custom · 'Friendly jeweller, under 60 characters'",t:"Layered gold pendant, made to stack",b:["Warm, plain-spoken description","Short title, no hype words","Follows your own prompt rules"]}];
 function mode(i){var m=M[i];$('out').innerHTML='<div class="pm">'+m.p+'</div><span class="mono">Draft · 1 credit</span><h4>'+m.t+'</h4><ul>'+m.b.map(function(x){return'<li>'+x+'</li>'}).join('')+'</ul><div style="margin-top:12px"><span class="pl">necklace</span><span class="pl">layered</span><span class="pl">gift</span></div>';q('.modes button').forEach(function(b){b.setAttribute('aria-pressed',+b.dataset.m===i)})}
 q('.modes button').forEach(function(b){b.onclick=function(){mode(+b.dataset.m)}});mode(0);
 var r=$('r');function calc(){var n=+r.value,t=0,p=0;[[100,9],[300,8],[600,7],[1000,6]].forEach(function(x){t+=Math.max(0,Math.min(n,x[0])-p)*x[1];p=x[0]});$('n').textContent=n;$('a2').textContent='₹'+(t/n).toFixed(2);$('a3').textContent='₹'+t.toLocaleString('en-IN')}r.oninput=calc;calc();
@@ -356,8 +356,8 @@ var s=document.createElement('script');s.type='application/ld+json';s.textConten
 </script>
 <script>
 (function () {
-  if (window.__bpToggleV6) return;
-  window.__bpToggleV6 = true;
+  if (window.__bpToggleV7) return;
+  window.__bpToggleV7 = true;
 
   // Put direct Dodo checkout URLs here if you have separate product links,
   // or leave empty to route through /api/checkout/order with { product: "extension", plan, currency }
