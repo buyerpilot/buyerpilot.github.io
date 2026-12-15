@@ -644,7 +644,110 @@ section{padding:60px 0}}
   q("[data-bp-curr]").forEach(function (btn) {
     btn.addEventListener("click", function () {
       window.bpCurrency = btn.getAttribute("data-bp-curr") === "INR" ? "INR" : "USD";
-    
+      renderAll();
+    });
+  });
+
+  q("[data-ext-plan]").forEach(function (row) {
+    row.addEventListener("click", function () {
+      selectedExtPlan = row.getAttribute("data-ext-plan") || "starter";
+      updateExtPlanUI();
+    });
+    row.addEventListener("keydown", function (ev) {
+      if (ev.key === "Enter" || ev.key === " ") {
+        ev.preventDefault();
+        selectedExtPlan = row.getAttribute("data-ext-plan") || "starter";
+        updateExtPlanUI();
+      }
+    });
+  });
+
+  var getExtBtn = $("get-ext-btn");
+  if (getExtBtn) {
+    getExtBtn.addEventListener("click", function (ev) {
+      ev.preventDefault();
+      ev.stopImmediatePropagation();
+      var planObj = EXT_PLANS[selectedExtPlan] || EXT_PLANS.starter;
+      if (!planObj.url) {
+        toast("Paste the Dodo checkout link for " + planObj.label + " ($" + planObj.priceUsd + ") in EXT_PLANS.");
+        return;
+      }
+      window.location.href = planObj.url;
+    });
+  }
+
+  var sliderEl = $("r");
+  if (sliderEl) {
+    ["input", "change", "pointermove", "click"].forEach(function (evtName) {
+      sliderEl.addEventListener(evtName, function () {
+        renderAll();
+      });
+    });
+  }
+
+  var WORKER_BASE = "https://listing-bot.hellosourcepilot.workers.dev";
+  var buyBtn = $("buy-credits-btn");
+  if (buyBtn) {
+    buyBtn.addEventListener("click", async function (ev) {
+      ev.preventDefault();
+      ev.stopImmediatePropagation();
+      var listings = parseInt(($("r") && $("r").value) || "100", 10) || 100;
+      var email = (($("co-email") && $("co-email").value) || "").trim();
+      var licenseKey = (($("co-key") && $("co-key").value) || "").trim().toUpperCase();
+      if (!email) {
+        toast("Enter your email to continue to Dodo checkout.");
+        if ($("co-email")) $("co-email").focus();
+        return;
+      }
+      buyBtn.disabled = true;
+      var origText = buyBtn.textContent;
+      buyBtn.textContent = "Creating Dodo checkout...";
+      try {
+        var res = await fetch(WORKER_BASE + "/api/checkout/order", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({
+            listings: listings,
+            email: email,
+            existingLicenseKey: licenseKey || undefined,
+            currency: "USD"
+          })
+        });
+        var data = await res.json().catch(function () { return {}; });
+        var checkoutUrl = data.checkoutUrl || data.checkout_url || data.url || data.payment_link;
+        if (!res.ok || !checkoutUrl) {
+          throw new Error(data.error || data.message || "Could not start Dodo checkout");
+        }
+        window.location.href = checkoutUrl;
+      } catch (err) {
+        toast((err && err.message) || "Checkout failed");
+        buyBtn.disabled = false;
+        buyBtn.textContent = origText;
+      }
+    });
+  }
+
+  var faqItems = [];
+  q("#faq details").forEach(function (d) {
+    var sum = d.querySelector("summary");
+    var ans = d.querySelector("p");
+    if (sum && ans) {
+      faqItems.push({
+        "@type": "Question",
+        name: sum.textContent,
+        acceptedAnswer: { "@type": "Answer", text: ans.textContent }
+      });
+    }
+  });
+  var ldScript = document.createElement("script");
+  ldScript.type = "application/ld+json";
+  ldScript.textContent = JSON.stringify({
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    mainEntity: faqItems
+  });
+  document.head.appendChild(ldScript);
+
   // Interactive Hero Animation (Tool 1: Rank suppliers + Tool 2: Write listings)
   (function initHeroDemo() {
     var listEl = $("hd-list");
@@ -866,110 +969,6 @@ section{padding:60px 0}}
       runLoop(1);
     }
   })();
-
-  renderAll();
-    });
-  });
-
-  q("[data-ext-plan]").forEach(function (row) {
-    row.addEventListener("click", function () {
-      selectedExtPlan = row.getAttribute("data-ext-plan") || "starter";
-      updateExtPlanUI();
-    });
-    row.addEventListener("keydown", function (ev) {
-      if (ev.key === "Enter" || ev.key === " ") {
-        ev.preventDefault();
-        selectedExtPlan = row.getAttribute("data-ext-plan") || "starter";
-        updateExtPlanUI();
-      }
-    });
-  });
-
-  var getExtBtn = $("get-ext-btn");
-  if (getExtBtn) {
-    getExtBtn.addEventListener("click", function (ev) {
-      ev.preventDefault();
-      ev.stopImmediatePropagation();
-      var planObj = EXT_PLANS[selectedExtPlan] || EXT_PLANS.starter;
-      if (!planObj.url) {
-        toast("Paste the Dodo checkout link for " + planObj.label + " ($" + planObj.priceUsd + ") in EXT_PLANS.");
-        return;
-      }
-      window.location.href = planObj.url;
-    });
-  }
-
-  var sliderEl = $("r");
-  if (sliderEl) {
-    ["input", "change", "pointermove", "click"].forEach(function (evtName) {
-      sliderEl.addEventListener(evtName, function () {
-        renderAll();
-      });
-    });
-  }
-
-  var WORKER_BASE = "https://listing-bot.hellosourcepilot.workers.dev";
-  var buyBtn = $("buy-credits-btn");
-  if (buyBtn) {
-    buyBtn.addEventListener("click", async function (ev) {
-      ev.preventDefault();
-      ev.stopImmediatePropagation();
-      var listings = parseInt(($("r") && $("r").value) || "100", 10) || 100;
-      var email = (($("co-email") && $("co-email").value) || "").trim();
-      var licenseKey = (($("co-key") && $("co-key").value) || "").trim().toUpperCase();
-      if (!email) {
-        toast("Enter your email to continue to Dodo checkout.");
-        if ($("co-email")) $("co-email").focus();
-        return;
-      }
-      buyBtn.disabled = true;
-      var origText = buyBtn.textContent;
-      buyBtn.textContent = "Creating Dodo checkout...";
-      try {
-        var res = await fetch(WORKER_BASE + "/api/checkout/order", {
-          method: "POST",
-          headers: { "Content-Type": "application/json" },
-          body: JSON.stringify({
-            listings: listings,
-            email: email,
-            existingLicenseKey: licenseKey || undefined,
-            currency: "USD"
-          })
-        });
-        var data = await res.json().catch(function () { return {}; });
-        var checkoutUrl = data.checkoutUrl || data.checkout_url || data.url || data.payment_link;
-        if (!res.ok || !checkoutUrl) {
-          throw new Error(data.error || data.message || "Could not start Dodo checkout");
-        }
-        window.location.href = checkoutUrl;
-      } catch (err) {
-        toast((err && err.message) || "Checkout failed");
-        buyBtn.disabled = false;
-        buyBtn.textContent = origText;
-      }
-    });
-  }
-
-  var faqItems = [];
-  q("#faq details").forEach(function (d) {
-    var sum = d.querySelector("summary");
-    var ans = d.querySelector("p");
-    if (sum && ans) {
-      faqItems.push({
-        "@type": "Question",
-        name: sum.textContent,
-        acceptedAnswer: { "@type": "Answer", text: ans.textContent }
-      });
-    }
-  });
-  var ldScript = document.createElement("script");
-  ldScript.type = "application/ld+json";
-  ldScript.textContent = JSON.stringify({
-    "@context": "https://schema.org",
-    "@type": "FAQPage",
-    mainEntity: faqItems
-  });
-  document.head.appendChild(ldScript);
 
   renderAll();
 })();
