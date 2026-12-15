@@ -62,9 +62,9 @@ nav a:hover{background:#17130F14}
 .hd-tab{font:600 .88rem "IBM Plex Sans",sans-serif;padding:8px 12px;border:0;border-bottom:3px solid transparent;background:none;color:var(--mut);cursor:pointer;transition:color .25s,border-color .25s}
 .hd-tab:hover{color:var(--ink)}
 .hd-tab.on{color:var(--teal);border-bottom-color:var(--teal)}
-.hd-body{position:relative;height:368px;margin:14px 16px 0}
+.hd-body{position:relative;height:396px;margin:14px 16px 0}
 .hd-list,.hd-listing{position:absolute;inset:0;transition:opacity .45s ease}
-.hd-listing{opacity:0;pointer-events:none;display:grid;grid-template-columns:124px 1fr;gap:18px;align-content:start;padding-top:6px}
+.hd-listing{opacity:0;pointer-events:none;display:grid;grid-template-columns:144px 1fr;gap:18px;align-content:start;padding-top:4px}
 .hd-body.show-listing .hd-list{opacity:0;pointer-events:none}
 .hd-body.show-listing .hd-listing{opacity:1;pointer-events:auto}
 .hd-row{position:absolute;left:0;right:0;height:52px;border:1.5px solid var(--ln);border-radius:10px;display:grid;grid-template-columns:32px 1fr 124px;align-items:center;gap:10px;padding:0 12px;background:#FFFFFF;opacity:0;transition:transform .65s cubic-bezier(.3,.8,.2,1),opacity .35s,background .35s,border-color .35s}
@@ -81,22 +81,25 @@ nav a:hover{background:#17130F14}
 .hd-fill{display:block;height:100%;width:0;background:var(--teal);transition:width .5s ease}
 .hd-row.top .hd-fill{background:var(--stamp)}
 .hd-scan{position:absolute;left:0;right:0;top:0;height:2.5px;background:var(--stamp);box-shadow:0 0 12px 2px rgba(216,65,43,.55);opacity:0;z-index:2}
-.hd-photo{aspect-ratio:3/4;border-radius:10px;border:2px solid var(--ink);background:linear-gradient(160deg,#FAF3EA,#EBDAD0);position:relative;overflow:hidden;display:grid;place-items:center}
-.hd-photo img{width:100%;height:100%;object-fit:cover;display:block}
-.hd-photo svg{width:86%;height:86%;display:block}
-.hd-photo span{position:absolute;bottom:8px;left:8px;background:var(--ink);color:var(--paper);font:600 .66rem "IBM Plex Mono",monospace;padding:2px 6px;border-radius:4px}
-.hd-price{font:800 1.1rem Fraunces,serif;margin-top:8px;color:var(--ink)}
-.hd-ltitle{font:800 1.18rem/1.22 Fraunces,serif;min-height:2.9em;margin:2px 0 10px;color:var(--ink)}
-.hd-caret{display:inline-block;width:2px;height:1.05em;background:var(--stamp);vertical-align:-.15em;margin-left:2px;animation:hdBlink 1s steps(1) infinite}
+.hd-photo{aspect-ratio:3/4;border-radius:10px;border:1.5px solid var(--ln);background:#FAF6F0;position:relative;overflow:hidden;box-shadow:0 4px 12px #17130F12}
+.hd-photo img{width:100%;height:100%;object-fit:cover;object-position:center top;display:block}
+.hd-price{display:flex;align-items:baseline;gap:6px;font:800 1.12rem Fraunces,serif;margin-top:9px;color:var(--ink)}
+.hd-price s{font:500 .8rem "IBM Plex Sans",sans-serif;color:var(--mut)}
+.hd-vars{font:500 .7rem "IBM Plex Mono",monospace;color:var(--mut);margin-top:4px;letter-spacing:.03em}
+.hd-cat{font:600 .68rem "IBM Plex Mono",monospace;text-transform:uppercase;letter-spacing:.05em;color:var(--teal);margin-bottom:4px}
+.hd-ltitle{font:800 1.08rem/1.22 Fraunces,serif;min-height:2.55em;margin:0 0 6px;color:var(--ink)}
+.hd-caret{display:inline-block;width:2px;height:1.02em;background:var(--stamp);vertical-align:-.14em;margin-left:2px;animation:hdBlink 1s steps(1) infinite}
 @keyframes hdBlink{50%{opacity:0}}
-.hd-bul{list-style:none;margin:0 0 12px;padding:0;font-size:.88rem;color:var(--mut)}
+.hd-desc{font-size:.82rem;line-height:1.45;color:var(--ink);margin:0 0 8px;opacity:0;transform:translateY(4px);transition:opacity .35s,transform .35s}
+.hd-desc.in{opacity:1;transform:none}
+.hd-bul{list-style:none;margin:0 0 10px;padding:0;font-size:.81rem;line-height:1.45;color:var(--mut)}
 .hd-bul li{opacity:0;transform:translateY(4px);transition:opacity .35s,transform .35s;padding:2px 0}
 .hd-bul li::before{content:"• ";color:var(--stamp);font-weight:700}
 .hd-bul li.in{opacity:1;transform:none}
-.hd-chips{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:14px}
-.hd-chip{font-size:.76rem;font-weight:600;padding:2px 9px;border-radius:99px;border:1.5px solid var(--ink);background:var(--paper);color:var(--ink);opacity:0;transition:opacity .35s}
+.hd-chips{display:flex;gap:5px;flex-wrap:wrap;margin-bottom:11px}
+.hd-chip{font:500 .71rem "IBM Plex Mono",monospace;padding:2px 8px;border-radius:99px;border:1px solid var(--ln);background:var(--paper);color:var(--ink);opacity:0;transition:opacity .35s}
 .hd-chip.in{opacity:1}
-.hd-push{display:inline-flex;align-items:center;gap:8px;font:600 .88rem "IBM Plex Sans",sans-serif;padding:8px 14px;border-radius:8px;background:#17130F14;color:var(--mut);border:1.5px solid var(--ln);transition:background .35s,color .35s,border-color .35s}
+.hd-push{display:inline-flex;align-items:center;gap:8px;font:600 .83rem "IBM Plex Sans",sans-serif;padding:7px 13px;border-radius:8px;background:#17130F14;color:var(--mut);border:1.5px solid var(--ln);transition:background .35s,color .35s,border-color .35s}
 .hd-push.done{background:var(--teal);color:#FFFFFF;border-color:var(--teal)}
 .hd-foot{display:flex;justify-content:space-between;align-items:center;padding:10px 16px 14px;font-size:.78rem;color:var(--mut);border-top:1.5px dashed var(--ln);background:var(--card)}
 .hd-pause{font:600 .78rem "IBM Plex Sans",sans-serif;background:#FFFFFF;border:1.5px solid var(--ink);color:var(--ink);border-radius:6px;padding:3px 10px;cursor:pointer}
@@ -240,15 +243,21 @@ section{padding:60px 0}}
   <div class="hd-body" id="hd-body">
     <div class="hd-list" id="hd-list"><div class="hd-scan" id="hd-scan"></div></div>
     <div class="hd-listing">
-      <div><div class="hd-photo"><img src="https://buyerpilot.pages.dev/dress-sample.png" alt="Emerald satin cowl-neck slip midi dress" onerror="this.style.display='none';this.nextElementSibling.style.display='block';"><svg style="display:none" viewBox="0 0 120 160" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><path d="M42 22 L42 40 M78 22 L78 40" stroke="#0D4F3C" stroke-width="2" stroke-linecap="round"/><path d="M42 40 Q60 52 78 40 L82 74 Q88 112 94 144 Q60 150 26 144 Q32 112 38 74 Z" fill="#12664F" stroke="#17130F" stroke-width="2" stroke-linejoin="round"/><path d="M46 46 Q60 56 74 46" stroke="#8CE0C5" stroke-width="1.5" stroke-opacity="0.55" stroke-linecap="round"/><path d="M52 78 Q50 110 45 142 M68 78 Q70 110 75 142" stroke="#0A3B2D" stroke-width="1.3" stroke-opacity="0.4" stroke-linecap="round"/></svg><span>PHOTO</span></div><div class="hd-price">$68.00</div></div>
       <div>
+        <div class="hd-photo"><img src="data:image/webp;base64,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" alt="Emerald Bias-Cut Satin Midi Slip Dress"></div>
+        <div class="hd-price">$89.00 <s>$115.00</s></div>
+        <div class="hd-vars">XS · S · M · L · XL</div>
+      </div>
+      <div>
+        <div class="hd-cat">Apparel › Dresses · SEO Ready</div>
         <div class="hd-ltitle"><span id="hd-typed"></span><span class="hd-caret"></span></div>
+        <p class="hd-desc" id="hd-desc">Cut on the bias from fluid emerald satin to skim cleanly without clinging, finished with a softly draped cowl neckline.</p>
         <ul class="hd-bul" id="hd-bul">
-          <li>Bias-cut liquid satin with soft cowl neckline</li>
-          <li>Adjustable spaghetti straps for a custom fit</li>
-          <li>Evening, cocktail and wedding guest ready (XS–XL)</li>
+          <li>Liquid-drape satin with subtle sheen and breathable lining</li>
+          <li>Adjustable fine spaghetti straps for a tailored bust fit</li>
+          <li>Midi hemline styled for weddings, dinners &amp; cocktail events</li>
         </ul>
-        <div class="hd-chips" id="hd-chips"><span class="hd-chip">slip dress</span><span class="hd-chip">emerald satin</span><span class="hd-chip">evening</span></div>
+        <div class="hd-chips" id="hd-chips"><span class="hd-chip">satin-midi-dress</span><span class="hd-chip">emerald-slip</span><span class="hd-chip">cocktail-attire</span><span class="hd-chip">bias-cut</span></div>
         <span class="hd-push" id="hd-push">Save draft to Shopify</span>
       </div>
     </div>
@@ -538,19 +547,19 @@ section{padding:60px 0}}
 
   var MODES = [
     {
-      p: "Marketplace · generic keywords",
-      t: "Women's Emerald Green Satin Slip Midi Dress, Cowl Neck Spaghetti Strap Evening Dress",
-      b: ["Bias-cut emerald satin midi slip dress for women", "Draped cowl neckline with adjustable spaghetti straps", "Ideal for cocktail parties, weddings and date nights"]
+      p: "Marketplace · high-intent search keywords",
+      t: "Emerald Green Satin Midi Slip Dress for Women — Bias-Cut Cowl Neck Cocktail &amp; Wedding Guest Dress",
+      b: ["Fluid bias-cut satin drapes cleanly without clinging", "Soft cowl neckline with adjustable spaghetti straps for a custom fit", "Midi length suited for cocktail parties, formal dinners and weddings"]
     },
     {
-      p: "D2C brand · unique voice",
-      t: "Vela Satin Slip Dress: liquid emerald drape built for evenings",
-      b: ["Cut on the bias to skim cleanly without clinging", "Soft cowl neckline with fine adjustable straps", "Transitions from dinner to late-night effortlessly"]
+      p: "D2C brand · editorial storefront voice",
+      t: "Emerald Bias-Cut Satin Midi Slip Dress — Draped Cowl Neck",
+      b: ["Cut on the bias from liquid-drape satin with a subtle evening sheen", "Fine adjustable straps and a softly gathered cowl neckline", "Designed to move effortlessly from candlelit dinners to late nights"]
     },
     {
-      p: "Custom · 'Friendly boutique brand, under 60 characters'",
-      t: "Emerald satin slip dress, cut to drape",
-      b: ["Warm, plain-spoken description", "Short title, no hype words", "Follows your own prompt rules"]
+      p: "Custom prompt · 'Minimalist luxury tone, under 55 chars'",
+      t: "Emerald Bias-Cut Satin Slip Dress",
+      b: ["Clean, restraint-led description with zero filler words", "Highlights fabric weight, cut and care instructions", "Follows your exact brand voice and length rules"]
     }
   ];
 
@@ -763,6 +772,7 @@ section{padding:60px 0}}
     var pauseBtn = $("hd-pause");
     if (!listEl || !scanEl || !bodyEl || !statusEl || !t1 || !t2) return;
 
+    var descEl = $("hd-desc");
     var lis = q("#hd-bul li");
     var chips = q("#hd-chips .hd-chip");
     var DATA = [
@@ -774,7 +784,7 @@ section{padding:60px 0}}
       { n: "Ningbo Sunrise Co.", m: "¥10.9 at 500 pcs", s: 79 }
     ];
     var STEP = 58;
-    var TITLE = "Emerald Satin Cowl-Neck Slip Midi Dress";
+    var TITLE = "Emerald Bias-Cut Satin Midi Slip Dress — Draped Cowl Neck";
     var paused = false;
     var runToken = 0;
     var reduce = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
@@ -841,6 +851,7 @@ section{padding:60px 0}}
         pushEl.classList.remove("done");
         pushEl.textContent = "Save draft to Shopify";
       }
+      if (descEl) descEl.classList.remove("in");
       lis.forEach(function (l) { l.classList.remove("in"); });
       chips.forEach(function (c) { c.classList.remove("in"); });
     }
@@ -876,11 +887,12 @@ section{padding:60px 0}}
       } else {
         resetPhase2();
         if (typedEl) typedEl.textContent = TITLE;
+        if (descEl) descEl.classList.add("in");
         lis.forEach(function (l) { l.classList.add("in"); });
         chips.forEach(function (c) { c.classList.add("in"); });
         if (pushEl) {
           pushEl.classList.add("done");
-          pushEl.textContent = "Draft saved to Shopify ✓";
+          pushEl.textContent = "Draft saved to Shopify ✓ · 1 credit";
         }
         statusEl.textContent = "Draft ready to review";
       }
@@ -922,11 +934,15 @@ section{padding:60px 0}}
           if (!(await sleep(550, token))) return;
           for (var c = 1; c <= TITLE.length; c++) {
             if (typedEl) typedEl.textContent = TITLE.slice(0, c);
-            if (!(await sleep(30, token))) return;
+            if (!(await sleep(24, token))) return;
+          }
+          if (descEl) {
+            descEl.classList.add("in");
+            if (!(await sleep(320, token))) return;
           }
           for (var b = 0; b < lis.length; b++) {
             lis[b].classList.add("in");
-            if (!(await sleep(340, token))) return;
+            if (!(await sleep(300, token))) return;
           }
           for (var k = 0; k < chips.length; k++) {
             chips[k].classList.add("in");
@@ -935,7 +951,7 @@ section{padding:60px 0}}
           if (!(await sleep(450, token))) return;
           if (pushEl) {
             pushEl.classList.add("done");
-            pushEl.textContent = "Draft saved to Shopify ✓";
+            pushEl.textContent = "Draft saved to Shopify ✓ · 1 credit";
           }
           statusEl.textContent = "Draft ready to review";
           if (!(await sleep(3000, token))) return;
