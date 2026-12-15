@@ -81,8 +81,9 @@ nav a:hover{background:#17130F14}
 .hd-fill{display:block;height:100%;width:0;background:var(--teal);transition:width .5s ease}
 .hd-row.top .hd-fill{background:var(--stamp)}
 .hd-scan{position:absolute;left:0;right:0;top:0;height:2.5px;background:var(--stamp);box-shadow:0 0 12px 2px rgba(216,65,43,.55);opacity:0;z-index:2}
-.hd-photo{aspect-ratio:3/4;border-radius:10px;border:2px solid var(--ink);background:linear-gradient(155deg,#F6DDA4,#B98A52);position:relative;overflow:hidden;display:grid;place-items:center}
-.hd-photo::after{content:"";position:absolute;left:50%;top:32%;width:44px;height:58px;border:3px solid #FFF7DF;border-top:0;border-radius:0 0 48px 48px;transform:translateX(-50%);opacity:.85}
+.hd-photo{aspect-ratio:3/4;border-radius:10px;border:2px solid var(--ink);background:linear-gradient(155deg,#F4D7C8,#D88A72);position:relative;overflow:hidden;display:grid;place-items:center}
+.hd-photo::before{content:"";position:absolute;left:50%;top:22%;width:28px;height:20px;border:2.5px solid #FFF7F2;border-bottom:0;border-radius:6px 6px 0 0;transform:translateX(-50%);opacity:.9}
+.hd-photo::after{content:"";position:absolute;left:50%;top:36%;width:52px;height:54px;border:2.5px solid #FFF7F2;border-radius:4px 4px 12px 12px;clip-path:polygon(22% 0%,78% 0%,100% 100%,0% 100%);background:#FFF7F233;transform:translateX(-50%);opacity:.9}
 .hd-photo span{position:absolute;bottom:8px;left:8px;background:var(--ink);color:var(--paper);font:600 .66rem "IBM Plex Mono",monospace;padding:2px 6px;border-radius:4px}
 .hd-price{font:800 1.1rem Fraunces,serif;margin-top:8px;color:var(--ink)}
 .hd-ltitle{font:800 1.18rem/1.22 Fraunces,serif;min-height:2.9em;margin:2px 0 10px;color:var(--ink)}
@@ -239,15 +240,15 @@ section{padding:60px 0}}
   <div class="hd-body" id="hd-body">
     <div class="hd-list" id="hd-list"><div class="hd-scan" id="hd-scan"></div></div>
     <div class="hd-listing">
-      <div><div class="hd-photo"><span>PHOTO</span></div><div class="hd-price">$24.00</div></div>
+      <div><div class="hd-photo"><span>PHOTO</span></div><div class="hd-price">$48.00</div></div>
       <div>
         <div class="hd-ltitle"><span id="hd-typed"></span><span class="hd-caret"></span></div>
         <ul class="hd-bul" id="hd-bul">
-          <li>Adjustable 40 to 45 cm chain</li>
-          <li>Tarnish-resistant finish</li>
-          <li>Gift-ready for birthdays and anniversaries</li>
+          <li>Breathable 100% cotton-linen blend</li>
+          <li>Flattering square neckline and side pockets</li>
+          <li>Machine washable, true-to-size fit (S–XL)</li>
         </ul>
-        <div class="hd-chips" id="hd-chips"><span class="hd-chip">necklace</span><span class="hd-chip">layered</span><span class="hd-chip">gift</span></div>
+        <div class="hd-chips" id="hd-chips"><span class="hd-chip">midi dress</span><span class="hd-chip">linen</span><span class="hd-chip">summer</span></div>
         <span class="hd-push" id="hd-push">Save draft to Shopify</span>
       </div>
     </div>
@@ -538,17 +539,17 @@ section{padding:60px 0}}
   var MODES = [
     {
       p: "Marketplace · generic keywords",
-      t: "Women's Gold Layered Pendant Necklace, Adjustable Chain, Tarnish Free Jewelry Gift",
-      b: ["Gold plated layered pendant for women", "Adjustable chain, fits most necklines", "Gift for her, birthday, anniversary"]
+      t: "Women's Floral Linen Midi Sundress, Puff Sleeve Summer Casual Dress with Pockets",
+      b: ["Breathable cotton-linen midi dress for women", "Square neckline with elastic puff sleeves and side pockets", "Casual summer, brunch, beach and vacation wear"]
     },
     {
       p: "D2C brand · unique voice",
-      t: "Aurelle Layered Pendant: the everyday gold necklace made to stack",
-      b: ["Designed to layer with your favourite chains", "Light enough to wear all day", "Arrives gift-ready in a signature box"]
+      t: "Solis Linen Midi Dress: effortless drape for warm-weather days",
+      b: ["Cut from airy washed linen that softens with every wear", "Hidden side pockets and a flattering cinched waist", "Pairs easily with sandals by day or heels at dusk"]
     },
     {
-      p: "Custom · 'Friendly jeweller, under 60 characters'",
-      t: "Layered gold pendant, made to stack",
+      p: "Custom · 'Friendly boutique brand, under 60 characters'",
+      t: "Linen midi sundress, made for summer",
       b: ["Warm, plain-spoken description", "Short title, no hype words", "Follows your own prompt rules"]
     }
   ];
@@ -562,7 +563,7 @@ section{padding:60px 0}}
         '<span class="mono">Draft · 1 credit</span>' +
         "<h4>" + m.t + "</h4>" +
         "<ul>" + m.b.map(function (item) { return "<li>" + item + "</li>"; }).join("") + "</ul>" +
-        '<div style="margin-top:12px"><span class="pl">necklace</span><span class="pl">layered</span><span class="pl">gift</span></div>';
+        '<div style="margin-top:12px"><span class="pl">midi dress</span><span class="pl">linen</span><span class="pl">summer</span></div>';
     }
     q(".modes button").forEach(function (b) {
       b.setAttribute("aria-pressed", String(Number(b.getAttribute("data-m")) === idx));
@@ -773,7 +774,7 @@ section{padding:60px 0}}
       { n: "Ningbo Sunrise Co.", m: "¥10.9 at 500 pcs", s: 79 }
     ];
     var STEP = 58;
-    var TITLE = "Gold Layered Pendant Necklace for Women";
+    var TITLE = "Floral Linen Midi Sundress with Puff Sleeves";
     var paused = false;
     var runToken = 0;
     var reduce = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
