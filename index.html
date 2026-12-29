@@ -1,24 +1,20 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-<script async src="https://www.googletagmanager.com/gtm.js?id=GTM-W88QTCZB"></script>
-<script>
-  window.dataLayer = window.dataLayer || [];
-  function gtag(){dataLayer.push(arguments);}
-  gtag('js', new Date());
-</script>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>BuyerPilot: rank Alibaba and 1688 suppliers, turn photos into Shopify and WooCommerce listings</title>
-<meta name="description" content="BuyerPilot ranks Alibaba and 1688 suppliers in your browser. Listing Bot turns product photos into SEO draft listings for Shopify and WooCommerce via Telegram or web studio.">
+<title>BuyerPilot | Alibaba Supplier Ranking &amp; AI Product Listings</title>
+<script src="config.min.js?v=12"></script>
+<script defer src="analytics.min.js?v=12"></script>
+<meta name="description" content="Rank Alibaba and 1688 suppliers. Turn photos into Shopify or WooCommerce product listings. Save for review or publish immediately.">
 <link rel="canonical" href="https://buyerpilot.pages.dev/">
 <meta property="og:title" content="BuyerPilot: find the supplier, list the product">
-<meta property="og:description" content="Supplier ranking for Alibaba and 1688, plus photo-to-draft listings for Shopify and WooCommerce.">
+<meta property="og:description" content="Compare Alibaba and 1688 suppliers and create Shopify or WooCommerce product listings from photos.">
 <meta property="og:type" content="website">
 <meta property="og:image" content="https://buyerpilot.pages.dev/og-card.png">
 <meta name="twitter:card" content="summary_large_image">
-<link rel="icon" href="https://buyerpilot.pages.dev/favicon.svg">
-<script type="application/ld+json">{"@context":"https://schema.org","@type":"SoftwareApplication","name":"BuyerPilot","applicationCategory":"BusinessApplication","operatingSystem":"Chrome, Edge, Firefox","description":"Compare, deduplicate and rank Alibaba and 1688 suppliers, and generate draft product listings for Shopify and WooCommerce from photos.","offers":{"@type":"Offer","price":"9.99","priceCurrency":"USD"}}</script>
+<link rel="icon" href="/favicon.svg">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"SoftwareApplication","name":"BuyerPilot","applicationCategory":"BusinessApplication","operatingSystem":"Chrome, Edge, Firefox","description":"Compare, deduplicate and rank Alibaba and 1688 suppliers, and create product listings for Shopify and WooCommerce from photos."}</script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,800&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@500&display=swap" rel="stylesheet">
 <style>
@@ -264,30 +260,49 @@ video{width:100%;display:block;background:var(--ink)}
   .row .btn{flex:1 1 auto}
 }
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+.hero h1{font-size:clamp(2.45rem,5vw,4.1rem)}
+.entry{margin-top:22px;display:grid;gap:6px;justify-items:start}
+.entry small{color:var(--mut);margin-bottom:7px}
+#tools .btn{margin-top:16px;color:white}
+#tools .two{align-items:stretch}
+#ext-card,#bp-credits,#contact,#browser-support{scroll-margin-top:84px}
+#ext-card .pl2 em{font:600 .86rem "IBM Plex Sans",sans-serif;color:var(--teal)}
+.checkout-info,#credit-status{font-size:.93rem;line-height:1.5;margin-top:14px}
+#credit-status{color:#9a2615;font-weight:600}
+.nav-trial{display:none}
+[hidden]{display:none!important}
+.btn{text-align:center}
+@media(min-width:881px) and (max-width:1150px){nav a{padding:6px;font-size:.86rem}header .w{gap:10px}nav{margin-left:0}}
+@media(max-width:880px){.nav-trial{display:block}header .btn{display:inline-flex}header .w{gap:10px}}
+@media(max-width:480px){.entry .btn{width:100%;padding:12px 9px}.entry small{text-align:center;width:100%}.logo{font-size:1.05rem;gap:5px}.logo i{width:16px;height:16px}.bg,header .btn{padding:7px 8px!important;font-size:.84rem!important}}
+@media(max-width:345px){header .btn{display:none}}
+@media(max-width:480px){.hd-tabs{padding:6px 4px 0;gap:0}.hd-tab{font-size:.75rem;padding:8px 3px;flex:1;white-space:normal}}
 </style>
+<meta property="og:url" content="https://buyerpilot.pages.dev/">
 </head>
 <body>
 <header><div class="w">
 <a class="logo" href="#top"><i></i>BuyerPilot</a>
 <button class="bg" id="bg" aria-expanded="false" aria-controls="nv">Menu</button>
-<nav id="nv"><a href="#extension">Extension</a><a href="#listing-bot">Listing Bot</a><a href="#pricing">Pricing</a><a href="#guides">Guides</a><a href="#tutorials">Tutorials</a><a href="https://buyerpilot.pages.dev/blog.html">Blog</a><a href="#faq">FAQ</a><a href="https://buyerpilot.pages.dev/manage.html">Manage subscription</a></nav>
-<a class="btn s" href="#pricing" style="padding:9px 16px;font-size:.92rem">Start free trial</a>
+<nav id="nv"><a href="#extension">Extension</a><a href="#listing-bot">Listing Bot</a><a href="#pricing">Pricing</a><a href="#tools">Free tools</a><a href="#tutorials">Tutorials</a><a href="/blog">Blog</a><a href="#faq">FAQ</a><a href="/trial" class="nav-trial">Start extension trial</a></nav>
+<a class="btn s" href="/trial" data-placement="header" style="padding:9px 16px;font-size:.92rem">Free trial</a>
 </div></header>
 
 <main id="top">
 <section class="hero"><div class="w">
 <div>
-<p class="mono">BuyerPilot · Two standalone e-commerce tools</p>
-<h1 style="margin-top:12px">Sourcing &amp; Listing, <em>Reimagined.</em></h1>
-<p class="hero-sub">Smart automation for modern sellers.</p>
-<p class="lead">Two standalone tools — use either on its own, or pair both when sourcing from China and selling on Shopify or WooCommerce.</p>
-<div class="row" style="margin-top:24px">
-<a class="btn s" href="#extension">Install Extension →</a>
-<a class="btn" href="#listing-bot">Try Listing Bot (10 free credits)</a>
+<p class="mono">BuyerPilot for online sellers</p>
+<h1 style="margin-top:12px">Compare suppliers. <em>Create listings.</em></h1>
+<p class="lead">Rank Alibaba and 1688 suppliers for your order size. Turn product photos into listings for Shopify or WooCommerce.</p>
+<div class="entry">
+  <a class="btn s" href="/trial" data-placement="hero">Start the 7-day extension trial →</a>
+  <small>Up to 50 rankings on desktop · No card required</small>
+  <a class="btn" href="/photo-to-product-listing#start" data-placement="hero">Try Listing Bot · 10 free credits →</a>
+  <small>Save as Draft for review or publish as Active.</small>
 </div>
-<p class="hero-meta">Chrome, Edge &amp; Firefox · Telegram &amp; Web Studio · 1,250+ active sellers</p>
+<p class="hero-meta"><a href="/supplier-quote-calculator">Compare three supplier quotes without signing up</a></p>
 </div>
-<div class="hstage" aria-label="Animated demo: BuyerPilot ranks suppliers and Listing Bot writes a store draft">
+<div class="hstage" aria-label="Animated demo: BuyerPilot ranks suppliers and Listing Bot creates a product listing">
   <div class="hd-bar">
     <span class="hd-dots" aria-hidden="true"><i></i><i></i><i></i></span>
     <span class="hd-url" id="hd-url">1688.com · search results</span>
@@ -315,7 +330,7 @@ video{width:100%;display:block;background:var(--ink)}
           <li>Midi hemline styled for weddings, dinners &amp; cocktail events</li>
         </ul>
         <div class="hd-chips" id="hd-chips"><span class="hd-chip">satin-midi-dress</span><span class="hd-chip">emerald-slip</span><span class="hd-chip">cocktail-attire</span><span class="hd-chip">bias-cut</span></div>
-        <span class="hd-push" id="hd-push">Save draft to Shopify</span>
+        <span class="hd-push" id="hd-push">Choose listing status</span>
       </div>
     </div>
   </div>
@@ -325,34 +340,39 @@ video{width:100%;display:block;background:var(--ink)}
 
 <div class="tick" aria-hidden="true"><div><span>ALIBABA</span><span>1688</span><span>SHOPIFY</span><span>WOOCOMMERCE</span><span>TELEGRAM</span><span>GOOGLE SHEETS</span><span>WEBHOOKS</span><span>ALIBABA</span><span>1688</span><span>SHOPIFY</span><span>WOOCOMMERCE</span><span>TELEGRAM</span><span>GOOGLE SHEETS</span><span>WEBHOOKS</span></div></div>
 
-<section><div class="w">
-<p class="mono">Two independent tools</p><h2 style="margin-top:8px">Separate products. Strong combination.</h2>
-<p class="lead">Each tool solves a distinct job on its own—and together they cover the full path if you source from China and sell on Shopify or WooCommerce.</p>
-<div class="route">
-<div><b>Tool 1</b><h3>Supplier Extension</h3><p>Use solo on Alibaba or 1688 to compare, deduplicate and rank factories by order quantity.</p></div>
-<div><b>Tool 2</b><h3>Listing Bot</h3><p>Use solo with any product photos to generate SEO drafts for Shopify or WooCommerce.</p></div>
-<div><b>Combo</b><h3>China → Storefront</h3><p>Shortlist a factory with the extension, take their product photos, and draft listings in minutes.</p></div>
-<div><b>Control</b><h3>Separate plans</h3><p>Subscribe to the extension, buy pay-as-you-go Listing Bot credits, or use both.</p></div>
-</div></div></section>
+<section id="tools"><div class="w">
+<p class="mono">Free tools · No account needed</p>
+<h2 style="margin:8px 0 26px">Try it on a product you sell</h2>
+<div class="two"><div class="k">
+<h3>Which supplier costs less?</h3>
+<p>Need 500 pieces? A $1.80 quote with a 1,000-piece minimum and $80 freight costs $1,880. At $2.24 each with a 500-piece minimum and $25 freight, the order costs $1,145. That leaves $735 in your budget.</p>
+<a class="btn t" href="/supplier-quote-calculator">Compare my quotes →</a>
+</div><div class="k">
+<h3>What should a listing say?</h3>
+<p>Start with the facts you can confirm, such as fabric, size and available colours. Choose a store and tone, then copy the brief into Listing Studio. The example shows what to review before you publish.</p>
+<a class="btn t" href="/photo-to-product-listing#brief">Build a listing prompt →</a>
+</div></div></div></section>
 
 <section id="extension" style="background:#17130F0A"><div class="w">
 <p class="mono">Product 1 · Extension</p><h2 style="margin-top:8px">Stop opening 40 supplier tabs</h2>
 <div class="two"><div>
 <p class="lead" style="margin-top:0">BuyerPilot selects, scans, deduplicates and ranks suppliers using quantity-aware pricing, ratings, seller tenure and repeat-purchase signals, right on the pages you already use.</p>
 <div class="ft"><div><b>Select only relevant listings</b><span>Checkboxes on product cards exclude the wrong styles or offers.</span></div><div><b>Rank by intended quantity</b><span>Uses the price tier for your planned order, not the lowest advertised one.</span></div><div><b>Automatic deduplication</b><span>One seller cannot take several ranks through duplicate listings.</span></div><div><b>Pause for verification</b><span>If CAPTCHA appears, scanning pauses so you can complete it manually.</span></div></div>
-<div class="row"><button class="btn s" data-k="chrome" type="button">Add to Chrome</button><button class="btn" data-k="firefox" type="button">Add to Firefox</button><button class="btn" data-k="edge" type="button">Add to Edge</button></div>
+<div class="row"><a class="btn s" href="/trial" data-placement="extension">Get a free trial key</a><a class="btn" href="#ext-card">Compare plans</a></div>
+<p class="hero-meta" id="browser-support">Already have a key? Install the extension on desktop.</p>
+<div class="row"><a class="btn" href="https://chromewebstore.google.com/detail/buyerpilot/gigofafeclimniglcoiinejhefhkmoak" data-browser-store="chrome" target="_blank" rel="noopener">Add to Chrome</a><a class="btn" href="https://addons.mozilla.org/en-US/firefox/addon/buyerpilot/" data-browser-store="firefox" target="_blank" rel="noopener">Add to Firefox</a><a class="btn" href="https://microsoftedge.microsoft.com/addons/detail/buyerpilot/dhembhggjgankceogaimilnhpibbkhbh" data-browser-store="edge" target="_blank" rel="noopener">Add to Edge</a></div>
 </div>
-<div><figure class="shot"><img src="https://buyerpilot.pages.dev/hero-buyerpilot.webp" alt="1688 search results with selected products and the BuyerPilot supplier ranking panel"></figure><p class="stat">12 <span>selected products</span> → 11 <span>unique suppliers</span> → 1 <span>ranked shortlist</span></p></div>
+<div><figure class="shot"><img src="/hero-buyerpilot.webp" alt="1688 search results with selected products and the BuyerPilot supplier ranking panel"></figure><p class="stat">12 <span>selected products</span> → 11 <span>unique suppliers</span> → 1 <span>ranked shortlist</span></p></div>
 </div><p class="fine">Actual marketplace workflow. The ranking panel stays on the Alibaba or 1688 page and can be moved anywhere on screen.</p></div></section>
 
 <section id="demo"><div class="w">
 <p class="mono">Real product demo</p><h2 style="margin-top:8px">From crowded results to a usable shortlist</h2>
 <div class="gal">
-<figure class="shot"><img src="https://buyerpilot.pages.dev/demo-1688.webp" alt="1688 search results with BuyerPilot ranking sidebar" loading="lazy"><figcaption><h3>1688 workflow</h3><p>Compare selected products without leaving the search page. English-readable names, tenure, repurchase signals and store links.</p></figcaption></figure>
-<figure class="shot"><img src="https://buyerpilot.pages.dev/demo-alibaba.webp" alt="Alibaba product page annotated with the seller data BuyerPilot extracts" loading="lazy"><figcaption><h3>Alibaba workflow</h3><p>See which signals feed the ranking: ratings, reorder rate, Trade Assurance, certification and sold count.</p></figcaption></figure>
-<figure class="shot"><img src="https://buyerpilot.pages.dev/demo-csv.webp" alt="BuyerPilot supplier comparison exported to a spreadsheet" loading="lazy"><figcaption><h3>Pro CSV export</h3><p>Keep the research file in Excel or Google Sheets: rank, score, confidence, prices and product URLs.</p></figcaption></figure>
+<figure class="shot"><img src="/demo-1688.webp" alt="1688 search results with BuyerPilot ranking sidebar" loading="lazy"><figcaption><h3>1688 workflow</h3><p>Compare selected products without leaving the search page. English-readable names, tenure, repurchase signals and store links.</p></figcaption></figure>
+<figure class="shot"><img src="/demo-alibaba.webp" alt="Alibaba product page annotated with the seller data BuyerPilot extracts" loading="lazy"><figcaption><h3>Alibaba workflow</h3><p>See which signals feed the ranking: ratings, reorder rate, Trade Assurance, certification and sold count.</p></figcaption></figure>
+<figure class="shot"><img src="/demo-csv.webp" alt="BuyerPilot supplier comparison exported to a spreadsheet" loading="lazy"><figcaption><h3>Pro CSV export</h3><p>Keep the research file in Excel or Google Sheets: rank, score, confidence, prices and product URLs.</p></figcaption></figure>
 </div>
-<figure class="shot" style="margin-top:30px"><video controls preload="metadata" src="https://buyerpilot.pages.dev/buyerpilot-walkthrough.mp4" aria-label="BuyerPilot walkthrough from product selection to ranked suppliers"></video><figcaption><h3>The full walkthrough, narrated</h3><p class="fine" style="margin:4px 0 0">Real screen: select products, rank suppliers, review the shortlist.</p></figcaption></figure>
+<figure class="shot" style="margin-top:30px"><video controls preload="none" poster="/buyerpilot-walkthrough-poster.webp" src="/buyerpilot-walkthrough.mp4" aria-label="BuyerPilot walkthrough from product selection to ranked suppliers"></video><figcaption><h3>The full walkthrough, narrated</h3><p class="fine" style="margin:4px 0 0">Real screen: select products, rank suppliers, review the shortlist.</p></figcaption></figure>
 </div></section>
 
 <section id="scoring" style="background:#17130F0A"><div class="w">
@@ -365,125 +385,89 @@ video{width:100%;display:block;background:var(--ink)}
 </div></div></section>
 
 <section class="dark" id="listing-bot"><div class="w">
-<p class="mono">Product 2 · Listing Bot</p><h2 style="margin-top:8px">Photo in. Draft out.</h2>
-<p class="lead">Pick how the listing should be written. Try the three modes below.</p>
+<p class="mono">Product 2 · Listing Bot</p><h2 style="margin-top:8px">Turn photos into product listings</h2>
+<p class="lead">Choose a writing style for your Shopify or WooCommerce listing. Keep the default <strong>Draft</strong> status to review it, or choose <strong>Active</strong> to publish it right away.</p>
 <div class="modes" role="group" aria-label="Writing mode"><button type="button" aria-pressed="true" data-m="0">Marketplace</button><button type="button" aria-pressed="false" data-m="1">D2C brand</button><button type="button" aria-pressed="false" data-m="2">Custom prompt</button></div>
 <div class="two">
 <div class="out" id="out" aria-live="polite"></div>
 <div><div class="ft"><div><b>Marketplace</b><span>Generic, high-volume keywords for search.</span></div><div><b>D2C brand</b><span>A unique, brand-led voice and keywords.</span></div><div><b>Custom prompt</b><span>Your own rules for tone, length and style.</span></div></div>
-<div class="row"><a class="btn s" data-k="bot" href="https://t.me/buyerpilotbot" target="_blank" rel="noopener">Open on Telegram</a><button class="btn" data-k="studio" type="button">Open web studio</button></div></div></div>
-<div class="rc"><div class="p"><b>1 credit</b>Generate a listing: title, description, bullets, tags and category.</div><div><b>0 credits</b>Edit copy, set prices, pick collections, then push the draft to your store.</div></div>
+<div class="row"><a class="btn s" href="/photo-to-product-listing#start">Get 10 free credits</a><a class="btn" href="https://listing-bot.hellosourcepilot.workers.dev/studio">I have a key · Open Studio</a></div>
+<p style="margin-top:16px"><a href="/photo-to-product-listing#brief">Try the prompt builder</a> · <a href="https://t.me/buyerpilotbot">Open Telegram</a></p></div></div>
+<div class="rc"><div class="p"><b>1 credit</b>Generate a listing: title, description, bullets, tags and category.</div><div><b>0 credits</b>Edit the listing, set prices, choose collections and send it to your store.</div></div>
 </div></section>
 
 <section id="tutorials"><div class="w">
 <p class="mono">Learn</p><h2 style="margin-top:8px">Watch Listing Bot work in minutes</h2>
-<p class="lead">Full narrated walkthrough: connect your store, load existing products, generate single or bulk listings, edit variants and push drafts.</p>
-<figure class="shot" style="margin-top:30px"><video controls preload="metadata" src="https://buyerpilot.pages.dev/BuyerPilot_Listing_Studio.mp4" aria-label="BuyerPilot Listing Studio full walkthrough"></video><figcaption><h3>Listing Bot &amp; Web Studio walkthrough (4:51)</h3><p class="fine" style="margin:4px 0 0">Connect your store, upload single or bulk photos, customize pricing/variants/tags and push drafts.</p></figcaption></figure>
+<p class="lead">See how to connect your store, load existing products, create listings in bulk and edit variants.</p>
+<figure class="shot" style="margin-top:30px"><video controls preload="none" src="/BuyerPilot_Listing_Studio.mp4" aria-label="BuyerPilot Listing Studio full walkthrough"></video><figcaption><h3>Listing Bot &amp; Web Studio walkthrough (4:51)</h3><p class="fine" style="margin:4px 0 0">Follow a product from photo upload to your store, including pricing, variants and tags.</p></figcaption></figure>
 </div></section>
 
 <section id="pricing" style="background:#17130F0A"><div class="w">
-<p class="mono">Pricing</p><h2 style="margin-top:8px">Both tools. Prices in the open.</h2>
-<div class="tr">
-<div><b>Extension 7-day free trial</b><span>Up to 50 Standard ranking sessions. CSV export, Price Focused and Quality Focused ranking unlock on Pro or Founder Lifetime.</span></div>
-<div><b>Listing Bot free trial — 10 free credits</b><span>New users get <strong>10 free listing credits</strong> (enough for 10 generated listings). Your credit balance is tied to your license key / account and is <strong>shared across @buyerpilotbot on Telegram and the /studio web app</strong>. Editing copy, setting prices, variants, tags, and pushing drafts cost <strong>0 credits</strong>.</span></div>
-</div>
-
-<div id="bp-curr-bar" style="display:inline-flex;flex-wrap:wrap;gap:8px;margin:18px 0 4px 0;">
-  <button type="button" data-bp-curr="USD" aria-pressed="true" style="padding:8px 16px;border:2px solid #17130F;border-radius:8px;font:600 14px sans-serif;cursor:pointer;background:#17130F;color:#F3ECDF;">USD ($)</button>
-  <button type="button" data-bp-curr="INR" aria-pressed="false" style="padding:8px 16px;border:2px solid #17130F;border-radius:8px;font:600 14px sans-serif;cursor:pointer;background:#FBF7EE;color:#17130F;">INR (₹ approx. for India)</button>
-</div>
-
+<p class="mono">Pricing</p><h2 style="margin-top:8px">Choose the tool you need</h2>
+<p class="lead">The extension has monthly and lifetime plans. Listing Bot uses credits you can top up separately.</p>
 <div class="pz">
 <div class="pc" id="ext-card">
   <h3>Extension</h3>
-  <span class="fine" style="margin:0">Dodo checkout prices · tap a plan to select</span>
+  <span class="fine" style="margin:0">Choose a plan to view today’s price in your currency.</span>
   <div class="pl2 sel" data-ext-plan="starter" role="button" tabindex="0" aria-pressed="true">
     <div><b>Starter</b><span>25 sessions a day, Standard ranking, scores and confidence</span></div>
-    <em id="ext-p-starter">$9.99</em>
+    <em id="ext-p-starter">Monthly</em>
   </div>
   <div class="pl2" data-ext-plan="pro" role="button" tabindex="0" aria-pressed="false">
     <div><b>Pro</b><span>Unlimited sessions, all 3 ranking profiles, CSV export, priority support</span></div>
-    <em id="ext-p-pro">$19.99</em>
+    <em id="ext-p-pro">Monthly</em>
   </div>
   <div class="pl2" data-ext-plan="lifetime" role="button" tabindex="0" aria-pressed="false">
-    <div><b>Founder Lifetime</b><span>First 50 customers. All Pro features plus future updates</span></div>
-    <em id="ext-p-lifetime">$299.00</em>
+    <div><b>Founder Lifetime</b><span>All Pro features and future updates</span></div>
+    <em id="ext-p-lifetime">One time</em>
   </div>
-  <div class="promo">
-    <span>Use Dodo promo code at checkout:</span>
-    <code id="ext-promo-code">LAUNCH50</code>
-  </div>
-  <div class="row" style="margin-top:14px"><button class="btn s" id="get-ext-btn" type="button">Get Starter ($9.99)</button></div>
+  <p class="checkout-info" id="price-note">Dodo Payments displays the name <b>Sourcepilot</b>. Review the total, discounts and any renewal terms there before paying.</p>
+  <div class="row" style="margin-top:14px"><a class="btn s" id="get-ext-btn" href="mailto:hellobuyerpilot@gmail.com?subject=BuyerPilot%20plan%20pricing" aria-describedby="price-note">Ask for pricing</a></div>
+  <p class="checkout-info"><a href="/trial" data-placement="pricing">Start with 7 days free</a> · Up to 50 Standard rankings. No payment card needed.</p>
+  <noscript>Enable JavaScript to choose a paid plan or email us for pricing.</noscript>
 </div>
 
-<div class="pc">
+<div class="pc" id="bp-credits">
   <h3>Listing Bot</h3>
-  <span class="fine" style="margin:0">Pay per listing · Billed in USD · Approx. ₹ converted at checkout for India · 10 free trial credits</span>
-  <p style="margin-top:14px">Listings needed</p><output id="n">100</output>
+  <span class="fine" style="margin:0">1 credit per generated listing. Editing and sending it to your store cost no extra credits. Each rate applies only to the units in that tier.</span>
+  <p style="margin-top:14px">Credits to buy</p><output id="n">100</output>
   <input id="r" type="range" min="25" max="1000" step="25" value="100" aria-label="Number of listings">
   <div class="sl">
-    <span><b id="sl-1">$0.10</b>to 100</span>
-    <span><b id="sl-2">$0.09</b>to 300</span>
-    <span><b id="sl-3">$0.08</b>to 600</span>
-    <span><b id="sl-4">$0.07</b>to 1,000</span>
+    <span><b id="sl-1">$0.10</b>1–100</span>
+    <span><b id="sl-2">$0.09</b>101–300</span>
+    <span><b id="sl-3">$0.08</b>301–600</span>
+    <span><b id="sl-4">$0.07</b>601–1,000</span>
   </div>
   <div class="sum">
     <div><span>Average per listing</span><b id="a2">$0.10</b></div>
-    <div class="approx"><span>Approximate in INR (India)</span><b id="a-inr-approx">~₹850</b></div>
-    <div class="t"><span>Total (USD)</span><span id="a3">$10.00</span></div>
+
+    <div class="t"><span>Estimate (USD)</span><span id="a3">$10.00</span></div>
   </div>
-  <div style="display:grid;gap:10px;margin:14px 0">
-    <label style="display:grid;gap:4px;font-size:.84rem;font-weight:600">Email for receipt &amp; license key<input class="co-input" id="co-email" type="email" placeholder="you@store.com" autocomplete="email"></label>
-    <label style="display:grid;gap:4px;font-size:.84rem;font-weight:600">Existing license key (optional — tops up existing balance)<input class="co-input" id="co-key" type="text" placeholder="BP-..."></label>
+  <div id="credit-fields"><div style="display:grid;gap:10px;margin:14px 0">
+    <label style="display:grid;gap:4px;font-size:.84rem;font-weight:600">Email for receipt &amp; license key<input class="co-input" id="co-email" type="email" required placeholder="you@store.com" autocomplete="email"></label>
+    <label style="display:grid;gap:4px;font-size:.84rem;font-weight:600">Existing license key (optional — tops up existing balance)<input class="co-input" id="co-key" type="password" autocomplete="off" spellcheck="false" placeholder="BP-..."></label>
   </div>
   <div class="row" style="margin-top:12px">
-    <button class="btn s" id="buy-credits-btn" type="button">Buy credits</button>
-    <a class="btn" href="https://listing-bot.hellosourcepilot.workers.dev/studio" target="_blank" rel="noopener">Try Studio (10 free credits)</a>
-  </div>
-  <p class="fine">Generating a listing from photos uses 1 credit. Edits, existing products, variants &amp; draft pushes cost 0 credits. Your 10 free trial credits work across both Telegram (@buyerpilotbot) and Web Studio (/studio).</p>
+    <button class="btn s" id="buy-credits-btn" type="button">Review credit order</button>
+  </div></div>
+  <p class="checkout-info" id="credit-hold" hidden>Online checkout for 25 credits is under review. <a href="mailto:hellobuyerpilot@gmail.com?subject=BuyerPilot%20order%20for%2025%20listing%20credits">Request 25 credits by email</a>.</p>
+  <p id="credit-status" role="status" aria-live="polite"></p>
+  <p class="checkout-info">Check the pack size and total on Dodo before paying. If the order differs, <a href="mailto:hellobuyerpilot@gmail.com?subject=Listing%20credit%20order">contact support</a>. Never email your key.</p>
+  <p class="checkout-info"><a href="/photo-to-product-listing#start">Start with 10 free credits</a> · Shared across Telegram and Web Studio.</p>
 </div>
 </div></div></section>
 
 <section id="guides"><div class="w">
 <p class="mono">Built for supplier research</p><h2 style="margin-top:8px">For private label, Amazon FBA and direct importing</h2>
 <div class="g3">
-<div class="k"><h3>Alibaba supplier comparison</h3><p>Compare sellers by order quantity, ratings, tenure, repeat purchases and Trade Assurance.</p><a href="https://buyerpilot.pages.dev/alibaba-supplier-ranking.html">Read the guide →</a></div>
-<div class="k"><h3>1688 sourcing shortlists</h3><p>Turn 1688 listings into an English-readable shortlist without one seller dominating.</p><a href="https://buyerpilot.pages.dev/1688-supplier-ranking.html">Read the guide →</a></div>
-<div class="k"><h3>Amazon FBA and private label</h3><p>Use it during upstream research, then confirm samples, compliance and lead times directly.</p><a href="https://buyerpilot.pages.dev/amazon-fba-private-label-sourcing.html">Read the guide →</a></div>
-<div class="k"><h3>Manufacturer or trading company?</h3><p>Weigh business-type signals alongside price and tenure, not as a verdict on their own.</p><a href="https://buyerpilot.pages.dev/manufacturer-vs-trading-company.html">Read the guide →</a></div>
-<div class="k"><h3>Alibaba vs 1688</h3><p>How the marketplaces differ and why their analysis stays separate.</p><a href="https://buyerpilot.pages.dev/alibaba-vs-1688-sourcing.html">Read the guide →</a></div>
-<div class="k"><h3>China supplier vetting</h3><p>A practical checklist before samples and final due diligence.</p><a href="https://buyerpilot.pages.dev/china-supplier-vetting.html">Read the guide →</a></div>
+<div class="k"><h3>Alibaba supplier comparison</h3><p>Compare sellers by order quantity, ratings, tenure, repeat purchases and Trade Assurance.</p><a href="/alibaba-supplier-ranking">Read the guide →</a></div>
+<div class="k"><h3>1688 sourcing shortlists</h3><p>Turn 1688 listings into an English-readable shortlist without one seller dominating.</p><a href="/1688-supplier-ranking">Read the guide →</a></div>
+<div class="k"><h3>Amazon FBA and private label</h3><p>Use it during upstream research, then confirm samples, compliance and lead times directly.</p><a href="/amazon-fba-private-label-sourcing">Read the guide →</a></div>
+<div class="k"><h3>Manufacturer or trading company?</h3><p>Weigh business-type signals alongside price and tenure, not as a verdict on their own.</p><a href="/manufacturer-vs-trading-company">Read the guide →</a></div>
+<div class="k"><h3>Alibaba vs 1688</h3><p>How the marketplaces differ and why their analysis stays separate.</p><a href="/alibaba-vs-1688-sourcing">Read the guide →</a></div>
+<div class="k"><h3>China supplier vetting</h3><p>A practical checklist before samples and final due diligence.</p><a href="/china-supplier-vetting">Read the guide →</a></div>
 </div>
-<p class="fine">More: <a href="https://buyerpilot.pages.dev/supplier-deduplication.html">supplier deduplication</a> · <a href="https://buyerpilot.pages.dev/csv-supplier-export.html">CSV export</a> · <a href="https://buyerpilot.pages.dev/supplier-ranking-extension.html">the extension in detail</a></p>
-</div></section>
-
-<section id="proof" style="background:#17130F0A"><div class="w">
-<p class="mono">Real user proof &amp; launches</p><h2 style="margin-top:8px">Used by sellers sourcing &amp; listing products</h2>
-<div class="proof-bar">
-  <div class="store-badge"><b>1,250+</b><span>Active browser users across Chrome, Edge &amp; Firefox</span></div>
-  <div class="store-badge"><b>4.9 ★</b><span>Chrome Web Store seller rating</span></div>
-  <div class="store-badge"><b>10 Free Credits</b><span>Shared between Telegram bot &amp; Web Studio</span></div>
-</div>
-<div class="quotes">
-  <blockquote class="qcard">
-    <p>“Instead of opening 30 supplier tabs on 1688 and Alibaba and guessing which duplicate listing belongs to the same factory, I get a ranked shortlist in minutes.”</p>
-    <cite class="footer-q">— Rohan M., Private-Label Sourcing Seller</cite>
-  </blockquote>
-  <blockquote class="qcard">
-    <p>“Uploading supplier product photos in Listing Bot and pushing clean drafts with variants and tags saves hours every week on our store catalog.”</p>
-    <cite class="footer-q">— Priya S., D2C &amp; Shopify Store Operator</cite>
-  </blockquote>
-</div>
-<div class="launch-badges">
-  <a href="https://codehype.com" target="_blank" rel="noopener">
-    <img src="https://buyerpilot.pages.dev/badge-codehype.png" alt="Featured on CodeHype badge" onerror="this.style.display='none'">
-    <span>Featured on CodeHype →</span>
-  </a>
-  <a href="https://smollaunch.com" target="_blank" rel="noopener">
-    <img src="https://buyerpilot.pages.dev/badge-smol-launch.png" alt="Featured on Smol Launch badge" onerror="this.style.display='none'">
-    <span>Featured on Smol Launch →</span>
-  </a>
-</div>
+<p class="fine">More: <a href="/supplier-deduplication">supplier deduplication</a> · <a href="/csv-supplier-export">CSV export</a> · <a href="/supplier-ranking-extension">the extension in detail</a></p>
 </div></section>
 
 <section><div class="w" style="max-width:760px">
@@ -493,18 +477,18 @@ video{width:100%;display:block;background:var(--ink)}
 
 <section id="faq" style="background:#17130F0A"><div class="w">
 <p class="mono">Questions</p><h2 style="margin-top:8px">Answers before you ask</h2>
-<div class="fq"><div><h3>Extension</h3><details open><summary>How reliable is the BuyerPilot supplier ranking?</summary><p>BuyerPilot ranks the strongest suppliers using the marketplace information available during the scan, and gives you an evidence-based shortlist. Before ordering, confirm current pricing, specifications, samples and commercial terms with the supplier.</p></details><details><summary>Does Alibaba use the same calculation as 1688?</summary><p>No. Alibaba and 1688 expose different supplier fields, so BuyerPilot keeps their extraction, ranking and CSV export logic separate.</p></details><details><summary>How does automatic supplier deduplication work?</summary><p>When several selected listings belong to the same seller, BuyerPilot consolidates them into one supplier record before ranking. The supplier keeps its product links, but repeated listings cannot fill multiple positions.</p></details><details><summary>Which plans include CSV export and advanced ranking?</summary><p>Free Trial and Starter include Standard ranking. Price Focused, Quality Focused and complete CSV export are on Pro and Founder Lifetime. Locked options stay visible in the extension.</p></details><details><summary>What happens when Alibaba or 1688 shows CAPTCHA?</summary><p>BuyerPilot does not bypass verification. Scanning pauses, the page stays available, and you complete the verification manually before restarting.</p></details><details><summary>Why is complete CSV export a Pro feature?</summary><p>The CSV holds the intelligence behind the rank: prices, ratings, tenure, business type, status, repeat-purchase data, confidence and source links, so you can audit and share your research.</p></details><details><summary>What does Score Confidence mean?</summary><p>It shows how much of the weighted ranking data was available for that supplier. A lower-confidence result may still help, but review it more carefully.</p></details><details><summary>Is BuyerPilot affiliated with Alibaba or 1688?</summary><p>No. BuyerPilot is an independent extension, not endorsed by, operated by or affiliated with Alibaba.com or 1688.com.</p></details><details><summary>Which browsers are supported?</summary><p>Google Chrome, Microsoft Edge and Mozilla Firefox on desktop, from their official stores.</p></details></div><div><h3>Listing Bot</h3><details open><summary>How many free credits do I get, and are Telegram and Studio shared?</summary><p>You get 10 free listing credits to start, and your credit balance is shared across both @buyerpilotbot on Telegram and the /studio web app.</p></details><details><summary>Does Listing Bot publish products on its own?</summary><p>No. It saves drafts to Shopify or WooCommerce. You review and publish.</p></details><details><summary>What uses a credit?</summary><p>Generating a listing from a photo costs 1 credit. Editing, pricing and sending a draft to your store cost 0.</p></details><details><summary>Which stores can I connect?</summary><p>Shopify and WooCommerce, with a license key. Google Sheets and webhooks are supported.</p></details><details><summary>Do I have to type the title or details?</summary><p>No. Upload a photo and a price. The bot generates the rest and you can edit it.</p></details><details><summary>Can I set variants, SKU, tax and shipping?</summary><p>Yes. Set variant-level prices, SKU, stock, tax and shipping in the studio at no credit cost.</p></details><details><summary>Where are my product images stored?</summary><p>Images are hosted on R2 or S3 storage so drafts can link to them.</p></details><h3 style="margin-top:22px">Need help?</h3><p class="fine" style="font-size:.95rem">Email hellobuyerpilot@gmail.com or Telegram @buyerpilot.</p></div></div></div></section>
+<div class="fq"><div><h3>Extension</h3><details open><summary>How reliable is the BuyerPilot supplier ranking?</summary><p>BuyerPilot ranks the strongest suppliers using the marketplace information available during the scan, and gives you an evidence-based shortlist. Before ordering, confirm current pricing, specifications, samples and commercial terms with the supplier.</p></details><details><summary>Does Alibaba use the same calculation as 1688?</summary><p>No. Alibaba and 1688 expose different supplier fields, so BuyerPilot keeps their extraction, ranking and CSV export logic separate.</p></details><details><summary>How does automatic supplier deduplication work?</summary><p>When several selected listings belong to the same seller, BuyerPilot consolidates them into one supplier record before ranking. The supplier keeps its product links, but repeated listings cannot fill multiple positions.</p></details><details><summary>Which plans include CSV export and advanced ranking?</summary><p>Free Trial and Starter include Standard ranking. Price Focused, Quality Focused and complete CSV export are on Pro and Founder Lifetime. Locked options stay visible in the extension.</p></details><details><summary>What happens when Alibaba or 1688 shows CAPTCHA?</summary><p>BuyerPilot does not bypass verification. Scanning pauses, the page stays available, and you complete the verification manually before restarting.</p></details><details><summary>Why is complete CSV export a Pro feature?</summary><p>The CSV holds the intelligence behind the rank: prices, ratings, tenure, business type, status, repeat-purchase data, confidence and source links, so you can audit and share your research.</p></details><details><summary>What does Score Confidence mean?</summary><p>It shows how much of the weighted ranking data was available for that supplier. A lower-confidence result may still help, but review it more carefully.</p></details><details><summary>Is BuyerPilot affiliated with Alibaba or 1688?</summary><p>No. BuyerPilot is an independent extension, not endorsed by, operated by or affiliated with Alibaba.com or 1688.com.</p></details><details><summary>Which browsers are supported?</summary><p>Google Chrome, Microsoft Edge and Mozilla Firefox on desktop, from their official stores.</p></details></div><div><h3>Listing Bot</h3><details open><summary>How many free credits do I get, and are Telegram and Studio shared?</summary><p>You get 10 free listing credits to start, and your credit balance is shared across both @buyerpilotbot on Telegram and the /studio web app.</p></details><details><summary>Can I publish a listing immediately?</summary><p>Yes. Choose Active to publish the listing in your store right away. The default status is Draft, so you can review the listing before it goes live.</p></details><details><summary>What uses a credit?</summary><p>Generating a listing from a photo costs 1 credit. Editing, setting prices and sending the listing to your store cost 0 credits.</p></details><details><summary>Which stores can I connect?</summary><p>Shopify and WooCommerce, with a license key. Google Sheets and webhooks are supported.</p></details><details><summary>Do I have to type the title or details?</summary><p>No. Upload a photo and a price. The bot generates the rest and you can edit it.</p></details><details><summary>Can I set variants, SKU, tax and shipping?</summary><p>Yes. Set variant-level prices, SKU, stock, tax and shipping in the studio at no credit cost.</p></details><details><summary>Where are my product images stored?</summary><p>Images are hosted on R2 or S3 storage so your listings can link to them.</p></details><h3 style="margin-top:22px">Need help?</h3><p class="fine" style="font-size:.95rem">Email hellobuyerpilot@gmail.com or Telegram @buyerpilot.</p></div></div></div></section>
 
 <section class="fin"><div class="w"><h2>Rank your next supplier. List your next product.</h2>
-<div class="row" style="justify-content:center"><button class="btn w2" data-k="chrome" type="button">Add the extension</button><button class="btn" data-k="bot" type="button">Open Listing Bot</button></div></div></section>
+<div class="row" style="justify-content:center"><a class="btn w2" href="/trial" data-placement="footer">Start extension trial</a><a class="btn" href="/photo-to-product-listing#start">Try Listing Bot</a></div></div></section>
 </main>
 
 <footer><div class="w"><div class="fg">
 <div><h4>BuyerPilot</h4><p>Supplier ranking and listing tools for online sellers. Independent, not affiliated with Alibaba.com or 1688.com.</p></div>
-<div><h4>Product</h4><a href="#demo">Demo</a><a href="#scoring">Scoring</a><a href="#pricing">Pricing</a><a href="#guides">Guides</a><a href="https://buyerpilot.pages.dev/manage.html">Manage subscription</a><a href="https://buyerpilot.pages.dev/alibaba-supplier-ranking.html">Alibaba ranking</a><a href="https://buyerpilot.pages.dev/1688-supplier-ranking.html">1688 ranking</a><a href="https://buyerpilot.pages.dev/supplier-deduplication.html">Deduplication</a></div>
-<div><h4>Support</h4><a href="https://buyerpilot.pages.dev/tutorials.html">Tutorial videos</a><a href="https://buyerpilot.pages.dev/blog.html">Blog</a><a href="#faq">FAQ</a><a href="mailto:hellobuyerpilot@gmail.com">hellobuyerpilot@gmail.com</a><a href="https://t.me/buyerpilot">Telegram @buyerpilot</a></div>
-<div><h4>Legal</h4><a href="https://buyerpilot.pages.dev/privacy.html">Privacy Policy</a><a href="https://buyerpilot.pages.dev/terms.html">Terms of Service</a><a href="https://buyerpilot.pages.dev/refund.html">Refund Policy</a></div>
-</div><p style="margin-top:24px;font-size:.82rem">© BuyerPilot. All rights reserved. Featured on CodeHype and Smol Launch.</p></div></footer>
+<div><h4>Product</h4><a href="#demo">Demo</a><a href="#scoring">Scoring</a><a href="#pricing">Pricing</a><a href="#tools">Free tools</a><a href="#guides">Sourcing guides</a><a href="/manage">Manage subscription</a><a href="/alibaba-supplier-ranking">Alibaba ranking</a><a href="/1688-supplier-ranking">1688 ranking</a><a href="/supplier-deduplication">Deduplication</a></div>
+<div id="contact"><h4>Support</h4><a href="/tutorials">Tutorial videos</a><a href="/blog">Blog</a><a href="#faq">FAQ</a><a href="mailto:hellobuyerpilot@gmail.com">hellobuyerpilot@gmail.com</a><a href="https://t.me/buyerpilot">Telegram @buyerpilot</a></div>
+<div><h4>Legal</h4><a href="/privacy">Privacy Policy</a><a href="/terms">Terms of Service</a><a href="/refund">Refund Policy</a></div>
+</div><p style="margin-top:24px;font-size:.82rem">© BuyerPilot. All rights reserved. <a data-analytics-reset href="/privacy">Analytics settings</a></p></div></footer>
 <div id="toast" role="status"></div>
 
 <script>
@@ -517,31 +501,12 @@ video{width:100%;display:block;background:var(--ink)}
     return;
   }
 
-  var CONFIG = {
-    chrome: "https://chromewebstore.google.com/detail/buyerpilot-%E2%80%93-alibaba-1688/gigofafeclimniglcoiinejhefhkmoak",
-    edge: "https://microsoftedge.microsoft.com/addons/detail/buyerpilot-%E2%80%93-alibaba-16/dhembhggjgankceogaimilnhpibbkhbh",
-    firefox: "https://addons.mozilla.org/en-US/firefox/addon/buyerpilot/",
-    bot: "https://t.me/buyerpilotbot",
-    studio: "https://listing-bot.hellosourcepilot.workers.dev/studio"
-  };
-
-  // Dodo Extension products match checkout prices ($9.99, $19.99, $299.00) with promo code LAUNCH50
+  // The public configuration holds the three permanent Dodo product links.
+  var site = window.SOURCEPILOT_CONFIG || {};
   var EXT_PLANS = {
-    starter: {
-      label: "Starter",
-      priceUsd: 9.99,
-      url: "https://checkout.dodopayments.com/buy/pdt_0NkTQ8TRw54f8tZi0Z8Sq?quantity=1"
-    },
-    pro: {
-      label: "Pro",
-      priceUsd: 19.99,
-      url: ""
-    },
-    lifetime: {
-      label: "Founder Lifetime",
-      priceUsd: 299.00,
-      url: ""
-    }
+    starter: { label: "Starter", url: site.starterCheckoutUrl },
+    pro: { label: "Pro", url: site.proCheckoutUrl },
+    lifetime: { label: "Founder Lifetime", url: site.lifetimeCheckoutUrl }
   };
 
   var USD_SLABS = [
@@ -551,25 +516,10 @@ video{width:100%;display:block;background:var(--ink)}
     { max: 1000, cents: 7, label: "$0.07" }
   ];
 
-  // Approximate USD -> INR rate for Indian visitors (Dodo converts at checkout)
-  var APPROX_INR_PER_USD = 85;
-
   var $ = function (id) { return document.getElementById(id); };
   var q = function (sel) { return document.querySelectorAll(sel); };
-  var toastTimer = null;
-
-  function toast(msg) {
-    var t = $("toast");
-    if (!t) return;
-    t.textContent = msg;
-    t.classList.add("on");
-    clearTimeout(toastTimer);
-    toastTimer = setTimeout(function () { t.classList.remove("on"); }, 2800);
-  }
-
-  var curr = localStorage.getItem("bp_currency") === "INR" ? "INR" : "USD";
   var selectedExtPlan = "starter";
-  window.bpCurrency = curr;
+
 
   var bg = $("bg");
   var nv = $("nv");
@@ -586,21 +536,7 @@ video{width:100%;display:block;background:var(--ink)}
     });
   }
 
-  q("[data-k]").forEach(function (el) {
-    el.addEventListener("click", function (ev) {
-      if (el.tagName === "A" && el.getAttribute("href") && el.getAttribute("href").indexOf("http") === 0) {
-        return;
-      }
-      ev.preventDefault();
-      var k = el.getAttribute("data-k");
-      var url = CONFIG[k];
-      if (url) {
-        window.open(url, "_blank", "noopener");
-      } else {
-        toast("Link not configured yet.");
-      }
-    });
-  });
+
 
   var MODES = [
     {
@@ -626,7 +562,7 @@ video{width:100%;display:block;background:var(--ink)}
     if (out) {
       out.innerHTML =
         '<div class="pm">' + m.p + "</div>" +
-        '<span class="mono">Draft · 1 credit</span>' +
+        '<span class="mono">Product listing · 1 credit</span>' +
         "<h4>" + m.t + "</h4>" +
         "<ul>" + m.b.map(function (item) { return "<li>" + item + "</li>"; }).join("") + "</ul>" +
         '<div style="margin-top:12px"><span class="pl">slip dress</span><span class="pl">emerald satin</span><span class="pl">evening</span></div>';
@@ -656,12 +592,11 @@ video{width:100%;display:block;background:var(--ink)}
     }
     var totalUsd = usdCents / 100;
     var avgUsd = totalUsd / n;
-    var approxInrTotal = Math.round(totalUsd * APPROX_INR_PER_USD);
+
     return {
       n: n,
       totalUsd: totalUsd.toFixed(2),
-      avgUsd: avgUsd.toFixed(2),
-      approxInrTotal: approxInrTotal
+      avgUsd: avgUsd.toFixed(2)
     };
   }
 
@@ -671,26 +606,22 @@ video{width:100%;display:block;background:var(--ink)}
       row.classList.toggle("sel", isSelected);
       row.setAttribute("aria-pressed", String(isSelected));
     });
-    var planObj = EXT_PLANS[selectedExtPlan] || EXT_PLANS.starter;
+    var planObj = EXT_PLANS[selectedExtPlan];
     var extBtn = $("get-ext-btn");
-    if (extBtn) {
-      extBtn.textContent = "Get " + planObj.label + " ($" + planObj.priceUsd.toFixed(2).replace(/\.00$/, "") + ")";
-    }
+    if (!planObj || !extBtn) return;
+    var valid = false;
+    try {
+      var dest = new URL(planObj.url);
+      valid = dest.origin === "https://checkout.dodopayments.com" && /^\/buy\/pdt_[a-zA-Z0-9]+$/.test(dest.pathname);
+    } catch (_) {}
+    extBtn.href = valid ? planObj.url : "mailto:hellobuyerpilot@gmail.com?subject=" + encodeURIComponent("BuyerPilot " + planObj.label + " pricing");
+    extBtn.textContent = valid ? "See " + planObj.label + " price on Dodo →" : "Ask about " + planObj.label;
+    extBtn.setAttribute("data-action",valid ? "extension_checkout_click" : "pricing_help");
+    extBtn.setAttribute("data-plan", selectedExtPlan);
   }
 
   function renderAll() {
-    curr = window.bpCurrency === "INR" ? "INR" : "USD";
-    try { localStorage.setItem("bp_currency", curr); } catch (_e) {}
-
-    q("[data-bp-curr]").forEach(function (btn) {
-      var active = btn.getAttribute("data-bp-curr") === curr;
-      btn.setAttribute("aria-pressed", String(active));
-      btn.style.background = active ? "#17130F" : "#FBF7EE";
-      btn.style.color = active ? "#F3ECDF" : "#17130F";
-    });
-
     updateExtPlanUI();
-
     var slider = $("r");
     var qData = calcTotals(slider ? slider.value : 100);
     var numEl = $("n");
@@ -701,19 +632,15 @@ video{width:100%;display:block;background:var(--ink)}
 
     var avgEl = $("a2");
     var totEl = $("a3");
-    var approxInrEl = $("a-inr-approx");
+
 
     if (avgEl) avgEl.textContent = "$" + qData.avgUsd;
     if (totEl) totEl.textContent = "$" + qData.totalUsd;
-    if (approxInrEl) approxInrEl.textContent = "~₹" + qData.approxInrTotal.toLocaleString("en-IN");
+    $("credit-hold").hidden = qData.n !== 25;
+    $("credit-fields").hidden = qData.n === 25;
+    $("credit-status").textContent = "";
+    if (!$("buy-credits-btn").disabled) $("buy-credits-btn").textContent = "Review " + qData.n + " credits on Dodo →";
   }
-
-  q("[data-bp-curr]").forEach(function (btn) {
-    btn.addEventListener("click", function () {
-      window.bpCurrency = btn.getAttribute("data-bp-curr") === "INR" ? "INR" : "USD";
-      renderAll();
-    });
-  });
 
   q("[data-ext-plan]").forEach(function (row) {
     row.addEventListener("click", function () {
@@ -728,20 +655,6 @@ video{width:100%;display:block;background:var(--ink)}
       }
     });
   });
-
-  var getExtBtn = $("get-ext-btn");
-  if (getExtBtn) {
-    getExtBtn.addEventListener("click", function (ev) {
-      ev.preventDefault();
-      ev.stopImmediatePropagation();
-      var planObj = EXT_PLANS[selectedExtPlan] || EXT_PLANS.starter;
-      if (!planObj.url) {
-        toast("Paste the Dodo checkout link for " + planObj.label + " ($" + planObj.priceUsd + ") in EXT_PLANS.");
-        return;
-      }
-      window.location.href = planObj.url;
-    });
-  }
 
   var sliderEl = $("r");
   if (sliderEl) {
@@ -758,19 +671,25 @@ video{width:100%;display:block;background:var(--ink)}
     buyBtn.addEventListener("click", async function (ev) {
       ev.preventDefault();
       ev.stopImmediatePropagation();
+      if (buyBtn.disabled) return;
       var listings = parseInt(($("r") && $("r").value) || "100", 10) || 100;
       var email = (($("co-email") && $("co-email").value) || "").trim();
       var licenseKey = (($("co-key") && $("co-key").value) || "").trim().toUpperCase();
-      if (!email) {
-        toast("Enter your email to continue to Dodo checkout.");
-        if ($("co-email")) $("co-email").focus();
+      if (listings === 25) { renderAll(); return; }
+      if (!email || !$("co-email").reportValidity()) {
+        $("credit-status").textContent = "Enter a valid email for your receipt.";
+        $("co-email").focus();
         return;
       }
-      buyBtn.disabled = true;
-      var origText = buyBtn.textContent;
-      buyBtn.textContent = "Creating Dodo checkout...";
+      buyBtn.disabled = sliderEl.disabled = true;
+      $("credit-status").textContent = "";
+      buyBtn.textContent = "Preparing checkout…";
+      var abort = new AbortController();
+      var timeout = setTimeout(function(){ abort.abort(); }, 20000);
+      window.bpTrack?.("credits_checkout_request");
       try {
         var res = await fetch(WORKER_BASE + "/api/checkout/order", {
+          signal: abort.signal,
           method: "POST",
           headers: { "Content-Type": "application/json" },
           body: JSON.stringify({
@@ -782,14 +701,22 @@ video{width:100%;display:block;background:var(--ink)}
         });
         var data = await res.json().catch(function () { return {}; });
         var checkoutUrl = data.checkoutUrl || data.checkout_url || data.url || data.payment_link;
-        if (!res.ok || !checkoutUrl) {
-          throw new Error(data.error || data.message || "Could not start Dodo checkout");
-        }
-        window.location.href = checkoutUrl;
-      } catch (err) {
-        toast((err && err.message) || "Checkout failed");
-        buyBtn.disabled = false;
-        buyBtn.textContent = origText;
+        if (!res.ok || !checkoutUrl) throw new Error();
+        var dest = new URL(checkoutUrl);
+        if (dest.protocol !== "https:" || !(dest.hostname === "dodopayments.com" || dest.hostname.endsWith(".dodopayments.com"))) throw new Error();
+        window.bpTrack?.("credits_checkout_redirect");
+        window.location.href = dest.href;
+      } catch (_) {
+        buyBtn.disabled = sliderEl.disabled = false;
+        renderAll();
+        $("credit-status").textContent = "Couldn’t open checkout. Check your email address and key, then try again or contact support below.";
+        window.bpTrack?.("credits_checkout_error");
+      } finally { clearTimeout(timeout); }
+    });
+    window.addEventListener("pageshow", function(event) {
+      if (event.persisted) {
+        buyBtn.disabled = sliderEl.disabled = false;
+        renderAll();
       }
     });
   }
@@ -906,7 +833,7 @@ video{width:100%;display:block;background:var(--ink)}
       if (typedEl) typedEl.textContent = "";
       if (pushEl) {
         pushEl.classList.remove("done");
-        pushEl.textContent = "Save draft to Shopify";
+        pushEl.textContent = "Choose listing status";
       }
       if (descEl) descEl.classList.remove("in");
       lis.forEach(function (l) { l.classList.remove("in"); });
@@ -949,9 +876,9 @@ video{width:100%;display:block;background:var(--ink)}
         chips.forEach(function (c) { c.classList.add("in"); });
         if (pushEl) {
           pushEl.classList.add("done");
-          pushEl.textContent = "Draft saved to Shopify ✓ · 1 credit";
+          pushEl.textContent = "Shopify · Draft or Active";
         }
-        statusEl.textContent = "Draft ready to review";
+        statusEl.textContent = "Listing ready";
       }
     }
 
@@ -1008,9 +935,9 @@ video{width:100%;display:block;background:var(--ink)}
           if (!(await sleep(450, token))) return;
           if (pushEl) {
             pushEl.classList.add("done");
-            pushEl.textContent = "Draft saved to Shopify ✓ · 1 credit";
+            pushEl.textContent = "Shopify · Draft or Active";
           }
-          statusEl.textContent = "Draft ready to review";
+          statusEl.textContent = "Listing ready";
           if (!(await sleep(3000, token))) return;
           phase = 1;
         }
@@ -1047,32 +974,6 @@ video{width:100%;display:block;background:var(--ink)}
   renderAll();
 })();
 </script>
-<!--Start of Tawk.to Script-->
-<script type="text/javascript">
-var Tawk_API=Tawk_API||{}, Tawk_LoadStart=new Date();
-Tawk_API.customStyle = {
-  visibility : {
-    desktop : {
-      position : 'br',
-      xOffset : 20,
-      yOffset : 20
-    },
-    mobile : {
-      position : 'br',
-      xOffset : 12,
-      yOffset : 12
-    }
-  }
-};
-(function(){
-var s1=document.createElement("script"),s0=document.getElementsByTagName("script")[0];
-s1.async=true;
-s1.src='https://embed.tawk.to/6a8187b3dcdbf81d4fafbbe5/1k04vk5o4';
-s1.charset='UTF-8';
-s1.setAttribute('crossorigin','*');
-s0.parentNode.insertBefore(s1,s0);
-})();
-</script>
-<!--End of Tawk.to Script-->
+<script defer src="support-chat.min.js?v=12"></script>
 </body>
 </html>

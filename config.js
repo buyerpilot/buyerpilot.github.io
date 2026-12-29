@@ -3,7 +3,7 @@ window.SOURCEPILOT_CONFIG = {
   siteUrl: "https://buyerpilot.pages.dev/",
   supportEmail: "hellobuyerpilot@gmail.com",
   telegramUrl: "https://t.me/buyerpilot",
-  tutorialsPageUrl: "tutorials.html",
+  tutorialsPageUrl: "/tutorials",
   apiBaseUrl: "https://sourcepilot-api.hellosourcepilot.workers.dev",
   turnstileSiteKey: "0x4AAAAAAEFeI4ML_l_2SB6l",
 
@@ -16,7 +16,7 @@ window.SOURCEPILOT_CONFIG = {
   edgeAddonsUrl: "https://microsoftedge.microsoft.com/addons/detail/buyerpilot/dhembhggjgankceogaimilnhpibbkhbh",
   firefoxAddonsUrl: "https://addons.mozilla.org/en-US/firefox/addon/buyerpilot/",
 
-  trialPageUrl: "trial.html",
+  trialPageUrl: "/trial",
 
   starterCheckoutUrl: "https://checkout.dodopayments.com/buy/pdt_0NkTQ8TRw54f8tZi0Z8Sq?quantity=1&redirect_url=https%3A%2F%2Fbuyerpilot.pages.dev%2Fsuccess.html",
   proCheckoutUrl: "https://checkout.dodopayments.com/buy/pdt_0NkTT6dP7jmSpOUVS5xou?quantity=1&redirect_url=https%3A%2F%2Fbuyerpilot.pages.dev%2Fsuccess.html",

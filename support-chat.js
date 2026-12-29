@@ -15,19 +15,29 @@
     Object.assign(button.style, {
       position: 'fixed',
       right: '18px',
-      bottom: '82px',
+      bottom: '14px',
       zIndex: '2147483000',
       border: '1px solid rgba(255,255,255,.18)',
       borderRadius: '999px',
       padding: '12px 17px',
-      background: '#315efb',
+      background: '#175a53',
       color: '#fff',
       font: '700 14px/1.2 Inter, Arial, sans-serif',
       boxShadow: '0 10px 30px rgba(0,0,0,.28)',
       cursor: 'pointer'
     });
     button.addEventListener('click', () => loadChat(button));
-    document.body.appendChild(button);
+    if (window.matchMedia('(max-width: 680px)').matches) {
+  Object.assign(button.style, {position:'static',display:'block',margin:'18px auto',width:'fit-content'});
+  (document.querySelector('footer') || document.body).appendChild(button);
+  return;
+}
+document.body.appendChild(button);
+    const avoidOverlap = () => {
+      button.style.display = document.querySelector('[data-buyerpilot-analytics-banner]') ? 'none' : '';
+    };
+    avoidOverlap();
+    new MutationObserver(avoidOverlap).observe(document.body, {childList:true});
   }
 
   function loadChat(button) {

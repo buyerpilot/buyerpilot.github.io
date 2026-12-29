@@ -6,20 +6,25 @@ Canonical website: https://buyerpilot.pages.dev/
 Chrome Web Store: https://chromewebstore.google.com/detail/buyerpilot/gigofafeclimniglcoiinejhefhkmoak
 Microsoft Edge Add-ons: https://microsoftedge.microsoft.com/addons/detail/buyerpilot/dhembhggjgankceogaimilnhpibbkhbh
 Firefox Add-ons: https://addons.mozilla.org/en-US/firefox/addon/buyerpilot/
-Tutorials: https://buyerpilot.pages.dev/tutorials.html
-Alibaba supplier comparison guide: https://buyerpilot.pages.dev/alibaba-supplier-ranking.html
-1688 supplier comparison guide: https://buyerpilot.pages.dev/1688-supplier-ranking.html
-China supplier vetting guide: https://buyerpilot.pages.dev/china-supplier-vetting.html
-Amazon FBA and private-label sourcing guide: https://buyerpilot.pages.dev/amazon-fba-private-label-sourcing.html
-Alibaba vs 1688 sourcing guide: https://buyerpilot.pages.dev/alibaba-vs-1688-sourcing.html
-Manufacturer vs trading company guide: https://buyerpilot.pages.dev/manufacturer-vs-trading-company.html
-Supplier deduplication guide: https://buyerpilot.pages.dev/supplier-deduplication.html
-Supplier ranking browser extension guide: https://buyerpilot.pages.dev/supplier-ranking-extension.html
-CSV supplier export guide: https://buyerpilot.pages.dev/csv-supplier-export.html
+Tutorials: https://buyerpilot.pages.dev/tutorials
+Alibaba supplier comparison guide: https://buyerpilot.pages.dev/alibaba-supplier-ranking
+1688 supplier comparison guide: https://buyerpilot.pages.dev/1688-supplier-ranking
+China supplier vetting guide: https://buyerpilot.pages.dev/china-supplier-vetting
+Amazon FBA and private-label sourcing guide: https://buyerpilot.pages.dev/amazon-fba-private-label-sourcing
+Alibaba vs 1688 sourcing guide: https://buyerpilot.pages.dev/alibaba-vs-1688-sourcing
+Manufacturer vs trading company guide: https://buyerpilot.pages.dev/manufacturer-vs-trading-company
+Supplier deduplication guide: https://buyerpilot.pages.dev/supplier-deduplication
+Supplier ranking browser extension guide: https://buyerpilot.pages.dev/supplier-ranking-extension
+CSV supplier export guide: https://buyerpilot.pages.dev/csv-supplier-export
 Pricing: https://buyerpilot.pages.dev/#pricing
-Privacy: https://buyerpilot.pages.dev/privacy.html
+Privacy: https://buyerpilot.pages.dev/privacy
+
+Free supplier quote calculator: https://buyerpilot.pages.dev/supplier-quote-calculator
+Listing Bot and prompt builder: https://buyerpilot.pages.dev/photo-to-product-listing
+Blog: https://buyerpilot.pages.dev/blog
 
 Core capabilities:
+- Listing Bot creates Shopify and WooCommerce product listings from photos. Draft is the default status for review. Sellers can choose Active to publish immediately.
 - Alibaba supplier comparison and ranking
 - 1688 supplier comparison and ranking
 - Quantity-aware marketplace price comparison
