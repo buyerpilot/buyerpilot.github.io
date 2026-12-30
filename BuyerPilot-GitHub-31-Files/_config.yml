@@ -1,0 +1,38 @@
+# GitHub Pages only. Cloudflare Pages serves the original static files.
+# Deploy this file and _moves together. Each excluded page has a matching replacement.
+# To roll back, remove _config.yml and _moves together.
+theme: null
+readme_index:
+  enabled: false
+collections:
+  moves:
+    output: true
+layouts_dir: _moves/_layouts
+exclude:
+  - README.md
+  - CNAME
+  - 1688-supplier-ranking.html
+  - alibaba-supplier-ranking.html
+  - alibaba-vs-1688-sourcing.html
+  - amazon-fba-private-label-sourcing.html
+  - amazon-seller-research-tool.html
+  - blog.html
+  - china-supplier-vetting.html
+  - csv-supplier-export.html
+  - index.html
+  - manufacturer-vs-trading-company.html
+  - photo-to-product-listing.html
+  - privacy.html
+  - refund.html
+  - supplier-deduplication.html
+  - supplier-quote-calculator.html
+  - supplier-ranking-extension.html
+  - supplier-registration.html
+  - supplier-scorecard-examples.html
+  - supplier-scorecard.html
+  - supplier-types.html
+  - terms.html
+  - trial.html
+  - tutorials.html
+  - vending-supplier.html
+  - vendor-marketplace.html
