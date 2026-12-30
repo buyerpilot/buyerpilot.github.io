@@ -1,0 +1,18 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>BuyerPilot has moved</title>
+<link rel="canonical" href="https://buyerpilot.pages.dev{{ page.destination }}">
+<script>
+if (location.hostname === "buyerpilot.github.io") {
+  location.replace("https://buyerpilot.pages.dev{{ page.destination }}" + location.search + location.hash);
+}
+</script>
+<meta http-equiv="refresh" content="0;url=https://buyerpilot.pages.dev{{ page.destination }}">
+</head>
+<body>
+<p>BuyerPilot has moved. <a href="https://buyerpilot.pages.dev{{ page.destination }}">Continue to BuyerPilot</a>.</p>
+</body>
+</html>
